@@ -11,7 +11,4 @@ public enum Difficulty {
         this.pourcentage = pourcentage;
     }
 
-    public String toString(){
-        return "" + this;
-    }
 }
