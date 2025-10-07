@@ -25,25 +25,7 @@ public class Labyrinthe {
         return laby;
     }
 
-    public boolean isCanSeeAll() {
-        return canSeeAll;
-    }
-
-    public void setWidth(int width) {
-        this.width = width;
-        this.laby = new  boolean[this.getLength()][width];
-    }
-
-    public void setLength(int length) {
-        this.length = length;
-        this.laby = new  boolean[length][this.getWidth()];
-    }
-
-    public void setLaby(int length, int width) {
-        this.laby = new boolean[length][width];
-        this.length = length;
-        this.width = width;
-    }
+    public boolean isCanSeeAll() {return canSeeAll;}
 
     public void play(){}
 

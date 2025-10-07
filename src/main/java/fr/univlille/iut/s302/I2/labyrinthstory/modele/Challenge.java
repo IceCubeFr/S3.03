@@ -35,19 +35,4 @@ public class Challenge {
         return lab;
     }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public void setDesc(String desc) {
-        this.desc = desc;
-    }
-
-    public void setEtape(int etape) {
-        this.etape = etape;
-    }
-
-    public void setDiff(Difficulty diff) {
-        this.diff = diff;
-    }
 }
