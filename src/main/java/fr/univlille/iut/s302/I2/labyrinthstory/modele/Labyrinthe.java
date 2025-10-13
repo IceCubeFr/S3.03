@@ -1,7 +1,12 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 public class Labyrinthe {
-    private boolean[][] laby;
+    private Set<Cellule> walls;
     private int length;
     private int width;
     private boolean canSeeAll;
@@ -10,7 +15,7 @@ public class Labyrinthe {
         this.length = length;
         this.width = width;
         this.canSeeAll = canSeeAll;
-        this.laby = new boolean[length][width];
+        this.walls = new HashSet<Cellule>();
     }
 
     public int getLength() {
@@ -21,9 +26,7 @@ public class Labyrinthe {
         return width;
     }
 
-    public boolean[][] getLaby() {
-        return laby;
-    }
+    public Set<Cellule> getWalls() {return walls;}
 
     public boolean isCanSeeAll() {return canSeeAll;}
 
