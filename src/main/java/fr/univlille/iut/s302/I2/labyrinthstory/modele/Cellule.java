@@ -10,6 +10,11 @@ public class Cellule {
         this.x = x;
         this.y = y;
     }
+
+    public Cellule(int[] coords){
+        this(coords[0], coords[1]);
+    }
+    
     public int getX() {
         return x;
     }
