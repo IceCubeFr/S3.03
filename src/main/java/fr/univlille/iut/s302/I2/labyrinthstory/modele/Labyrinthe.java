@@ -10,6 +10,8 @@ public class Labyrinthe {
     private int length;
     private int width;
     private boolean canSeeAll;
+    private int posX = 0;
+    private int posY = 0;
 
     public Labyrinthe(int length, int width, boolean canSeeAll){
         this.length = length;
@@ -30,6 +32,35 @@ public class Labyrinthe {
 
     public boolean isCanSeeAll() {return canSeeAll;}
 
-    public void play(){}
+    public int getPosX() {
+        return posX;
+    }
 
+    public int getPosY() {
+        return posY;
+    }
+
+    public void setPosX(int posX) {
+        this.posX = posX;
+    }
+
+    public void setPosY(int posY) {
+        this.posY = posY;
+    }
+
+    public void goUp(){
+
+    }
+
+    public void goDown(){
+
+    }
+
+    public void goRight(){
+
+    }
+
+    public void goLeft(){
+
+    }
 }
