@@ -4,6 +4,8 @@ import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControler;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheObserver;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Cellule;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 
 import java.awt.*;
 import java.awt.event.WindowAdapter;
