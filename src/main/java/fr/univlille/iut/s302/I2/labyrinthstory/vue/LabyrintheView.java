@@ -1,6 +1,6 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
-import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControler;
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheObserver;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Cellule;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
@@ -8,11 +8,9 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 
 import java.awt.*;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
 
 public class LabyrintheView extends Canvas implements LabyrintheObserver {
-    LabyrintheControler lc;
+    LabyrintheControleur lc;
     protected HBox conteneurPrincipal;
     protected Rectangle[][] cases;
     protected GridPane dessin;

@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>fr.univlille.iut.s302.I2.labyrinthstory</groupId>
-    <artifactId>geometrie</artifactId>
+    <artifactId>LabyrinthStory</artifactId>
     <version>1.0</version>
 
     <build>
@@ -28,7 +28,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.4</version>
                 <configuration>
-                    <mainClass>vue.LabyrintheView</mainClass>
+                    <mainClass>fr.univlille.iut.s302.I2.labyrinthstory.App</mainClass>
                 </configuration>
             </plugin>
         </plugins>
