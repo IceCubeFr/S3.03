@@ -51,28 +51,13 @@ public class Labyrinthe {
         return posY;
     }
 
-    public void setPosX(int posX) {
-        this.posX = posX;
-    }
 
-    public void setPosY(int posY) {
-        this.posY = posY;
-    }
-
-    public void goUp(){
-
-    }
-
-    public void goDown(){
-
-    }
-
-    public void goRight(){
-
-    }
-
-    public void goLeft(){
-
+    public void moov(int x,int y){
+        if(!labyrinthe[x][y].isMur()){
+            posX = x;
+            posY = y;
+        }
+        notifyObserversDeplacement();
     }
 
     public void setTestLabyrinthe(){
@@ -88,6 +73,12 @@ public class Labyrinthe {
     protected void notifyObserversLabyrinthe(){
         for(LabyrintheObserver d: observateurs){
             d.updateLabyrinthe(this);
+        }
+    }
+
+    protected void notifyObserversDeplacement(){
+        for(LabyrintheObserver d: observateurs){
+            d.updateDeplacement(this);
         }
     }
 }

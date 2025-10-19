@@ -13,4 +13,8 @@ public class LabyrintheControleur {
         this.vue = vue;
         this.vue.setControleur(this);
     }
+
+    public void deplacerUtilisateur(int x, int y){
+        modele.moov(x,y);
+    }
 }
