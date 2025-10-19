@@ -25,11 +25,11 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         conteneurPrincipal.getChildren().add(dessin);
 
         dessin.setOnMouseClicked(e -> {
-            controleur.deplacerUtilisateur((int)(e.getX()/TAILLE_PIXEL), (int)(e.getY()/TAILLE_PIXEL));
-            System.out.println((int)(e.getX()/TAILLE_PIXEL) + " " +  (int)(e.getY()/TAILLE_PIXEL));
+            controleur.deplacerUtilisateur((int)(e.getX()/TAILLE_PIXEL-1), (int)(e.getY()/TAILLE_PIXEL-1));
+            System.out.println((int)(e.getX()/TAILLE_PIXEL-1) + " " +  (int)(e.getY()/TAILLE_PIXEL-1));
         });
 
-        this.setScene(new Scene(conteneurPrincipal,200,200));
+        this.setScene(new Scene(conteneurPrincipal,240,240));
         this.setTitle("Labyrinth");
         this.show();
     }
@@ -39,14 +39,24 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     @Override
     public void updateLabyrinthe(Labyrinthe l) {
         labyrinth = new Rectangle[l.getLength()][l.getWidth()];
+        for(int i=0;i<l.getLength()+2;i++){
+            dessin.add(new Rectangle(20,20,Color.GREEN),0,i);
+            dessin.add(new Rectangle(20,20,Color.GREEN),l.getWidth()+2,i);
+        }
+        for(int i=1;i<l.getWidth()+1;i++){
+            dessin.add(new Rectangle(20,20,Color.GREEN),i,0);
+            dessin.add(new Rectangle(20,20,Color.GREEN),i,l.getWidth()+1);
+        }
+
+
         for(int i=0;i<labyrinth.length;i++){
             for(int j=0;j<labyrinth[i].length;j++){
                 if(l.getCellule(i,j).isMur()){
                     labyrinth[i][j]=new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.BLACK);
                 }else{
-                    labyrinth[i][j]=new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.RED);
+                    labyrinth[i][j]=new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.WHITE);
                 }
-                dessin.add(labyrinth[i][j],i,j);
+                dessin.add(labyrinth[i][j],i+1,j+1);
             }
         }
         posX = l.getPosX();
@@ -59,7 +69,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         if(l.getCellule(posX,posY).isMur()){
             labyrinth[posX][posY].setFill(Color.BLACK);
         }else{
-            labyrinth[posX][posY].setFill(Color.RED);
+            labyrinth[posX][posY].setFill(Color.WHITE);
         }
         posX = l.getPosX();
         posY = l.getPosY();

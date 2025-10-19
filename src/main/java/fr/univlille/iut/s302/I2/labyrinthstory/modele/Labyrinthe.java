@@ -54,10 +54,12 @@ public class Labyrinthe {
 
     public void moov(int x,int y){
         if(!labyrinthe[x][y].isMur()){
-            posX = x;
-            posY = y;
+            if(posX >= x-1 && posX <= x+1 && posY >= y-1 && posY <= y+1){
+                posX = x;
+                posY = y;
+                notifyObserversDeplacement();
+            }
         }
-        notifyObserversDeplacement();
     }
 
     public void setTestLabyrinthe(){
