@@ -5,14 +5,12 @@ import java.util.Objects;
 public class Cellule {
     private int x;
     private int y;
+    private boolean Mur;
 
-    public Cellule(int x, int y) {
+    public Cellule(int x, int y,boolean Mur) {
         this.x = x;
         this.y = y;
-    }
-
-    public Cellule(int[] coords){
-        this(coords[0], coords[1]);
+        this.Mur = Mur;
     }
     
     public int getX() {
@@ -30,6 +28,7 @@ public class Cellule {
     public int[] toArray() {
         return new int[] {x, y};
     }
+    public boolean isMur() {return Mur;}
 
     @Override
     public boolean equals(Object o) {

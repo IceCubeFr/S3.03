@@ -17,7 +17,7 @@ public class MenuView extends Stage {
 
         conteneurPrincipal.getChildren().addAll(libreButton, progressButton);
         this.setScene(new Scene(conteneurPrincipal));
-        this.setTitle("Pixel Art");
+        this.setTitle("Menu");
         this.show();
     }
 }

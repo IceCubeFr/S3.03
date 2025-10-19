@@ -1,23 +1,34 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 public class Labyrinthe {
-    private Set<Cellule> walls;
+    private Cellule[][] labyrinthe;
     private int length;
     private int width;
     private boolean canSeeAll;
     private int posX = 0;
     private int posY = 0;
+    private ArrayList<LabyrintheObserver> observateurs = new ArrayList<>();
 
     public Labyrinthe(int length, int width, boolean canSeeAll){
         this.length = length;
         this.width = width;
         this.canSeeAll = canSeeAll;
-        this.walls = new HashSet<Cellule>();
+        this.labyrinthe = new Cellule[length][width];
+    }
+
+    public void add(LabyrintheObserver o) {
+        observateurs.add(o);
+    }
+
+    public void remove(LabyrintheObserver o) {
+        observateurs.remove(o);
     }
 
     public int getLength() {
@@ -28,7 +39,7 @@ public class Labyrinthe {
         return width;
     }
 
-    public Set<Cellule> getWalls() {return walls;}
+    public Cellule getCellule(int l, int w) {return labyrinthe[l][w];}
 
     public boolean isCanSeeAll() {return canSeeAll;}
 
@@ -62,5 +73,21 @@ public class Labyrinthe {
 
     public void goLeft(){
 
+    }
+
+    public void setTestLabyrinthe(){
+        for (int l=0;l<length;l++){
+            for(int w=0;w<width;w++){
+                labyrinthe[l][w] = new Cellule(l,w,false);
+            }
+        }
+        labyrinthe[3][3] = new Cellule(3,3,true);
+        notifyObserversLabyrinthe();
+    }
+
+    protected void notifyObserversLabyrinthe(){
+        for(LabyrintheObserver d: observateurs){
+            d.updateLabyrinthe(this);
+        }
     }
 }
