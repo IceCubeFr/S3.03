@@ -10,11 +10,7 @@ import javafx.application.Application;
 public class App extends Application {
 
     public void start(Stage primaryStage) {
-        Labyrinthe labyrinth = new Labyrinthe(10,10,true);
-        LabyView labyView = new LabyView();
-        labyrinth.add(labyView);
-        labyrinth.setTestLabyrinthe();
-        LabyrintheControleur labyControleur = new LabyrintheControleur(labyrinth,labyView);
+        MenuView mv = new MenuView();
     }
 
     public static void main(String[] args){
