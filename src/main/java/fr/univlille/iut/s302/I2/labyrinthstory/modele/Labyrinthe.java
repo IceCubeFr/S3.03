@@ -2,6 +2,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
 
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -73,7 +74,11 @@ public class Labyrinthe {
 
     protected void notifyObserversLabyrinthe(){
         for(LabyrintheObserver d: observateurs){
-            d.updateLabyrinthe(this);
+            try{
+                d.updateLabyrinthe(this);
+            }catch(FileNotFoundException e){
+                System.out.println("a");
+            }
         }
     }
 

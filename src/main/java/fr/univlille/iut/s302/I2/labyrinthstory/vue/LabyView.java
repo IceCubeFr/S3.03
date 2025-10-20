@@ -5,11 +5,21 @@ import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Tab;
+import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
+
+import java.awt.*;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 
 public class LabyView extends Stage implements  LabyrintheObserver {
     protected HBox conteneurPrincipal;
@@ -25,10 +35,10 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         conteneurPrincipal.getChildren().add(dessin);
 
         dessin.setOnMouseClicked(e -> {
-            controleur.deplacerUtilisateur((int)(e.getX()/TAILLE_PIXEL-1), (int)(e.getY()/TAILLE_PIXEL-1));
-            System.out.println((int)(e.getX()/TAILLE_PIXEL-1) + " " +  (int)(e.getY()/TAILLE_PIXEL-1));
+            controleur.deplacerUtilisateur((int)(e.getX()/TAILLE_PIXEL), (int)(e.getY()/TAILLE_PIXEL));
+            System.out.println((int)(e.getX()/TAILLE_PIXEL) + " " +  (int)(e.getY()/TAILLE_PIXEL));
         });
-        this.setScene(new Scene(conteneurPrincipal,240,240));
+        this.setScene(new Scene(conteneurPrincipal,0,0));
         this.setTitle("Labyrinth");
         this.show();
         this.getScene().setOnKeyPressed(e -> {
@@ -54,33 +64,28 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     public void setControleur(LabyrintheControleur controleur){this.controleur=controleur;}
 
     @Override
-    public void updateLabyrinthe(Labyrinthe l) {
+    public void updateLabyrinthe(Labyrinthe l){
         labyrinth = new Rectangle[l.getLength()][l.getWidth()];
-        for(int i=0;i<l.getLength()+2;i++){
-            dessin.add(new Rectangle(20,20,Color.GREEN),0,i);
-            dessin.add(new Rectangle(20,20,Color.GREEN),l.getWidth()+2,i);
-        }
-        for(int i=1;i<l.getWidth()+1;i++){
-            dessin.add(new Rectangle(20,20,Color.GREEN),i,0);
-            dessin.add(new Rectangle(20,20,Color.GREEN),i,l.getWidth()+1);
-        }
-
 
         for(int i=0;i<labyrinth.length;i++){
             for(int j=0;j<labyrinth[i].length;j++){
                 if(l.getCellule(i,j).isMur()){
-                    labyrinth[i][j]=new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.BLACK);
+                    try{
+                        labyrinth[i][j]=new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,new ImagePattern(new Image(new FileInputStream("img/buisson.png"))));
+                    }catch(FileNotFoundException e){
+                        System.out.println("a");
+                    }
                 }else{
                     labyrinth[i][j]=new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.WHITE);
                 }
-                dessin.add(labyrinth[i][j],i+1,j+1);
+                dessin.add(labyrinth[i][j],i,j);
             }
         }
         posX = l.getPosX();
         posY = l.getPosY();
         labyrinth[posX][posY].setFill(Color.BLUE);
-        this.setWidth((l.getWidth()+2) * this.TAILLE_PIXEL);
-        this.setHeight((l.getLength()+2) * this.TAILLE_PIXEL);
+        this.setWidth((l.getLength()) * this.TAILLE_PIXEL);
+        this.setHeight(33+(l.getWidth()) * this.TAILLE_PIXEL);
     }
 
     @Override

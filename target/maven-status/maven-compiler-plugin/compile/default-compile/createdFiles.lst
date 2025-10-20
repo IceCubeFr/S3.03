@@ -2,13 +2,13 @@ fr/univlille/iut/s302/I2/labyrinthstory/modele/Labyrinthe.class
 fr/univlille/iut/s302/I2/labyrinthstory/controleur/LabyrintheControleur.class
 fr/univlille/iut/s302/I2/labyrinthstory/modele/Utilisateur.class
 fr/univlille/iut/s302/I2/labyrinthstory/modele/Cellule.class
-fr/univlille/iut/s302/I2/labyrinthstory/vue/LabyrintheObserver.class
 fr/univlille/iut/s302/I2/labyrinthstory/vue/MenuView.class
+fr/univlille/iut/s302/I2/labyrinthstory/vue/LabyrintheObserver.class
 fr/univlille/iut/s302/I2/labyrinthstory/vue/LabyView.class
 fr/univlille/iut/s302/I2/labyrinthstory/modele/ModeProgress.class
 fr/univlille/iut/s302/I2/labyrinthstory/modele/Challenge.class
 fr/univlille/iut/s302/I2/labyrinthstory/vue/LabyView$1.class
-fr/univlille/iut/s302/I2/labyrinthstory/modele/Difficulty.class
 fr/univlille/iut/s302/I2/labyrinthstory/modele/Etape.class
 fr/univlille/iut/s302/I2/labyrinthstory/modele/ModeLibre.class
+fr/univlille/iut/s302/I2/labyrinthstory/modele/Difficulty.class
 fr/univlille/iut/s302/I2/labyrinthstory/App.class
