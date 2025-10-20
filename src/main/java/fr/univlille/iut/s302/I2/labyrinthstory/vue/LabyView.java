@@ -73,7 +73,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
                     try{
                         labyrinth[i][j]= new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,new ImagePattern(new Image(new FileInputStream("img/buisson.png"))));
                     }catch(FileNotFoundException e){
-                        e.printStackTrace();
+                        labyrinth[i][j]= new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL, Color.BLACK);
                     }
                 }else{
                     labyrinth[i][j]=new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.WHITE);

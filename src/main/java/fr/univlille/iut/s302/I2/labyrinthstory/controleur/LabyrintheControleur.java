@@ -15,8 +15,11 @@ public class LabyrintheControleur {
     }
 
     public void deplacerUtilisateur(int x, int y){
-        modele.moov(x,y);
+        if(this.isMoveLegal(x, y)){
+            modele.moov(x,y);
+        }
     }
     public int getx() {return this.modele.getPosX();}
     public int gety() {return this.modele.getPosY();}
+    public boolean isMoveLegal(int x, int y){return Math.abs(x - this.getx()) <= 1 && Math.abs(y - this.gety()) <= 1 && (x == this.getx() || y == this.gety());}
 }
