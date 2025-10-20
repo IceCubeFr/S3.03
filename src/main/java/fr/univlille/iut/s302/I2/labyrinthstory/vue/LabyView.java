@@ -29,15 +29,8 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     private final int TAILLE_PIXEL = 20;
     private int posX;
     private int posY;
-    private Rectangle BUISSON;
 
     public LabyView(){
-        try{
-            BUISSON = new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,new ImagePattern(new Image(new FileInputStream("img/buisson.png"))));
-        }catch(FileNotFoundException e){
-            e.printStackTrace();
-        }
-
         conteneurPrincipal = new HBox();
         conteneurPrincipal.getChildren().add(dessin);
 
@@ -77,7 +70,11 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         for(int i=0;i<labyrinth.length;i++){
             for(int j=0;j<labyrinth[i].length;j++){
                 if(l.getCellule(i,j).isMur()){
-                    labyrinth[i][j]= BUISSON;
+                    try{
+                        labyrinth[i][j]= new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,new ImagePattern(new Image(new FileInputStream("img/buisson.png"))));
+                    }catch(FileNotFoundException e){
+                        e.printStackTrace();
+                    }
                 }else{
                     labyrinth[i][j]=new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.WHITE);
                 }
