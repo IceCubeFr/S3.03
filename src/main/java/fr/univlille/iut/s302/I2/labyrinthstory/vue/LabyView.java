@@ -45,7 +45,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         title.setFont(new Font(32));
         title.setPadding(new Insets(10));
         HBox level = new HBox();
-        Label desc = new Label("Niveau de test. Tentative : N/A.");
+        Label desc = new Label("Niveau de test. Tentative : N/A.\nPour vous déplacer, cliquez sur la case que vous souhaitez ou sur :\nZ ou Flèche haut : Vers le haut\nQ ou Flèche gauche ; Vers la gauche\nS ou Flèche bas : Vers le bas\nD ou Flèche droite : Vers la droite");
         desc.setPadding(new Insets(30));
         Label time = new Label("Temps: 0s");
         Timeline timeline = new Timeline(
