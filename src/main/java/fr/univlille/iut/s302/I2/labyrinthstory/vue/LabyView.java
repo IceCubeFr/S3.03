@@ -63,23 +63,36 @@ public class LabyView extends Stage implements  LabyrintheObserver {
 
     public void setControleur(LabyrintheControleur controleur){this.controleur=controleur;}
 
+    public void paintWall(int x, int y) {
+        if(x < 0 || y < 0 || x >= this.labyrinth.length || y >= this.labyrinth[0].length){return;}
+        try{
+            labyrinth[x][y]= new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,new ImagePattern(new Image(new FileInputStream("img/buisson.png"))));
+        }catch(Exception e){
+            labyrinth[x][y]= new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL, Color.BLACK);
+        }
+    }
+
     @Override
     public void updateLabyrinthe(Labyrinthe l){
         labyrinth = new Rectangle[l.getLength()][l.getWidth()];
+        for(int i = 0; i < labyrinth[0].length + 2; i++) {
+            dessin.add(new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.BLACK),0,i);
+        }
+        for(int i = 0; i < l.getWidth(); i++){
+            dessin.add(new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.BLACK),i+1,0);
 
-        for(int i=0;i<labyrinth.length;i++){
-            for(int j=0;j<labyrinth[i].length;j++){
+            for(int j = 0; j < l.getLength(); j++){
                 if(l.getCellule(i,j).isMur()){
-                    try{
-                        labyrinth[i][j]= new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,new ImagePattern(new Image(new FileInputStream("img/buisson.png"))));
-                    }catch(FileNotFoundException e){
-                        labyrinth[i][j]= new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL, Color.BLACK);
-                    }
+                    paintWall(i,j);
                 }else{
                     labyrinth[i][j]=new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.WHITE);
                 }
-                dessin.add(labyrinth[i][j],i,j);
+                dessin.add(labyrinth[i][j],i+1,j+1);
             }
+            dessin.add(new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.BLACK),i+1,labyrinth[0].length+1);
+        }
+        for(int i = 0; i < labyrinth[0].length + 2; i++) {
+            dessin.add(new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.BLACK),labyrinth.length+1,i);
         }
         posX = l.getPosX();
         posY = l.getPosY();
