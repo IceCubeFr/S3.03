@@ -18,7 +18,6 @@ public class LabyrintheControleur {
         if(this.isMoveLegal(x, y)){
             modele.moov(x,y);
         }
-        System.out.println("Position joueur : (" + this.getx() + ";" + this.gety() + ")");
     }
     public int getx() {return this.modele.getPosX();}
     public int gety() {return this.modele.getPosY();}
