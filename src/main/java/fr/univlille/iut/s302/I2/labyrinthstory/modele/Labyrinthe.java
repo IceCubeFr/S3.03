@@ -53,6 +53,7 @@ public class Labyrinthe {
 
 
     public void moov(int x,int y){
+        if(x < 0 || y < 0 || x >= this.length || y >= this.width){return;}
         if(!labyrinthe[x][y].isMur()){
             if(posX >= x-1 && posX <= x+1 && posY >= y-1 && posY <= y+1){
                 posX = x;

@@ -28,10 +28,27 @@ public class LabyView extends Stage implements  LabyrintheObserver {
             controleur.deplacerUtilisateur((int)(e.getX()/TAILLE_PIXEL-1), (int)(e.getY()/TAILLE_PIXEL-1));
             System.out.println((int)(e.getX()/TAILLE_PIXEL-1) + " " +  (int)(e.getY()/TAILLE_PIXEL-1));
         });
-
         this.setScene(new Scene(conteneurPrincipal,240,240));
         this.setTitle("Labyrinth");
         this.show();
+        this.getScene().setOnKeyPressed(e -> {
+            switch(e.getCode()) {
+                case Z, UP:
+                    controleur.deplacerUtilisateur(controleur.getx(), controleur.gety() - 1);
+                    break;
+                case D, RIGHT:
+                    controleur.deplacerUtilisateur(controleur.getx()+1, controleur.gety());
+                    break;
+                case S, DOWN:
+                    controleur.deplacerUtilisateur(controleur.getx(), controleur.gety() + 1);
+                    break;
+                case Q, LEFT:
+                    controleur.deplacerUtilisateur(controleur.getx() - 1, controleur.gety());
+                    break;
+                default:
+                    break;
+            }
+        });
     }
 
     public void setControleur(LabyrintheControleur controleur){this.controleur=controleur;}

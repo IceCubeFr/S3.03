@@ -17,4 +17,6 @@ public class LabyrintheControleur {
     public void deplacerUtilisateur(int x, int y){
         modele.moov(x,y);
     }
+    public int getx() {return this.modele.getPosX();}
+    public int gety() {return this.modele.getPosY();}
 }
