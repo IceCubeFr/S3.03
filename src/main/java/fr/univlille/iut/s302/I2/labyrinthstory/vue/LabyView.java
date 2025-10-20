@@ -2,43 +2,71 @@ package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
 import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import javafx.util.Duration;
 
-import java.awt.*;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
 public class LabyView extends Stage implements  LabyrintheObserver {
-    protected HBox conteneurPrincipal;
+    protected VBox conteneurPrincipal;
     protected LabyrintheControleur controleur;
     protected Rectangle[][] labyrinth;
     protected GridPane dessin = new GridPane();
     private final int TAILLE_PIXEL = 20;
+    private int timer;
     private int posX;
     private int posY;
 
     public LabyView(){
-        conteneurPrincipal = new HBox();
-        conteneurPrincipal.getChildren().add(dessin);
+        timer = 0;
+        conteneurPrincipal = new VBox();
+        Label title = new Label("Labyrinthe");
+        title.setFont(new Font(32));
+        title.setPadding(new Insets(10));
+        HBox level = new HBox();
+        Label desc = new Label("Niveau de test. Tentative : N/A.");
+        desc.setPadding(new Insets(30));
+        Label time = new Label("Temps: 0s");
+        Timeline timeline = new Timeline(
+                new KeyFrame(Duration.seconds(1), event -> {
+                    timer++;
+                    time.setText("Temps: " + timer + "s");
+                })
+        );
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
+        dessin.setPadding(new Insets(100));
+        level.getChildren().addAll(dessin);
+        conteneurPrincipal.getChildren().addAll(title, desc, level, time);
+        conteneurPrincipal.setPadding(new Insets(30, 0, 0, 50));
 
         dessin.setOnMouseClicked(e -> {
             controleur.deplacerUtilisateur((int)(e.getX()/TAILLE_PIXEL), (int)(e.getY()/TAILLE_PIXEL));
             System.out.println((int)(e.getX()/TAILLE_PIXEL) + " " +  (int)(e.getY()/TAILLE_PIXEL));
         });
         this.setScene(new Scene(conteneurPrincipal,0,0));
+        this.setFullScreen(true);
         this.setTitle("Labyrinth");
         this.show();
         this.getScene().setOnKeyPressed(e -> {
