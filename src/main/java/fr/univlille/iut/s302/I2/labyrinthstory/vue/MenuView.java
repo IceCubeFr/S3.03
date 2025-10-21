@@ -1,7 +1,9 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLibreControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -60,11 +62,10 @@ public class MenuView extends Stage {
         HBox.setHgrow(libreButton, Priority.ALWAYS);
         VBox.setVgrow(libreButton, Priority.ALWAYS);
         libreButton.setOnAction(e -> {
-            Labyrinthe labyrinth = new Labyrinthe(10,10,true);
-            LabyView labyView = new LabyView();
-            labyrinth.add(labyView);
-            labyrinth.setTestLabyrinthe();
-            LabyrintheControleur labyControleur = new LabyrintheControleur(labyrinth,labyView);
+            ModeLibre ml = new ModeLibre();
+            ModeLibreView mlv = new ModeLibreView();
+            ml.add(mlv);
+            ModeLibreControleur mlc = new ModeLibreControleur(ml,mlv);
         });
         Button progressButton = new Button("Mode progression");
         HBox.setHgrow(progressButton, Priority.ALWAYS);

@@ -65,7 +65,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
             controleur.deplacerUtilisateur((int)(e.getX()/TAILLE_PIXEL - 6), (int)(e.getY()/TAILLE_PIXEL - 6));
         });
         this.setScene(new Scene(conteneurPrincipal,0,0));
-        this.setFullScreen(true);
+        this.setFullScreen(false);
         this.setTitle("Labyrinth");
         this.show();
         this.getScene().setOnKeyPressed(e -> {
