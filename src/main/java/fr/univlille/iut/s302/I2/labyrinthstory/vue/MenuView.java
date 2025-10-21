@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
@@ -55,17 +56,20 @@ public class MenuView extends Stage {
         HBox content = new HBox();
         HBox.setHgrow(content, Priority.ALWAYS);
         VBox.setVgrow(content, Priority.ALWAYS);
-        Button libreButton = new Button("Mode libre");
-        this.setButtonStyle(libreButton, "file:img/plan_libre.jpg");
-        HBox.setHgrow(libreButton, Priority.ALWAYS);
-        VBox.setVgrow(libreButton, Priority.ALWAYS);
-        libreButton.setOnAction(e -> {
+        ImageView libreButton = new ImageView(new Image(""));
+        libreButton.setFitWidth(200);
+        libreButton.setFitHeight(200);
+        libreButton.setPreserveRatio(true);
+        libreButton.setOnMouseClicked(e -> {
             Labyrinthe labyrinth = new Labyrinthe(10,10,true);
             LabyView labyView = new LabyView();
             labyrinth.add(labyView);
             labyrinth.setTestLabyrinthe();
             LabyrintheControleur labyControleur = new LabyrintheControleur(labyrinth,labyView);
         });
+        libreButton.setOnMouseEntered(e -> libreButton.setOpacity(0.8));
+        libreButton.setOnMouseExited(e -> libreButton.setOpacity(1.0));
+        libreButton.setStyle("-fx-cursor: hand;");
         Button progressButton = new Button("Mode progression");
         HBox.setHgrow(progressButton, Priority.ALWAYS);
         VBox.setVgrow(progressButton, Priority.ALWAYS);
