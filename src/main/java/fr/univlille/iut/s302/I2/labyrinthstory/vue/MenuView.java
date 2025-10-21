@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
@@ -16,6 +17,7 @@ import javafx.stage.Stage;
 import javafx.scene.control.TextField;
 
 import java.io.FileInputStream;
+import java.util.List;
 
 public class MenuView extends Stage {
 
@@ -28,13 +30,18 @@ public class MenuView extends Stage {
                     img,
                     BackgroundRepeat.NO_REPEAT,
                     BackgroundRepeat.NO_REPEAT,
-                    BackgroundPosition.CENTER,
+                    BackgroundPosition.DEFAULT,
                     new BackgroundSize(
                             BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, true, true
                     )
             );
-            b.setBackground(new Background(bgImage));
-            b.setStyle(b.getStyle() + "-fx-border-color: black; -fx-border-radius: 10px; -fx-border-width: 3px;");
+            BackgroundFill roundedMask = new BackgroundFill(
+                    Color.rgb(0, 0, 0, 0.7),
+                    new CornerRadii(30),
+                    Insets.EMPTY
+            );
+            b.setBackground(new Background(List.of(roundedMask), List.of(bgImage)));
+            b.setStyle(b.getStyle() + "-fx-border-color: black; -fx-border-radius: 20px; -fx-border-width: 3px;");
         } catch(Exception e) {
             b.setStyle("-fx-background-color: red;");
         }
@@ -58,7 +65,10 @@ public class MenuView extends Stage {
         HBox.setHgrow(content, Priority.ALWAYS);
         VBox.setVgrow(content, Priority.ALWAYS);
         Button libreButton = new Button("Mode libre");
-        this.setButtonStyle(libreButton, "file:img/plan_libre.jpg");
+        libreButton.setPadding(new Insets(400, 10, 10, 10));
+        HBox.setHgrow(libreButton, Priority.ALWAYS);
+        libreButton.setMinWidth(400);
+        setButtonStyle(libreButton, "file:img/plan_de_travail.png");
         HBox.setHgrow(libreButton, Priority.ALWAYS);
         VBox.setVgrow(libreButton, Priority.ALWAYS);
         libreButton.setOnAction(e -> {
@@ -71,7 +81,7 @@ public class MenuView extends Stage {
         HBox.setHgrow(progressButton, Priority.ALWAYS);
         VBox.setVgrow(progressButton, Priority.ALWAYS);
 
-        content.getChildren().addAll(libreButton, progressButton);
+        content.getChildren().addAll(libreButton);
 
         conteneurPrincipal.setTop(header);
         conteneurPrincipal.setCenter(content);
