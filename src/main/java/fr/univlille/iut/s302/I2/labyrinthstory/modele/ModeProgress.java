@@ -35,6 +35,14 @@ public class ModeProgress {
         return utilisateur.getNom();
     }
 
+    public ArrayList<Etape> getEtapes(){
+        return utilisateur.getEtapes();
+    }
+
+    public int getEtapeMax(){
+        return utilisateur.getEtapeMax();
+    }
+
     protected void notifyObservers(){
         for(ModeProgressObserver d: observateurs){
             d.update(this);

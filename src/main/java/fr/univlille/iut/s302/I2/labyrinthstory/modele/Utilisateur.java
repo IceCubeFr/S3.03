@@ -14,7 +14,7 @@ public class Utilisateur {
     public Utilisateur(String nom) {
         this.ID = cpt;
         this.score = 0;
-        this.etapeMax = 0;
+        this.etapeMax = 1;
         this.nom = nom;
         etapes = new ArrayList<>();
         for(int i = 1; i <= 3; i++){
@@ -37,6 +37,10 @@ public class Utilisateur {
 
     public int getEtapeMax() {
         return etapeMax;
+    }
+
+    public ArrayList<Etape> getEtapes() {
+        return etapes;
     }
 
     public void setNom(String nom) {
