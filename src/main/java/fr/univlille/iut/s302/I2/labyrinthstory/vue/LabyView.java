@@ -124,8 +124,6 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         posX = l.getPosX();
         posY = l.getPosY();
         labyrinth[posX][posY].setFill(Color.BLUE);
-        this.setWidth((l.getLength()) * this.TAILLE_PIXEL);
-        this.setHeight(33+(l.getWidth()) * this.TAILLE_PIXEL);
     }
 
     @Override

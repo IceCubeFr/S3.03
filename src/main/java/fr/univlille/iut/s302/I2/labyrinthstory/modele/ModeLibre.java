@@ -8,9 +8,9 @@ import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeLibreView;
 import java.util.ArrayList;
 
 public class ModeLibre {
-    protected Labyrinthe labyrinthe;
-    protected LabyView labyView;
-    protected LabyrintheControleur labyControleur;
+    private Labyrinthe labyrinthe;
+    private LabyView labyView;
+    private LabyrintheControleur labyControleur;
     private int l = 10;
     private int w = 10;
     private double p = 0.5;

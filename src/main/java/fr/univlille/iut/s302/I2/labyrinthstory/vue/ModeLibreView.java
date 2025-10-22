@@ -27,8 +27,7 @@ public class ModeLibreView extends Stage {
         });
         conteneurPrincipal.getChildren().addAll(spinnerLenght,spinnerWidth,sliderPourcentage,buttonCreerLaby);
         this.setScene(new Scene(conteneurPrincipal,600,100));
-        this.setFullScreen(false);
-        this.setTitle("Labyrinth");
+        this.setTitle("Mode Libre");
         this.show();
     }
 
