@@ -7,7 +7,7 @@ import java.util.*;
 
 public class Labyrinthe {
     private Cellule[][] labyrinthe;
-    private int length;
+    private int height;
     private int width;
     private boolean canSeeAll;
     private int posX;
@@ -17,13 +17,13 @@ public class Labyrinthe {
     private Cellule sortie;
     private ArrayList<LabyrintheObserver> observateurs = new ArrayList<>();
 
-    public Labyrinthe(int length, int width, boolean canSeeAll){
+    public Labyrinthe(int height, int width, boolean canSeeAll){
         this.posX = 0;
         this.posY = 0;
-        this.length = length;
+        this.height = height;
         this.width = width;
         this.canSeeAll = canSeeAll;
-        this.labyrinthe = new Cellule[length][width];
+        this.labyrinthe = new Cellule[this.height][width];
     }
 
     public void add(LabyrintheObserver o) {
@@ -34,15 +34,18 @@ public class Labyrinthe {
         observateurs.remove(o);
     }
 
-    public int getLength() {
-        return length;
+    public int getHeight() {
+        return height;
     }
 
     public int getWidth() {
         return width;
     }
 
-    public Cellule getCellule(int l, int w) {return labyrinthe[l][w];}
+    public Cellule getCellule(int h, int w) {
+        if(h < 0 || h >= this.getHeight() || w < 0 || w >= this.getWidth()) {return null;}
+        return labyrinthe[h][w];
+    }
 
     public boolean isCanSeeAll() {return canSeeAll;}
 
@@ -55,8 +58,8 @@ public class Labyrinthe {
     }
 
 
-    public void moov(int x,int y){
-        if(x < 0 || y < 0 || x >= this.length || y >= this.width){return;}
+    public void move(int x, int y){
+        if(x < 0 || y < 0 || x >= this.height || y >= this.width){return;}
         if(!labyrinthe[x][y].isMur()){
             posX = x;
             posY = y;
@@ -65,7 +68,7 @@ public class Labyrinthe {
     }
 
     public void setTestLabyrinthe(){
-        for (int l=0;l<length;l++){
+        for (int l = 0; l< height; l++){
             for(int w=0;w<width;w++){
                 labyrinthe[l][w] = new Cellule(l,w,false);
             }
@@ -92,13 +95,13 @@ public class Labyrinthe {
         }
     }
     protected void genererContour(){
-        for (int l=0;l<this.length;l++){
+        for (int l = 0; l<this.height; l++){
             this.labyrinthe[l][0] = new Cellule(l, 0, true);
             this.labyrinthe[l][this.width-1] = new Cellule(l, this.width, true);
         }
         for (int w=0; w<this.width; w++){
             this.labyrinthe[0][w] = new Cellule(0, w, true);
-            this.labyrinthe[this.length-1][w] = new Cellule(this.length, w, true);
+            this.labyrinthe[this.height -1][w] = new Cellule(this.height, w, true);
         }
         this.entree = new Cellule(2, 0, false);
         this.labyrinthe[2][0] = entree;
@@ -107,23 +110,23 @@ public class Labyrinthe {
         int sort;
         int alea = mur.nextInt(2);
         if(alea == 0){
-            sort = sortie.nextInt(this.length);
+            sort = sortie.nextInt(this.height);
             this.labyrinthe[sort][this.width] = new Cellule(sort, this.width, false);
         }
         if(alea == 1){
             sort = sortie.nextInt(this.width);
-            this.labyrinthe[this.length][sort] = new Cellule(this.length, sort, false);
+            this.labyrinthe[this.height][sort] = new Cellule(this.height, sort, false);
         }
     }
 
-    protected void cheminAlea(){
+    public void cheminAlea(){
         this.chemin.add(this.entree);
         Cellule c = entree;
         Random rand = new Random();
         int alea;
         while((c.getX()!=this.sortie.getX()) && (c.getY()!=this.sortie.getY())){
             alea =  rand.nextInt(4);
-            if(alea==0 && c.getX()<this.length){
+            if(alea==0 && c.getX()<this.height){
                 c = this.labyrinthe[c.getX()+1][c.getY()];
                 this.chemin.add(c);
             }else if(alea==1 && c.getY()!=this.width) {
@@ -137,5 +140,47 @@ public class Labyrinthe {
                 this.chemin.add(c);
             }
         }
+    }
+
+    public void entreeSortie(){
+        this.entree = new Cellule(2, 0, false);
+        this.labyrinthe[2][0] = entree;
+        Random mur = new Random();
+        Random sortie = new Random();
+        int sort;
+        int alea = mur.nextInt(2);
+        if(alea == 0){
+            sort = sortie.nextInt(this.height);
+            this.labyrinthe[sort][this.width] = new Cellule(sort, this.width, false);
+        }
+        if(alea == 1){
+            sort = sortie.nextInt(this.width);
+            this.labyrinthe[this.height][sort] = new Cellule(this.height, sort, false);
+        }
+    }
+
+
+    public int genererLabyrinthe(int pourcentage){
+        this.entreeSortie();
+        this.cheminAlea();
+        int limite = (pourcentage * (this.width*this.height) )/100;
+        int i =0;
+        Random alea = new Random();
+        while(i<limite){
+            for (int x = 0; x < this.height; x++) {
+                for (int y = 0; y < this.width; y++) {
+                    if (!this.chemin.contains(this.labyrinthe[x][y])) {
+                        if (alea.nextInt(2) == 1 && !(this.labyrinthe[x][y].isMur())) {
+                            this.labyrinthe[x][y] = new Cellule(x, y, true);
+                            i++;
+                        }
+                    }
+                    if(i>=limite){
+                        return 1;
+                    }
+                }
+            }
+        }
+        return 0;
     }
 }

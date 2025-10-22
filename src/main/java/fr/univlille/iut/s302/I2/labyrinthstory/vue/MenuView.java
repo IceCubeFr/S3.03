@@ -32,26 +32,24 @@ public class MenuView extends Stage {
                     img,
                     BackgroundRepeat.NO_REPEAT,
                     BackgroundRepeat.NO_REPEAT,
-                    BackgroundPosition.DEFAULT,
+                    BackgroundPosition.CENTER,
                     new BackgroundSize(
                             BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, true, true
                     )
             );
-            BackgroundFill roundedMask = new BackgroundFill(
-                    Color.rgb(0, 0, 0, 0.7),
-                    new CornerRadii(30),
-                    Insets.EMPTY
-            );
-            b.setBackground(new Background(List.of(roundedMask), List.of(bgImage)));
-            b.setStyle(b.getStyle() + "-fx-border-color: black; -fx-border-radius: 20px; -fx-border-width: 3px;");
+            b.setBackground(new Background(bgImage));
+            b.setStyle(b.getStyle() + "-fx-text-fill: white; -fx-font-size: 20px;");
+            b.setPadding(new Insets(400, 10, 10, 10));
+            b.setMinWidth(400);
+            HBox.setHgrow(b, Priority.ALWAYS);
+            VBox.setVgrow(b, Priority.ALWAYS);
         } catch(Exception e) {
             b.setStyle("-fx-background-color: red;");
         }
 
     }
 
-    public MenuView() {
-        conteneurPrincipal = new BorderPane();
+    public static HBox getHeader() {
         HBox header = new HBox();
         HBox.setHgrow(header, Priority.ALWAYS);
         header.setStyle("-fx-background-color: lightgray;");
@@ -62,23 +60,25 @@ public class MenuView extends Stage {
         Label title = new Label("Une histoire de Labyrinthes");
         title.setPadding(new Insets(10));
         header.getChildren().addAll(leftSpace, title,  rightSpace);
+        return header;
+    }
+
+    public MenuView() {
+        conteneurPrincipal = new BorderPane();
+        HBox header = getHeader();
 
         HBox content = new HBox();
         HBox.setHgrow(content, Priority.ALWAYS);
         VBox.setVgrow(content, Priority.ALWAYS);
         Button libreButton = new Button("Mode libre");
-        libreButton.setPadding(new Insets(400, 10, 10, 10));
-        HBox.setHgrow(libreButton, Priority.ALWAYS);
-        libreButton.setMinWidth(400);
         setButtonStyle(libreButton, "file:img/plan_de_travail.png");
-        HBox.setHgrow(libreButton, Priority.ALWAYS);
-        VBox.setVgrow(libreButton, Priority.ALWAYS);
         libreButton.setOnAction(e -> {
             ModeLibre ml = new ModeLibre();
             ModeLibreView mlv = new ModeLibreView();
             ModeLibreControleur mlc = new ModeLibreControleur(ml,mlv);
         });
         Button progressButton = new Button("Mode progression");
+        setButtonStyle(progressButton, "file:img/foret.png");
         HBox.setHgrow(progressButton, Priority.ALWAYS);
         VBox.setVgrow(progressButton, Priority.ALWAYS);
         progressButton.setOnAction(e -> {
@@ -92,6 +92,7 @@ public class MenuView extends Stage {
         conteneurPrincipal.setTop(header);
         conteneurPrincipal.setCenter(content);
         this.setScene(new Scene(conteneurPrincipal));
+        this.setResizable(false);
         this.setTitle("Menu");
         this.show();
     }

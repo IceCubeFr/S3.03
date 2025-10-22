@@ -2,7 +2,6 @@ package fr.univlille.iut.s302.I2.labyrinthstory.controleur;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyView;
-import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
 
 public class LabyrintheControleur {
     private Labyrinthe modele;
@@ -16,7 +15,7 @@ public class LabyrintheControleur {
 
     public void deplacerUtilisateur(int x, int y){
         if(this.isMoveLegal(x, y)){
-            modele.moov(x,y);
+            modele.move(x,y);
         }
     }
     public int getx() {return this.modele.getPosX();}

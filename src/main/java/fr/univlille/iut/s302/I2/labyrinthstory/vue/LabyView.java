@@ -6,27 +6,19 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.Tab;
 import javafx.scene.image.Image;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
-import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
-import javafx.scene.text.Text;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import javafx.util.Duration;
 
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
 
 public class LabyView extends Stage implements  LabyrintheObserver {
     protected VBox conteneurPrincipal;
@@ -86,6 +78,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
                     break;
             }
         });
+        this.setFullScreen(true);
     }
 
     public void setControleur(LabyrintheControleur controleur){this.controleur=controleur;}
@@ -101,11 +94,11 @@ public class LabyView extends Stage implements  LabyrintheObserver {
 
     @Override
     public void updateLabyrinthe(Labyrinthe l){
-        labyrinth = new Rectangle[l.getLength()][l.getWidth()];
+        labyrinth = new Rectangle[l.getHeight()][l.getWidth()];
         for(int i = 0; i < labyrinth[0].length + 2; i++) {
             dessin.add(new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.BLACK),0,i);
         }
-        for(int i = 0; i < l.getLength(); i++){
+        for(int i = 0; i < l.getHeight(); i++){
             dessin.add(new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.BLACK),i+1,0);
 
             for(int j = 0; j < l.getWidth(); j++){
