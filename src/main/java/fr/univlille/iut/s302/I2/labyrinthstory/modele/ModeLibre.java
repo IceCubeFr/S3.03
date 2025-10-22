@@ -24,6 +24,7 @@ public class ModeLibre {
         this.w = w;
         this.p = p;
         labyrinthe = new Labyrinthe(l,w,true);
+        labyrinthe.genererLabyrinthe((int)(p*100));
         labyView = new LabyView();
         labyrinthe.add(labyView);
         labyrinthe.setTestLabyrinthe();
