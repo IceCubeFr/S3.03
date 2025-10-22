@@ -17,7 +17,7 @@ public class ModeLibre {
     private ArrayList<ModeLibreView> observateurs = new ArrayList<>();
 
     public void creerLabyrinthe() {
-        creerLabyrinthe(10, 10, 0.5);
+        creerLabyrinthe(15, 10, 0.5);
     }
 
     public void creerLabyrinthe(int l, int w, double p){

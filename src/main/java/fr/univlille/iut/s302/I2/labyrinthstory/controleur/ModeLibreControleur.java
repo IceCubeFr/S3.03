@@ -18,6 +18,9 @@ public class ModeLibreControleur {
     public void creerLabyrinth(){
         modele.creerLabyrinthe();
     }
+    public void creerLabyrinth(int l, int w, double p){
+        modele.creerLabyrinthe(l, w, p);
+    }
 
     public void setValues(int l, int w,double p){
         modele.setL(l);

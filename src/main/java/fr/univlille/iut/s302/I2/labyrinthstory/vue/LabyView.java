@@ -33,7 +33,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     protected LabyrintheControleur controleur;
     protected Rectangle[][] labyrinth;
     protected GridPane dessin = new GridPane();
-    private final int TAILLE_PIXEL = 20;
+    private final static int TAILLE_PIXEL = 20;
     private int timer;
     private int posX;
     private int posY;
@@ -105,10 +105,10 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         for(int i = 0; i < labyrinth[0].length + 2; i++) {
             dessin.add(new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.BLACK),0,i);
         }
-        for(int i = 0; i < l.getWidth(); i++){
+        for(int i = 0; i < l.getLength(); i++){
             dessin.add(new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.BLACK),i+1,0);
 
-            for(int j = 0; j < l.getLength(); j++){
+            for(int j = 0; j < l.getWidth(); j++){
                 if(l.getCellule(i,j).isMur()){
                     paintWall(i,j);
                 }else{

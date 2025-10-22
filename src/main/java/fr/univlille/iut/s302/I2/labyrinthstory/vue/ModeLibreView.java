@@ -16,14 +16,14 @@ public class ModeLibreView extends Stage {
     protected ModeLibreControleur controleur;
     protected HBox conteneurPrincipal = new HBox();;
     protected Button buttonCreerLaby = new Button("Creer labyrinthe");
-    protected Spinner spinnerLenght = new Spinner(10,200,0);
-    protected Spinner spinnerWidth = new Spinner(10,200,0);
+    protected Spinner<Integer> spinnerLenght = new Spinner<>(10,200,0);
+    protected Spinner<Integer> spinnerWidth = new Spinner<>(10,200,0);
     protected Slider sliderPourcentage = new Slider(0.0,1.0,0.0);
 
     public ModeLibreView() {
         buttonCreerLaby.setOnAction(e -> {
-            controleur.setValues((int) spinnerLenght.getValue(),(int) spinnerWidth.getValue(),sliderPourcentage.getValue());
-            controleur.creerLabyrinth();
+            controleur.creerLabyrinth(spinnerLenght.getValue(),spinnerWidth.getValue(),sliderPourcentage.getValue());
+            this.close();
         });
         conteneurPrincipal.getChildren().addAll(spinnerLenght,spinnerWidth,sliderPourcentage,buttonCreerLaby);
         this.setScene(new Scene(conteneurPrincipal,600,100));
