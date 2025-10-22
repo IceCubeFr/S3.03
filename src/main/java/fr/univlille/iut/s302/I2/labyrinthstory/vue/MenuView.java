@@ -1,9 +1,11 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ChoisirUtilisateurControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLibreControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeProgress;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -74,14 +76,18 @@ public class MenuView extends Stage {
         libreButton.setOnAction(e -> {
             ModeLibre ml = new ModeLibre();
             ModeLibreView mlv = new ModeLibreView();
-            ml.add(mlv);
             ModeLibreControleur mlc = new ModeLibreControleur(ml,mlv);
         });
         Button progressButton = new Button("Mode progression");
         HBox.setHgrow(progressButton, Priority.ALWAYS);
         VBox.setVgrow(progressButton, Priority.ALWAYS);
+        progressButton.setOnAction(e -> {
+            ModeProgress mp = new ModeProgress();
+            ChoisirUtilisateurView cuv = new ChoisirUtilisateurView();
+            ChoisirUtilisateurControleur cuc = new ChoisirUtilisateurControleur(mp,cuv);
+        });
 
-        content.getChildren().addAll(libreButton);
+        content.getChildren().addAll(libreButton,progressButton);
 
         conteneurPrincipal.setTop(header);
         conteneurPrincipal.setCenter(content);

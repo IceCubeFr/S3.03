@@ -15,12 +15,13 @@ import javafx.stage.Stage;
 public class ModeLibreView extends Stage {
     protected ModeLibreControleur controleur;
     protected HBox conteneurPrincipal = new HBox();;
-    protected Button buttonCreerLaby = new Button("Creer labyrinthe");
-    protected Spinner<Integer> spinnerLenght = new Spinner<>(10,200,0);
-    protected Spinner<Integer> spinnerWidth = new Spinner<>(10,200,0);
-    protected Slider sliderPourcentage = new Slider(0.0,1.0,0.0);
 
     public ModeLibreView() {
+        Button buttonCreerLaby = new Button("Creer labyrinthe");
+        Spinner<Integer> spinnerLenght = new Spinner<>(10,200,10);
+        Spinner<Integer> spinnerWidth = new Spinner<>(10,200,10);
+        Slider sliderPourcentage = new Slider(0.0,1.0,0.5);
+
         buttonCreerLaby.setOnAction(e -> {
             controleur.creerLabyrinth(spinnerLenght.getValue(),spinnerWidth.getValue(),sliderPourcentage.getValue());
             this.close();
@@ -32,10 +33,4 @@ public class ModeLibreView extends Stage {
     }
 
     public void setControleur(ModeLibreControleur controleur){this.controleur=controleur;}
-
-    public void update(ModeLibre modeLibre){
-        spinnerLenght.increment(modeLibre.getL());
-        spinnerWidth.increment(modeLibre.getW());
-        sliderPourcentage.setValue(modeLibre.getP());
-    }
 }

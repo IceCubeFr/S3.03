@@ -14,7 +14,6 @@ public class ModeLibre {
     private int l;
     private int w;
     private double p;
-    private ArrayList<ModeLibreView> observateurs = new ArrayList<>();
 
     public void creerLabyrinthe() {
         creerLabyrinthe(15, 10, 0.5);
@@ -31,19 +30,6 @@ public class ModeLibre {
         labyControleur = new LabyrintheControleur(labyrinthe,labyView);
     }
 
-    public void add(ModeLibreView o) {
-        observateurs.add(o);
-    }
-
-    public void remove(ModeLibreView o) {
-        observateurs.remove(o);
-    }
-
-    protected void notifyObservers(){
-        for(ModeLibreView d: observateurs){
-            d.update(this);
-        }
-    }
 
     public int getL() {
         return l;

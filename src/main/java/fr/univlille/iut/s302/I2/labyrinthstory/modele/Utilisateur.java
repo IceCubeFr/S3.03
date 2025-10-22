@@ -1,5 +1,7 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
+import java.util.ArrayList;
+
 public class Utilisateur {
     private final int ID;
     private String nom;
@@ -7,11 +9,17 @@ public class Utilisateur {
     private int etapeMax;
     private static int cpt = 1;
 
+    private ArrayList<Etape> etapes;
+
     public Utilisateur(String nom) {
         this.ID = cpt;
         this.score = 0;
         this.etapeMax = 0;
         this.nom = nom;
+        etapes = new ArrayList<>();
+        for(int i = 1; i <= 3; i++){
+            etapes.add(new Etape(i));
+        }
         cpt++;
     }
 

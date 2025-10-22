@@ -10,10 +10,9 @@ public class ModeProgress {
     private Utilisateur utilisateur;
     private ArrayList<ModeProgressObserver> observateurs = new ArrayList<>();
 
-
-
     public void add(ModeProgressObserver o) {
         observateurs.add(o);
+        notifyObservers();
     }
 
     public void remove(ModeProgressObserver o) {
@@ -25,11 +24,15 @@ public class ModeProgress {
     }
 
     public void creerUtilisateur(String nom){
-
+        utilisateur = new Utilisateur(nom);
     }
 
     public void saveUtilisateur(){
 
+    }
+
+    public String getPseudo(){
+        return utilisateur.getNom();
     }
 
     protected void notifyObservers(){
