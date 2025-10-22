@@ -10,6 +10,7 @@ import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -38,6 +39,11 @@ public class MenuView extends Stage {
                     )
             );
             b.setBackground(new Background(bgImage));
+            ColorAdjust hoverEffect = new ColorAdjust();
+            hoverEffect.setBrightness(-0.3);
+            b.setEffect(hoverEffect);
+            b.setOnMouseEntered(e -> {b.setEffect(null);});
+            b.setOnMouseExited(e -> {b.setEffect(hoverEffect);});
             b.setStyle(b.getStyle() + "-fx-text-fill: white; -fx-font-size: 20px;");
             b.setPadding(new Insets(400, 10, 10, 10));
             b.setMinWidth(400);
