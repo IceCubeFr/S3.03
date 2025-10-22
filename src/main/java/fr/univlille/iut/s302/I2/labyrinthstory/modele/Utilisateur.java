@@ -3,12 +3,14 @@ package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 public class Utilisateur {
     private final int ID;
     private String nom;
-    private int score = 0;
-    private int etapeMax = 0;
+    private int score;
+    private int etapeMax;
     private static int cpt = 1;
 
     public Utilisateur(String nom) {
         this.ID = cpt;
+        this.score = 0;
+        this.etapeMax = 0;
         this.nom = nom;
         cpt++;
     }

@@ -8,15 +8,22 @@ import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeLibreView;
 import java.util.ArrayList;
 
 public class ModeLibre {
-    private Labyrinthe labyrinthe;
-    private LabyView labyView;
-    private LabyrintheControleur labyControleur;
-    private int l = 10;
-    private int w = 10;
-    private double p = 0.5;
+    protected Labyrinthe labyrinthe;
+    protected LabyView labyView;
+    protected LabyrintheControleur labyControleur;
+    private int l;
+    private int w;
+    private double p;
     private ArrayList<ModeLibreView> observateurs = new ArrayList<>();
 
-    public void creerLabyrinthe(){
+    public void creerLabyrinthe() {
+        creerLabyrinthe(10, 10, 0.5);
+    }
+
+    public void creerLabyrinthe(int l, int w, double p){
+        this.l = l;
+        this.w = w;
+        this.p = p;
         labyrinthe = new Labyrinthe(l,w,true);
         labyView = new LabyView();
         labyrinthe.add(labyView);

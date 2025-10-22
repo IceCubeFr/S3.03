@@ -13,11 +13,13 @@ public class Labyrinthe {
     private int length;
     private int width;
     private boolean canSeeAll;
-    private int posX = 0;
-    private int posY = 0;
+    private int posX;
+    private int posY;
     private ArrayList<LabyrintheObserver> observateurs = new ArrayList<>();
 
     public Labyrinthe(int length, int width, boolean canSeeAll){
+        this.posX = 0;
+        this.posY = 0;
         this.length = length;
         this.width = width;
         this.canSeeAll = canSeeAll;
