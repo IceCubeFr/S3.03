@@ -2,6 +2,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ChoisirUtilisateurControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.Cellule;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
@@ -37,6 +38,24 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
         this.setScene(new Scene(conteneurPrincipal,300,300));
         this.setTitle("Labyrinthe");
         this.show();
+        this.getScene().setOnKeyPressed(e -> {
+            switch(e.getCode()) {
+                case Z, UP:
+                    controleur.deplacerUtilisateur(controleur.getx(), controleur.gety() - 1);
+                    break;
+                case D, RIGHT:
+                    controleur.deplacerUtilisateur(controleur.getx()+1, controleur.gety());
+                    break;
+                case S, DOWN:
+                    controleur.deplacerUtilisateur(controleur.getx(), controleur.gety() + 1);
+                    break;
+                case Q, LEFT:
+                    controleur.deplacerUtilisateur(controleur.getx() - 1, controleur.gety());
+                    break;
+                default:
+                    break;
+            }
+        });
     }
 
     @Override
@@ -96,14 +115,17 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
         System.out.println("test " + posX + " " + posY);
         for(int i = 0; i < DISTANCE_VISION*2+1; i++){
             for(int k = 0; k < DISTANCE_VISION*2+1; k++){
-                int x = i - posY;
-                int y = k - posX;
-                System.out.println(x + " " + y);
+                int x = posY - DISTANCE_VISION + k;
+                int y = posX - DISTANCE_VISION + i;
                 if(x < 0 || y < 0 || x > l.getWidth()-1 || y > l.getHeight()-1){
                     dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL, Color.BLACK),i,k);
                 }else{
                     try{
-                        if(l.getCellule(x,y).isMur()){
+                        if(l.getCellule(y,x).equals(l.getEntree())){
+                            dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.TURQUOISE),i,k);
+                        }else if(l.getCellule(y,x).equals(l.getSortie())){
+                            dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.PURPLE),i,k);
+                        }else if(l.getCellule(y,x).isMur()){
                             dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,new ImagePattern(new Image(new FileInputStream("img/buisson.png")))),i,k);
                         }else{
                             dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.WHITE),i,k);
@@ -114,6 +136,12 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
                 }
 
             }
+        }
+        dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.BLUE),DISTANCE_VISION,DISTANCE_VISION);
+        if(l.getSortie().equals(new Cellule(posX, posY, false))) {
+            this.controleur.genererLabyrinthe(controleur.getPourcentage());
+            posX = l.getPosX();
+            posY = l.getPosY();
         }
     }
 }

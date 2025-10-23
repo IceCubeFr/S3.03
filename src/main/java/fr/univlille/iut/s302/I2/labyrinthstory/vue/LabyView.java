@@ -175,5 +175,6 @@ public class LabyView extends Stage implements  LabyrintheObserver {
             posX = l.getPosX();
             posY = l.getPosY();
         }
+        System.out.println(posX + " " + posY);
     }
 }
