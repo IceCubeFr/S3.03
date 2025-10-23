@@ -30,7 +30,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     private int posX;
     private int posY;
 
-    public LabyView(){
+    public LabyView() {
         timer = 0;
         conteneurPrincipal = new VBox();
         Label title = new Label("Labyrinthe");
@@ -81,7 +81,10 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         this.setFullScreen(true);
     }
 
-    public void setControleur(LabyrintheControleur controleur){this.controleur=controleur;}
+    public void setControleur(LabyrintheControleur controleur){
+        this.controleur=controleur;
+        paintLaby();
+    }
 
     public void paintWall(int x, int y) {
         if(x < 0 || y < 0 || x >= this.labyrinth.length || y >= this.labyrinth[0].length){return;}
@@ -92,20 +95,32 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         }
     }
 
-    @Override
-    public void updateLabyrinthe(Labyrinthe l){
-        labyrinth = new Rectangle[l.getHeight()][l.getWidth()];
+    public Color getCellColor(int i, int j) {
+        if(controleur.getx() == i && controleur.gety() == j) {
+            return Color.BLUE;
+        }
+        if(controleur.getCellule(i, j).equals(controleur.getEntree())) {
+            return Color.TURQUOISE;
+        }
+        if(controleur.getCellule(i, j).equals(controleur.getSortie())) {
+            return Color.PURPLE;
+        }
+        return Color.WHITE;
+    }
+
+    public void paintLaby() {
+        labyrinth = new Rectangle[controleur.getHeight()][controleur.getWidth()];
         for(int i = 0; i < labyrinth[0].length + 2; i++) {
             dessin.add(new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.BLACK),0,i);
         }
-        for(int i = 0; i < l.getHeight(); i++){
+        for(int i = 0; i < controleur.getHeight(); i++){
             dessin.add(new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.BLACK),i+1,0);
 
-            for(int j = 0; j < l.getWidth(); j++){
-                if(l.getCellule(i,j).isMur()){
+            for(int j = 0; j < controleur.getWidth(); j++){
+                if(controleur.getCellule(i,j).isMur()){
                     paintWall(i,j);
-                }else{
-                    labyrinth[i][j]=new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.WHITE);
+                } else {
+                    labyrinth[i][j] = new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, getCellColor(i, j));
                 }
                 dessin.add(labyrinth[i][j],i+1,j+1);
             }
@@ -114,16 +129,23 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         for(int i = 0; i < labyrinth[0].length + 2; i++) {
             dessin.add(new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.BLACK),labyrinth.length+1,i);
         }
-        posX = l.getPosX();
-        posY = l.getPosY();
+        posX = controleur.getx();
+        posY = controleur.gety();
         labyrinth[posX][posY].setFill(Color.BLUE);
     }
 
     @Override
+    public void updateLabyrinthe(Labyrinthe l){
+        paintLaby();
+    }
+
+    @Override
     public void updateDeplacement(Labyrinthe l) {
-        labyrinth[posX][posY].setFill(Color.WHITE);
+        int xVariation = l.getPosX() - posX;
+        int yVariation = l.getPosY() - posY;
         posX = l.getPosX();
         posY = l.getPosY();
-        labyrinth[posX][posY].setFill(Color.BLUE);
+        labyrinth[posX][posY].setFill(getCellColor(posX, posY));
+        labyrinth[posX-xVariation][posY-yVariation].setFill(getCellColor(posX-xVariation, posY-yVariation));
     }
 }
