@@ -60,13 +60,17 @@ public class ModeProgress {
         }
     }
 
-    public void creerLabyrinthe(int l, int w, double p){
+    public void creerLabyrinthe(int l, int w, double p, int e){
         labyrinthe = new Labyrinthe(l,w,true);
         labyrinthe.genererLabyrinthe((int)(p*100));
-        labyView = new LabyRestreintView();
+        if(e == 3){
+            labyView = new LabyRestreintView();
+        }else{
+            labyView = new LabyView();
+        }
         labyrinthe.add(labyView);
-        labyView.updateDeplacement(labyrinthe);
         labyControleur = new LabyrintheControleur(labyrinthe,labyView);
+        labyView.updateDeplacement(labyrinthe);
     }
 
     public void chargerLabyrinthe(String laby){

@@ -35,7 +35,7 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
         dessin = new GridPane();
 
         conteneurPrincipal.getChildren().addAll(map,dessin);
-        this.setScene(new Scene(conteneurPrincipal,300,300));
+        this.setScene(new Scene(conteneurPrincipal,500,400));
         this.setTitle("Labyrinthe");
         this.show();
         this.getScene().setOnKeyPressed(e -> {
