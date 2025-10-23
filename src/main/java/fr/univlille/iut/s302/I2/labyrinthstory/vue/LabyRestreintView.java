@@ -115,17 +115,17 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
         System.out.println("test " + posX + " " + posY);
         for(int i = 0; i < DISTANCE_VISION*2+1; i++){
             for(int k = 0; k < DISTANCE_VISION*2+1; k++){
-                int x = posY - DISTANCE_VISION + k;
-                int y = posX - DISTANCE_VISION + i;
-                if(x < 0 || y < 0 || x > l.getWidth()-1 || y > l.getHeight()-1){
+                int x = posX - DISTANCE_VISION + i;
+                int y = posY - DISTANCE_VISION + k;
+                if(x < 0 || y < 0 || x > l.getHeight()-1 || y > l.getWidth()-1){
                     dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL, Color.BLACK),i,k);
                 }else{
                     try{
-                        if(l.getCellule(y,x).equals(l.getEntree())){
+                        if(l.getCellule(x,y).equals(l.getEntree())){
                             dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.TURQUOISE),i,k);
-                        }else if(l.getCellule(y,x).equals(l.getSortie())){
+                        }else if(l.getCellule(x,y).equals(l.getSortie())){
                             dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.PURPLE),i,k);
-                        }else if(l.getCellule(y,x).isMur()){
+                        }else if(l.getCellule(x,y).isMur()){
                             dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,new ImagePattern(new Image(new FileInputStream("img/buisson.png")))),i,k);
                         }else{
                             dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.WHITE),i,k);
