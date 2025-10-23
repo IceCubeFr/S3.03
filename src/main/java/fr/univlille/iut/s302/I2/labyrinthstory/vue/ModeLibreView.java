@@ -11,7 +11,6 @@ import javafx.scene.control.Spinner;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
@@ -22,20 +21,12 @@ public class ModeLibreView extends Stage {
 
     public ModeLibreView() {
         conteneurPrincipal = new BorderPane();
-        HBox header = MenuView.getHeader();
+        HBox header = MenuView.getHeader(this);
         conteneurPrincipal.setTop(header);
 
         VBox content = new VBox();
         content.setAlignment(Pos.TOP_CENTER);
         content.setPadding(new Insets(10));
-
-        HBox retour = new HBox();
-        retour.setAlignment(Pos.TOP_CENTER);
-        Button retourButton = new Button("Retour au menu principal");
-        retourButton.setOnAction(e -> {this.close();});
-        retourButton.setPadding(new Insets(10,100,10,100));
-        setReturnButtonStyle(retourButton);
-        retour.getChildren().add(retourButton);
 
         VBox form = new VBox();
 
@@ -68,8 +59,9 @@ public class ModeLibreView extends Stage {
         });
         walls.getChildren().addAll(wallsText,  sliderPourcentage, indication);
         Button buttonCreerLaby = new Button("Creer labyrinthe");
+        setButtonStyle(buttonCreerLaby);
         form.getChildren().addAll(title, desc, height, width,  walls, buttonCreerLaby);
-        content.getChildren().addAll(retour, form);
+        content.getChildren().add(form);
 
         buttonCreerLaby.setOnAction(e -> {
             controleur.creerLabyrinth(spinnerHeight.getValue(),spinnerWidth.getValue(),sliderPourcentage.getValue());
@@ -85,7 +77,7 @@ public class ModeLibreView extends Stage {
         this.show();
     }
 
-    public void setReturnButtonStyle(Button b) {
+    public void setButtonStyle(Button b) {
         b.setStyle("-fx-background-color: lightgrey;" +
                 "-fx-background-radius: 10px;" +
                 "-fx-text-fill: black;");

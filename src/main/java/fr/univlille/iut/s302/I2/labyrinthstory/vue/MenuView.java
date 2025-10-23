@@ -7,6 +7,7 @@ import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeProgress;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -55,23 +56,32 @@ public class MenuView extends Stage {
 
     }
 
-    public static HBox getHeader() {
+    public static HBox getHeader(Stage stg) {
         HBox header = new HBox();
         HBox.setHgrow(header, Priority.ALWAYS);
         header.setStyle("-fx-background-color: lightgray;");
+        HBox homeBox = new HBox();
+        ImageView home = new ImageView(new Image("file:img/home.png", 20, 20, true, true));
+        homeBox.setOnMouseClicked(e -> {
+            stg.close();
+            MenuView mv = new MenuView();
+        });
+        homeBox.setAlignment(Pos.CENTER);
+        homeBox.setPadding(new Insets(10));
+        homeBox.getChildren().add(home);
         Region leftSpace = new Region();
         HBox.setHgrow(leftSpace, Priority.ALWAYS);
         Region rightSpace = new Region();
         HBox.setHgrow(rightSpace, Priority.ALWAYS);
         Label title = new Label("Une histoire de Labyrinthes");
         title.setPadding(new Insets(10));
-        header.getChildren().addAll(leftSpace, title,  rightSpace);
+        header.getChildren().addAll(homeBox, leftSpace, title,  rightSpace);
         return header;
     }
 
     public MenuView() {
         conteneurPrincipal = new BorderPane();
-        HBox header = getHeader();
+        HBox header = getHeader(this);
 
         HBox content = new HBox();
         HBox.setHgrow(content, Priority.ALWAYS);
@@ -82,6 +92,7 @@ public class MenuView extends Stage {
             ModeLibre ml = new ModeLibre();
             ModeLibreView mlv = new ModeLibreView();
             ModeLibreControleur mlc = new ModeLibreControleur(ml,mlv);
+            this.close();
         });
         Button progressButton = new Button("Mode progression");
         setButtonStyle(progressButton, "file:img/foret.png");
@@ -91,6 +102,7 @@ public class MenuView extends Stage {
             ModeProgress mp = new ModeProgress();
             ChoisirUtilisateurView cuv = new ChoisirUtilisateurView();
             ChoisirUtilisateurControleur cuc = new ChoisirUtilisateurControleur(mp,cuv);
+            this.close();
         });
 
         content.getChildren().addAll(libreButton,progressButton);
