@@ -2,6 +2,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
 
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.*;
 
@@ -15,7 +16,7 @@ public class Labyrinthe {
     private int pourcentage;
     private int minChemin;
     private int maxChemin;
-    private ArrayList<Cellule> chemin = new ArrayList<>();
+    private UneFile<Cellule> chemin;
     private Cellule entree;
     private Cellule sortie;
     private ArrayList<LabyrintheObserver> observateurs = new ArrayList<>();
@@ -137,12 +138,12 @@ public class Labyrinthe {
      **/
 
     public void cheminAlea(){
-        this.chemin = new ArrayList<Cellule>();
+        this.chemin = new UneFile<Cellule>(this.maxChemin);
         this.chemin.add(this.entree);
         Cellule c = this.entree;
         Random rand = new Random();
         int alea;
-        while(((c.getX()!=this.sortie.getX()) || (c.getY()!=this.sortie.getY())) && (this.chemin.size() < this.maxChemin || this.chemin.size() < this.minChemin)){
+        while(((c.getX()!=this.sortie.getX()) || (c.getY()!=this.sortie.getY())) && (this.chemin.getSize() < this.maxChemin || this.chemin.getSize() < this.minChemin)){
             alea =  rand.nextInt(4);
             if(alea==0 && c.getX()<this.height-1){
                 c = new Cellule(c.getX()+1, c.getY(), false);
@@ -162,8 +163,8 @@ public class Labyrinthe {
                 this.chemin.add(c);
             }
         }
-        if(this.maxChemin == this.chemin.size()) {
-            Cellule cell = this.chemin.get(this.maxChemin-1);
+        if(this.maxChemin == this.chemin.getSize()) {
+            Cellule cell = this.chemin.getElt(this.maxChemin-1);
             this.sortie = cell;
         }
     }
