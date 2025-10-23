@@ -134,6 +134,10 @@ public class Labyrinthe {
                     this.labyrinthe[c.getX()][c.getY()] = c;
                     this.chemin.add(c);
                 }
+                if(c.getX()==this.sortie.getX() && c.getY()==this.sortie.getY() && this.chemin.getSize()<this.minChemin){
+                    chemin.remove();
+                    c = this.chemin.getElt(chemin.getSize()-1);
+                }
             }
         } catch (Exception e) {
             System.out.println("File pleine");
