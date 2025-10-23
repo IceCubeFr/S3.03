@@ -1,10 +1,7 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
-import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyView;
-import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeLibreView;
-import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeProgressObserver;
-import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeProgressView;
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.*;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -13,7 +10,7 @@ public class ModeProgress {
     private Utilisateur utilisateur;
     private ArrayList<ModeProgressObserver> observateurs = new ArrayList<>();
     protected Labyrinthe labyrinthe;
-    protected LabyView labyView;
+    protected LabyrintheObserver labyView;
     protected LabyrintheControleur labyControleur;
 
     public ModeProgress(){
@@ -66,7 +63,7 @@ public class ModeProgress {
     public void creerLabyrinthe(int l, int w, double p){
         labyrinthe = new Labyrinthe(l,w,true);
         labyrinthe.genererLabyrinthe((int)(p*100));
-        labyView = new LabyView();
+        labyView = new LabyRestreintView();
         labyrinthe.add(labyView);
         labyControleur = new LabyrintheControleur(labyrinthe,labyView);
     }
