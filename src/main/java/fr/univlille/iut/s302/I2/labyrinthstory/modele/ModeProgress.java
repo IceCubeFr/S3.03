@@ -4,6 +4,11 @@ import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeLibreView;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeProgressObserver;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeProgressView;
 
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 
 public class ModeProgress {
@@ -19,16 +24,24 @@ public class ModeProgress {
         observateurs.remove(o);
     }
 
-    public void chargerUtilisateur(String uti){
-
+    public void chargerUtilisateur(String uti) throws IOException, ClassNotFoundException{
+        FileInputStream in = new FileInputStream(uti + ".txt");
+        ObjectInputStream oin = new ObjectInputStream(in);
+        Utilisateur user = (Utilisateur) oin.readObject();
+        utilisateur = user;
+        oin.close();
     }
 
     public void creerUtilisateur(String nom){
         utilisateur = new Utilisateur(nom);
     }
 
-    public void saveUtilisateur(){
-
+    public void saveUtilisateur(Utilisateur uti)throws IOException{
+        FileOutputStream out = new FileOutputStream(uti.getNom()+".txt");
+        ObjectOutputStream oout = new ObjectOutputStream(out);
+        oout.writeObject(uti);
+        oout.flush();
+        oout.close();
     }
 
     public String getPseudo(){
