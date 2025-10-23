@@ -54,7 +54,6 @@ public class ModeProgress {
         labyrinthe.genererLabyrinthe((int)(p*100));
         labyView = new LabyView();
         labyrinthe.add(labyView);
-        labyrinthe.setTestLabyrinthe();
         labyControleur = new LabyrintheControleur(labyrinthe,labyView);
     }
 

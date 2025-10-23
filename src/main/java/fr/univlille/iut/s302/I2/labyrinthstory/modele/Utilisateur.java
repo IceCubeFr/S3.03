@@ -26,7 +26,7 @@ public class Utilisateur {
     public Utilisateur(String nom) {
         this.ID = cpt;
         this.score = 0;
-        this.etapeMax = 1;
+        this.etapeMax = 3;
         this.nom = nom;
         etapes = new ArrayList<>();
         for(int i = 1; i <= 3; i++){

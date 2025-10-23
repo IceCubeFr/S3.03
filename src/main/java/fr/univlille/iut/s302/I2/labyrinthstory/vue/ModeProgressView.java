@@ -2,6 +2,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLibreControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.Difficulty;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Etape;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeProgress;
 import javafx.scene.Scene;
@@ -32,7 +33,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         facileLabel = new Label("--");
         Button buttonFacile = new Button("Facile");
         buttonFacile.setOnAction(e ->{
-
+            controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage);
         });
         facileHbox.getChildren().addAll(buttonFacile,new Label("Meilleur score : "),facileLabel);
 
@@ -40,7 +41,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         moyenLabel = new Label("--");
         Button buttonMoyen = new Button("Moyen");
         buttonMoyen.setOnAction(e ->{
-
+            controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage);
         });
         moyenHbox.getChildren().addAll(buttonMoyen,new Label("Meilleur score : "),moyenLabel);
 
@@ -48,7 +49,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         difficileLabel = new Label("--");
         Button buttonDifficile = new Button("Difficile");
         buttonDifficile.setOnAction(e ->{
-
+            controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage);
         });
         difficileHbox.getChildren().addAll(buttonDifficile,new Label("Meilleur score : "),difficileLabel);
 
