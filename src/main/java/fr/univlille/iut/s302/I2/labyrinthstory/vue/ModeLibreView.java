@@ -31,7 +31,7 @@ public class ModeLibreView extends Stage {
         VBox form = new VBox();
 
         Label title = new Label("ModeLibre - Création de labyrinthe");
-        title.setFont(new Font(24));
+        title.setFont(new Font(16));
         Label desc = new Label("Entrez les paramètres de votre labyrinthe !");
 
         HBox height = new HBox();
@@ -71,16 +71,17 @@ public class ModeLibreView extends Stage {
         form.setAlignment(Pos.CENTER);
         form.setPadding(new Insets(100));
         conteneurPrincipal.setCenter(content);
-        this.setScene(new Scene(conteneurPrincipal,600,700));
+        this.setScene(new Scene(conteneurPrincipal,600,500));
         this.setResizable(false);
         this.setTitle("Mode Libre");
         this.show();
     }
 
-    public void setButtonStyle(Button b) {
+    public static void setButtonStyle(Button b) {
         b.setStyle("-fx-background-color: lightgrey;" +
                 "-fx-background-radius: 10px;" +
                 "-fx-text-fill: black;");
+        b.setPadding(new Insets(20));
         ColorAdjust hoverEffect = new ColorAdjust();
         hoverEffect.setBrightness(0.3);
 

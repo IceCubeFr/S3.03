@@ -4,17 +4,25 @@ import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ChargerUtilisateurCont
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ChoisirUtilisateurControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.CreerUtilisateurControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
 public class ChoisirUtilisateurView extends Stage {
     private ChoisirUtilisateurControleur controleur;
-    private HBox conteneurPrincipal = new HBox();
+    private BorderPane conteneurPrincipal = new BorderPane();
 
     public ChoisirUtilisateurView(){
+        HBox header = MenuView.getHeader(this);
+        conteneurPrincipal.setTop(header);
+        HBox content = new HBox();
+        content.setAlignment(Pos.CENTER);
+        content.setSpacing(30);
         Button buttonNouvelUtilisateur = new Button("Nouvelle utilisateur");
+        ModeLibreView.setButtonStyle(buttonNouvelUtilisateur);
         buttonNouvelUtilisateur.setOnAction(e -> {
             CreerUtilisateurView cuv = new CreerUtilisateurView();
             CreerUtilisateurControleur cuc = new CreerUtilisateurControleur(controleur.getModele(), cuv);
@@ -22,14 +30,17 @@ public class ChoisirUtilisateurView extends Stage {
         });
 
         Button buttonChargerUtilisateur = new Button("Charger utilisateur");
+        ModeLibreView.setButtonStyle(buttonChargerUtilisateur);
         buttonChargerUtilisateur.setOnAction(e -> {
             ChargerUtilisateurView cuv = new ChargerUtilisateurView();
             ChargerUtilisateurControleur cuc = new ChargerUtilisateurControleur(controleur.getModele(), cuv);
             this.close();
         });
 
-        conteneurPrincipal.getChildren().addAll(buttonNouvelUtilisateur,buttonChargerUtilisateur);
-        this.setScene(new Scene(conteneurPrincipal,300,50));
+        content.getChildren().addAll(buttonNouvelUtilisateur,buttonChargerUtilisateur);
+        conteneurPrincipal.setCenter(content);
+        this.setScene(new Scene(conteneurPrincipal,500,200));
+        this.setResizable(false);
         this.setTitle("Utilisateur");
         this.show();
     }

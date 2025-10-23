@@ -3,6 +3,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ChargerUtilisateurControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.CreerUtilisateurControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -18,6 +19,7 @@ public class ChargerUtilisateurView extends Stage {
 
     public ChargerUtilisateurView(){
         Button chargerUtilisateur = new Button("Charger Utilisateur");
+        ModeLibreView.setButtonStyle(chargerUtilisateur);
         chargerUtilisateur.setDisable(true);
         utilisateurComboBox = new ComboBox<>();
         utilisateurComboBox.setOnAction(e -> {
