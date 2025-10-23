@@ -6,11 +6,7 @@ import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeLibreView;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeProgressObserver;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeProgressView;
 
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
+import java.io.*;
 import java.util.ArrayList;
 
 public class ModeProgress {
@@ -19,6 +15,13 @@ public class ModeProgress {
     protected Labyrinthe labyrinthe;
     protected LabyView labyView;
     protected LabyrintheControleur labyControleur;
+
+    public ModeProgress(){
+        File dossier = new File("data/utilisateur");
+        if (!dossier.exists()) {
+            boolean ok = dossier.mkdirs();
+        }
+    }
 
     public void add(ModeProgressObserver o) {
         observateurs.add(o);

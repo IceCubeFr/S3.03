@@ -14,4 +14,6 @@ public class ChargerUtilisateurControleur {
     }
 
     public ModeProgress getModele() {return this.modele;}
+
+    public void chargerUtilisateur(String pseudo) {modele.chargerUtilisateur(pseudo);}
 }
