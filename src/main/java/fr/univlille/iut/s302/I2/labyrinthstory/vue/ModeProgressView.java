@@ -17,27 +17,41 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
     private Label pseudoLabel;
     private HBox etapesHbox;
     private VBox challengeVbox;
+    private Label facileLabel;
+    private Label moyenLabel;
+    private Label difficileLabel;
+
     private int etapeSelected = 1;
 
     public ModeProgressView(){
         pseudoLabel = new Label("pseudo");
         etapesHbox = new HBox();
         challengeVbox = new VBox();
+
         HBox facileHbox = new HBox();
+        facileLabel = new Label("--");
         Button buttonFacile = new Button("Facile");
         buttonFacile.setOnAction(e ->{
 
         });
+        facileHbox.getChildren().addAll(buttonFacile,new Label("Meilleur score : "),facileLabel);
+
         HBox moyenHbox = new HBox();
+        moyenLabel = new Label("--");
         Button buttonMoyen = new Button("Moyen");
         buttonMoyen.setOnAction(e ->{
 
         });
+        moyenHbox.getChildren().addAll(buttonMoyen,new Label("Meilleur score : "),moyenLabel);
+
         HBox difficileHbox = new HBox();
+        difficileLabel = new Label("--");
         Button buttonDifficile = new Button("Difficile");
         buttonDifficile.setOnAction(e ->{
 
         });
+        difficileHbox.getChildren().addAll(buttonDifficile,new Label("Meilleur score : "),difficileLabel);
+
         challengeVbox.getChildren().addAll(facileHbox,moyenHbox,difficileHbox);
 
         conteneurPrincipal.getChildren().addAll(pseudoLabel, etapesHbox,challengeVbox);
@@ -51,12 +65,16 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
     public void update(ModeProgress mp){
         pseudoLabel.setText(mp.getPseudo());
         for(Etape etape: mp.getEtapes()){
-            Button b = new Button("Etape " + etape.getNumEtape());
-            if(etape.getNumEtape() > mp.getEtapeMax()){
+            int numEtape = etape.getNumEtape();
+            Button b = new Button("Etape " + numEtape);
+            if(numEtape > mp.getEtapeMax()){
                 b.setDisable(true);
             }
             b.setOnAction(e ->{
-                etapeSelected = etape.getNumEtape();
+                etapeSelected = numEtape;
+                facileLabel.setText("" + mp.getScore(numEtape,1));
+                moyenLabel.setText("" + mp.getScore(numEtape,2));
+                difficileLabel.setText("" + mp.getScore(numEtape,3));
             });
             etapesHbox.getChildren().add(b);
         }
