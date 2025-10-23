@@ -7,6 +7,7 @@ import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
@@ -18,7 +19,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
 public class LabyRestreintView extends Stage implements  LabyrintheObserver {
-    private HBox conteneurPrincipal = new HBox();
+    private BorderPane conteneurPrincipal = new BorderPane();
     private LabyrintheControleur controleur;
     private Rectangle[][] labyrinth;
     private GridPane dessin;
@@ -31,10 +32,17 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
     private int posY;
 
     public LabyRestreintView(){
+        HBox header = MenuView.getHeader(this);
+        this.conteneurPrincipal.setTop(header);
+
+        HBox content = new HBox();
         map = new GridPane();
         dessin = new GridPane();
 
-        conteneurPrincipal.getChildren().addAll(map,dessin);
+        content.getChildren().addAll(map,dessin);
+
+        this.conteneurPrincipal.setCenter(content);
+
         this.setScene(new Scene(conteneurPrincipal,500,400));
         this.setTitle("Labyrinthe");
         this.show();

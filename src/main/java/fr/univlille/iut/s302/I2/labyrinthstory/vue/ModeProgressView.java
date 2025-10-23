@@ -4,17 +4,25 @@ import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLibreControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Difficulty;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Etape;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeProgress;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.scene.layout.HBox;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ModeProgressView extends Stage implements ModeProgressObserver{
     private ModeProgressControleur controleur;
-    private VBox conteneurPrincipal = new VBox();
+    private BorderPane conteneurPrincipal = new BorderPane();
+    private List<Button> buttons = new ArrayList<>();
     private Label pseudoLabel;
     private HBox etapesHbox;
     private VBox challengeVbox;
@@ -24,62 +32,128 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
 
     private int etapeSelected = 1;
 
+    private void setSelectedButtonStyle(Button b) {
+        b.setStyle("-fx-font-style: bold;" +
+                "-fx-border-width: 0;" +
+                "-fx-background-color: black;" +
+                "-fx-text-fill: white;");
+    }
+
+    private void setUnselectedButtonStyle(Button b) {
+        b.setStyle("-fx-border-width: 0;" +
+                "-fx-background-color: transparent;");
+    }
+
+    private void setDifficultyStyle(HBox diff) {
+        diff.setPadding(new Insets(10, 20, 10, 20));
+        diff.setSpacing(10);
+        diff.setAlignment(Pos.CENTER_LEFT);
+    }
+
     public ModeProgressView(){
-        pseudoLabel = new Label("pseudo");
+        HBox header = MenuView.getHeader(this);
+        this.conteneurPrincipal.setTop(header);
+
+        this.etapeSelected = 0;
+        pseudoLabel = new Label("Nom d'utilisateur : ");
         etapesHbox = new HBox();
         challengeVbox = new VBox();
 
+        VBox content = new VBox();
         HBox facileHbox = new HBox();
         facileLabel = new Label("--");
         Button buttonFacile = new Button("Facile");
         buttonFacile.setOnAction(e ->{
             controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage,etapeSelected);
+            this.close();
         });
+        ModeLibreView.setButtonStyle(buttonFacile);
+        buttonFacile.setMinWidth(100);
         facileHbox.getChildren().addAll(buttonFacile,new Label("Meilleur score : "),facileLabel);
+        setDifficultyStyle(facileHbox);
 
         HBox moyenHbox = new HBox();
         moyenLabel = new Label("--");
         Button buttonMoyen = new Button("Moyen");
+        buttonMoyen.setMinWidth(100);
         buttonMoyen.setOnAction(e ->{
             controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage,etapeSelected);
+            this.close();
         });
+        ModeLibreView.setButtonStyle(buttonMoyen);
         moyenHbox.getChildren().addAll(buttonMoyen,new Label("Meilleur score : "),moyenLabel);
+        setDifficultyStyle(moyenHbox);
 
         HBox difficileHbox = new HBox();
         difficileLabel = new Label("--");
         Button buttonDifficile = new Button("Difficile");
+        buttonDifficile.setMinWidth(100);
+        ModeLibreView.setButtonStyle(buttonDifficile);
         buttonDifficile.setOnAction(e ->{
             controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage,etapeSelected);
+            this.close();
         });
+        setDifficultyStyle(difficileHbox);
+
+        etapesHbox.setSpacing(20);
+        etapesHbox.setAlignment(Pos.TOP_CENTER);
+        etapesHbox.setPadding(new Insets(10));
+
         difficileHbox.getChildren().addAll(buttonDifficile,new Label("Meilleur score : "),difficileLabel);
 
         challengeVbox.getChildren().addAll(facileHbox,moyenHbox,difficileHbox);
 
-        conteneurPrincipal.getChildren().addAll(pseudoLabel, etapesHbox,challengeVbox);
-        this.setScene(new Scene(conteneurPrincipal,300,300));
+        content.getChildren().addAll(pseudoLabel, etapesHbox,challengeVbox);
+        conteneurPrincipal.setCenter(content);
+
+        this.setScene(new Scene(conteneurPrincipal,500,400));
         this.setTitle("Mode Progress");
+        this.setResizable(false);
         this.show();
     }
 
     public void setControleur(ModeProgressControleur controleur){this.controleur=controleur;}
 
     public void update(ModeProgress mp){
+        initEtapeButtons(mp);
+    }
+
+    public void initEtapeButtons(ModeProgress mp){
         pseudoLabel.setText(mp.getPseudo());
+        int i = 0;
         for(Etape etape: mp.getEtapes()){
             int numEtape = etape.getNumEtape();
             Button b = new Button("Etape " + numEtape);
             if(numEtape > mp.getEtapeMax()){
                 b.setDisable(true);
+                setUnselectedButtonStyle(b);
             }
+            this.buttons.add(b);
+            b.setPadding(new Insets(10, 20, 10, 20));
             b.setOnAction(e ->{
-                etapeSelected = numEtape;
-                facileLabel.setText("" + mp.getScore(numEtape,1));
-                moyenLabel.setText("" + mp.getScore(numEtape,2));
-                difficileLabel.setText("" + mp.getScore(numEtape,3));
+                configureLabels(numEtape,mp);
             });
             etapesHbox.getChildren().add(b);
         }
+        configureLabels(1, mp);
+    }
 
-    };
+    private void configureLabels(int etape, ModeProgress mp) {
+        etapeSelected = etape;
+        facileLabel.setText("" + mp.getScore(etape,1));
+        moyenLabel.setText("" + mp.getScore(etape,2));
+        difficileLabel.setText("" + mp.getScore(etape,3));
+        updateButtonStyles((Button)(etapesHbox.getChildren().get(etape-1)));
+    }
+
+    private void updateButtonStyles(Button selected) {
+        for(Button button : this.buttons){
+            if(button == selected) {
+                setSelectedButtonStyle(button);
+            } else {
+                setUnselectedButtonStyle(button);
+            }
+        }
+    }
 }
 
