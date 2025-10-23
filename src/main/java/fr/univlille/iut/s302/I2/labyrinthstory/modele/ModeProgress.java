@@ -1,5 +1,7 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyView;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeLibreView;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeProgressObserver;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeProgressView;
@@ -14,6 +16,9 @@ import java.util.ArrayList;
 public class ModeProgress {
     private Utilisateur utilisateur;
     private ArrayList<ModeProgressObserver> observateurs = new ArrayList<>();
+    protected Labyrinthe labyrinthe;
+    protected LabyView labyView;
+    protected LabyrintheControleur labyControleur;
 
     public void add(ModeProgressObserver o) {
         observateurs.add(o);
@@ -44,6 +49,19 @@ public class ModeProgress {
         oout.close();
     }
 
+    public void creerLabyrinthe(int l, int w, double p){
+        labyrinthe = new Labyrinthe(l,w,true);
+        labyrinthe.genererLabyrinthe((int)(p*100));
+        labyView = new LabyView();
+        labyrinthe.add(labyView);
+        labyrinthe.setTestLabyrinthe();
+        labyControleur = new LabyrintheControleur(labyrinthe,labyView);
+    }
+
+    public void chargerLabyrinthe(String laby){
+
+    }
+
     public String getPseudo(){
         return utilisateur.getNom();
     }
@@ -55,6 +73,10 @@ public class ModeProgress {
     public int getEtapeMax(){
         return utilisateur.getEtapeMax();
     }
+
+    public int getScore(int etape,int challenge){
+        return utilisateur.getEtapes().get(etape-1).getScore(challenge-1);
+    };
 
     protected void notifyObservers(){
         for(ModeProgressObserver d: observateurs){

@@ -20,7 +20,7 @@ public class Etape {
         this.numEtape = numEtape;
     }
 
-    public void setChallenges(int etape){
-
+    public int getScore(int challenge){
+        return challenges[challenge].getScore();
     }
 }
