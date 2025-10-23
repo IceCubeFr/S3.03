@@ -20,6 +20,12 @@ public class LabyrintheControleur {
 
     public Cellule[][] getCells() {return modele.getCells();}
 
+    public int getPourcentage() {return modele.getPourcentage();}
+
+    public void genererLabyrinthe(int pourcentage) {
+        this.modele.genererLabyrinthe(pourcentage);
+    }
+
     public int getHeight() {return modele.getHeight();}
     public int getWidth() {return modele.getWidth();}
 

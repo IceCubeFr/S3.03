@@ -12,6 +12,9 @@ public class Labyrinthe {
     private boolean canSeeAll;
     private int posX;
     private int posY;
+    private int pourcentage;
+    private int minChemin;
+    private int maxChemin;
     private ArrayList<Cellule> chemin = new ArrayList<>();
     private Cellule entree;
     private Cellule sortie;
@@ -23,6 +26,8 @@ public class Labyrinthe {
         this.height = height;
         this.width = width;
         this.canSeeAll = canSeeAll;
+        this.maxChemin = (height*width) / 2;
+        this.minChemin = (height*width) / 4;
         this.labyrinthe = new Cellule[this.height][width];
     }
 
@@ -31,6 +36,8 @@ public class Labyrinthe {
     public Cellule getSortie() {return this.sortie;}
 
     public Cellule[][] getCells() {return this.labyrinthe;}
+
+    public int getPourcentage() {return this.pourcentage;}
 
     public void add(LabyrintheObserver o) {
         observateurs.add(o);
@@ -130,11 +137,12 @@ public class Labyrinthe {
      **/
 
     public void cheminAlea(){
+        this.chemin = new ArrayList<Cellule>();
         this.chemin.add(this.entree);
         Cellule c = this.entree;
         Random rand = new Random();
         int alea;
-        while((c.getX()!=this.sortie.getX()) || (c.getY()!=this.sortie.getY())){
+        while(((c.getX()!=this.sortie.getX()) || (c.getY()!=this.sortie.getY())) && (this.chemin.size() < this.maxChemin || this.chemin.size() < this.minChemin)){
             alea =  rand.nextInt(4);
             if(alea==0 && c.getX()<this.height-1){
                 c = new Cellule(c.getX()+1, c.getY(), false);
@@ -154,11 +162,16 @@ public class Labyrinthe {
                 this.chemin.add(c);
             }
         }
+        if(this.maxChemin == this.chemin.size()) {
+            Cellule cell = this.chemin.get(this.maxChemin-1);
+            this.sortie = cell;
+        }
     }
 
     public void entreeSortie(){
         this.entree = new Cellule(2, 0, false);
         this.posX = 2;
+        this.posY = 0;
         this.labyrinthe[2][0] = entree;
         Random mur = new Random();
         Random sortie = new Random();
@@ -176,19 +189,32 @@ public class Labyrinthe {
     }
 
     public boolean isCellNotAWall(int x, int y) {
-        return this.labyrinthe == null || (this.labyrinthe[x][y] != null && !this.labyrinthe[x][y].isMur());
+        return this.labyrinthe[x][y] == null || (this.labyrinthe[x][y] != null && !this.labyrinthe[x][y].isMur());
     }
 
+    public int getNbCellFree() {
+        int free = 0;
+        for(int i = 0; i < this.getHeight(); i++){
+            for(int j = 0; j < this.getWidth(); j++){
+                if(this.labyrinthe[i][j] == null || (!this.labyrinthe[i][j].isMur() && !this.chemin.contains(this.labyrinthe[i][j]))){
+                    free++;
+                }
+            }
+        }
+        return free;
+    }
 
     public void genererLabyrinthe(int pourcentage){
+        this.labyrinthe = new Cellule[this.height][width];
         this.entreeSortie();
         this.cheminAlea();
-        int limite = (pourcentage * (this.width*this.height) )/100;
-        int nbWalls =0;
+        this.pourcentage = pourcentage;
+        int limite = Math.min((pourcentage * (this.width*this.height) )/100, this.getNbCellFree());
+        int nbWalls = 0;
         Random alea = new Random();
         int x = 0;
         int y = 0;
-        while(nbWalls < limite && x < this.getHeight() && y < this.getWidth()){
+        while(nbWalls < limite){
             if (!this.chemin.contains(this.labyrinthe[x][y])) {
                 if (alea.nextInt(2) == 1 && this.isCellNotAWall(x, y)) {
                     this.labyrinthe[x][y] = new Cellule(x, y, true);
@@ -199,6 +225,9 @@ public class Labyrinthe {
             if(y == this.getWidth()){
                 y = 0;
                 x++;
+                if(x == this.getHeight()){
+                    x = 0;
+                }
             }
         }
         for(int h = 0; h < this.getHeight(); h++){
