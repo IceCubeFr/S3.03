@@ -1,6 +1,8 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
-public class Etape {
+import java.io.Serializable;
+
+public class Etape implements Serializable {
     private int numEtape;
 
     private Challenge[] challenges = new Challenge[3];

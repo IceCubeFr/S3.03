@@ -1,5 +1,6 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -7,7 +8,7 @@ import java.util.ArrayList;
  * A user has a unique ID, a name, a score, and a list of {@link Etape} objects
  * representing their progress through the game.
  */
-public class Utilisateur {
+public class Utilisateur implements Serializable {
     private final int ID;
     private String nom;
     private int score;

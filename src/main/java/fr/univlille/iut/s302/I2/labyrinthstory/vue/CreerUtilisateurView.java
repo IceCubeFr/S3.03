@@ -24,6 +24,7 @@ public class CreerUtilisateurView extends Stage {
         Button buttonCreerUtilisateur = new Button("Creer Utilisateur");
         buttonCreerUtilisateur.setOnAction(e -> {
             controleur.creerUtilisateur(pseudo.getText());
+            controleur.saveUtilisateur();
             ModeProgressView mpv = new ModeProgressView();
             ModeProgressControleur mpc = new ModeProgressControleur(controleur.getModele(), mpv);
             controleur.getModele().add(mpv);

@@ -16,4 +16,6 @@ public class CreerUtilisateurControleur {
     public void creerUtilisateur(String nom){modele.creerUtilisateur(nom);}
 
     public ModeProgress getModele() {return this.modele;}
+
+    public void saveUtilisateur(){modele.saveUtilisateur();};
 }

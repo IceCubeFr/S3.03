@@ -1,6 +1,8 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
-public enum Difficulty {
+import java.io.Serializable;
+
+public enum Difficulty implements Serializable {
     EASY(0.2),
     MEDIUM(0.3),
     HARD(0.5);

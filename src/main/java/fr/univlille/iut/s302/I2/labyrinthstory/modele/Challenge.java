@@ -1,6 +1,8 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
-public class Challenge {
+import java.io.Serializable;
+
+public class Challenge implements Serializable {
     private Difficulty diff;
     private int score;
 

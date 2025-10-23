@@ -29,24 +29,35 @@ public class ModeProgress {
         observateurs.remove(o);
     }
 
-    public void chargerUtilisateur(String uti) throws IOException, ClassNotFoundException{
-        FileInputStream in = new FileInputStream(uti + ".txt");
-        ObjectInputStream oin = new ObjectInputStream(in);
-        Utilisateur user = (Utilisateur) oin.readObject();
-        utilisateur = user;
-        oin.close();
+    public void chargerUtilisateur(String uti){
+        try{
+            FileInputStream in = new FileInputStream("data/utilisateur/" + uti + ".laby");
+            ObjectInputStream oin = new ObjectInputStream(in);
+            Utilisateur user = (Utilisateur) oin.readObject();
+            utilisateur = user;
+            oin.close();
+        }catch (IOException e){
+            e.printStackTrace();
+        }catch (ClassNotFoundException e){
+            e.printStackTrace();
+        }
+
     }
 
     public void creerUtilisateur(String nom){
         utilisateur = new Utilisateur(nom);
     }
 
-    public void saveUtilisateur(Utilisateur uti)throws IOException{
-        FileOutputStream out = new FileOutputStream(uti.getNom()+".txt");
-        ObjectOutputStream oout = new ObjectOutputStream(out);
-        oout.writeObject(uti);
-        oout.flush();
-        oout.close();
+    public void saveUtilisateur(){
+        try{
+            FileOutputStream out = new FileOutputStream("data/utilisateur/"+utilisateur.getNom()+".laby");
+            ObjectOutputStream oout = new ObjectOutputStream(out);
+            oout.writeObject(utilisateur);
+            oout.flush();
+            oout.close();
+        }catch(IOException e){
+            e.printStackTrace();
+        }
     }
 
     public void creerLabyrinthe(int l, int w, double p){
