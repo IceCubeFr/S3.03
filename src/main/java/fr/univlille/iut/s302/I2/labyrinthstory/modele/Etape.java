@@ -7,6 +7,9 @@ public class Etape {
 
     public Etape(int numEtape) {
         this.numEtape = numEtape;
+        challenges[0] = new Challenge(Difficulty.EASY);
+        challenges[1] = new Challenge(Difficulty.MEDIUM);
+        challenges[2] = new Challenge(Difficulty.HARD);
     }
 
     public int getNumEtape() {

@@ -23,19 +23,22 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         pseudoLabel = new Label("pseudo");
         etapesHbox = new HBox();
         challengeVbox = new VBox();
+        HBox facileHbox = new HBox();
         Button buttonFacile = new Button("Facile");
         buttonFacile.setOnAction(e ->{
 
         });
+        HBox moyenHbox = new HBox();
         Button buttonMoyen = new Button("Moyen");
         buttonMoyen.setOnAction(e ->{
 
         });
+        HBox difficileHbox = new HBox();
         Button buttonDifficile = new Button("Difficile");
         buttonDifficile.setOnAction(e ->{
 
         });
-        challengeVbox.getChildren().addAll(buttonFacile,buttonMoyen,buttonDifficile);
+        challengeVbox.getChildren().addAll(facileHbox,moyenHbox,difficileHbox);
 
         conteneurPrincipal.getChildren().addAll(pseudoLabel, etapesHbox,challengeVbox);
         this.setScene(new Scene(conteneurPrincipal,300,300));
@@ -57,6 +60,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
             });
             etapesHbox.getChildren().add(b);
         }
+
     };
 }
 

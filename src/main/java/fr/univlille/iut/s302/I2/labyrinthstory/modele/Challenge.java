@@ -1,32 +1,23 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
 public class Challenge {
-    private String title;
-    private String desc;
     private Difficulty diff;
-    private Labyrinthe lab;
+    private int score;
 
-    public Challenge(String title, String desc, Difficulty diff, int length, int width, boolean canSeeAll){
-        this.title = title;
-        this.desc = desc;
+    public Challenge(Difficulty diff){
+        score = 0;
         this.diff = diff;
-        this.lab =  new Labyrinthe(length, width, canSeeAll);
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getDesc() {
-        return desc;
     }
 
     public String getDiff() {
         return this.diff.toString();
     }
 
-    public Labyrinthe getLab() {
-        return lab;
+    public int getScore() {
+        return score;
     }
 
+    public void setScore(int score) {
+        this.score = score;
+    }
 }
