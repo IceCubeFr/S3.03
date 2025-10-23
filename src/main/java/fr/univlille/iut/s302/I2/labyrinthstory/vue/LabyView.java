@@ -6,9 +6,11 @@ import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -22,37 +24,47 @@ import javafx.util.Duration;
 import java.io.FileInputStream;
 
 public class LabyView extends Stage implements  LabyrintheObserver {
-    protected VBox conteneurPrincipal;
+    protected BorderPane conteneurPrincipal;
     protected LabyrintheControleur controleur;
     protected Rectangle[][] labyrinth;
     protected GridPane dessin = new GridPane();
     private final static int TAILLE_PIXEL = 20;
     private int timer;
+    private Timeline timeline;
+    private Label timeText;
     private int posX;
     private int posY;
 
     public LabyView() {
         timer = 0;
-        conteneurPrincipal = new VBox();
+        conteneurPrincipal = new BorderPane();
+
+        HBox header = MenuView.getHeader(this);
+        conteneurPrincipal.setTop(header);
+
+        VBox content = new VBox();
+        content.setAlignment(Pos.TOP_CENTER);
         Label title = new Label("Labyrinthe");
         title.setFont(new Font(32));
         title.setPadding(new Insets(10));
         HBox level = new HBox();
-        Label desc = new Label("Niveau de test. Tentative : N/A.\nPour vous déplacer, cliquez sur la case que vous souhaitez ou sur :\nZ ou Flèche haut : Vers le haut\nQ ou Flèche gauche ; Vers la gauche\nS ou Flèche bas : Vers le bas\nD ou Flèche droite : Vers la droite");
+        Label desc = new Label("Objectif: Atteindre la case violette.\nPour vous déplacer, cliquez sur la case que vous souhaitez ou sur :\nZ ou Flèche haut : Vers le haut\nQ ou Flèche gauche ; Vers la gauche\nS ou Flèche bas : Vers le bas\nD ou Flèche droite : Vers la droite");
         desc.setPadding(new Insets(30));
-        Label time = new Label("Temps: 0s");
-        Timeline timeline = new Timeline(
+        timeText = new Label("Temps: 0s");
+        timeline = new Timeline(
                 new KeyFrame(Duration.seconds(1), event -> {
                     timer++;
-                    time.setText("Temps: " + timer + "s");
+                    timeText.setText("Temps: " + timer + "s");
                 })
         );
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
-        dessin.setPadding(new Insets(100));
         level.getChildren().addAll(dessin);
-        conteneurPrincipal.getChildren().addAll(title, desc, level, time);
-        conteneurPrincipal.setPadding(new Insets(30, 0, 0, 50));
+        dessin.setAlignment(Pos.TOP_CENTER);
+        level.setAlignment(Pos.TOP_CENTER);
+        content.getChildren().addAll(title, desc, timeText, level);
+        content.setPadding(new Insets(30, 0, 0, 50));
+        conteneurPrincipal.setCenter(content);
 
         dessin.setOnMouseClicked(e -> {
             controleur.deplacerUtilisateur((int)(e.getX()/TAILLE_PIXEL - 6), (int)(e.getY()/TAILLE_PIXEL - 6));
@@ -100,13 +112,23 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         if(controleur.getx() == i && controleur.gety() == j) {
             return Color.BLUE;
         }
-        if(controleur.getCellule(i, j).equals(controleur.getEntree())) {
+        if(controleur.getEntree().equals(controleur.getCellule(i, j))) {
             return Color.TURQUOISE;
         }
-        if(controleur.getCellule(i, j).equals(controleur.getSortie())) {
+        if(controleur.getSortie().equals(controleur.getCellule(i, j))) {
             return Color.PURPLE;
         }
         return Color.WHITE;
+    }
+
+    public void endLevel() {
+        paintLaby();
+        timeline.stop();
+        timer = 0;
+        timeline = new Timeline(new  KeyFrame(Duration.seconds(1), event -> {
+            timer++;
+            timeText.setText("Temps : " +  timer + "s");
+        }));
     }
 
     public void paintLaby() {
@@ -152,7 +174,6 @@ public class LabyView extends Stage implements  LabyrintheObserver {
             this.controleur.genererLabyrinthe(controleur.getPourcentage());
             posX = l.getPosX();
             posY = l.getPosY();
-            paintLaby();
         }
     }
 }

@@ -109,59 +109,35 @@ public class Labyrinthe {
         }
     }
 
-    /**
-    protected void genererContour(){
-        for (int l = 0; l<this.height; l++){
-            this.labyrinthe[l][0] = new Cellule(l, 0, true);
-            this.labyrinthe[l][this.width-1] = new Cellule(l, this.width-1, true);
-        }
-        for (int w=0; w<this.width; w++){
-            this.labyrinthe[0][w] = new Cellule(0, w, true);
-            this.labyrinthe[this.height -1][w] = new Cellule(this.height-1, w, true);
-        }
-        this.entree = new Cellule(2, 0, false);
-        this.labyrinthe[2][0] = entree;
-        Random mur = new Random();
-        Random sortie = new Random();
-        int sort;
-        int alea = mur.nextInt(2);
-        if(alea == 0){
-            sort = sortie.nextInt(this.height);
-            this.sortie = new Cellule(sort, this.width-1, false);
-            this.labyrinthe[sort][this.width-1] = this.sortie;
-        } else {
-            sort = sortie.nextInt(this.width);
-            this.sortie = new Cellule(this.height-1, sort, false);
-            this.labyrinthe[this.height-1][sort] = this.sortie;
-        }
-    }
-     **/
-
     public void cheminAlea(){
         this.chemin = new UneFile<Cellule>(this.maxChemin);
         this.chemin.add(this.entree);
         Cellule c = this.entree;
         Random rand = new Random();
         int alea;
-        while(((c.getX()!=this.sortie.getX()) || (c.getY()!=this.sortie.getY())) && (this.chemin.getSize() < this.maxChemin || this.chemin.getSize() < this.minChemin)){
-            alea =  rand.nextInt(4);
-            if(alea==0 && c.getX()<this.height-1){
-                c = new Cellule(c.getX()+1, c.getY(), false);
-                this.labyrinthe[c.getX()][c.getY()] = c;
-                this.chemin.add(c);
-            }else if(alea==1 && c.getY()<this.width-1) {
-                c = new Cellule(c.getX(), c.getY()+1, false);
-                this.labyrinthe[c.getX()][c.getY()] = c;
-                this.chemin.add(c);
-            }else if(alea==2 && c.getX()>0) {
-                c = new Cellule(c.getX()-1, c.getY(), false);
-                this.labyrinthe[c.getX()][c.getY()] = c;
-                this.chemin.add(c);
-            }else if(alea==3 && c.getY()>0) {
-                c = new Cellule(c.getX(), c.getY()-1, false);
-                this.labyrinthe[c.getX()][c.getY()] = c;
-                this.chemin.add(c);
+        try {
+            while (((c.getX() != this.sortie.getX()) || (c.getY() != this.sortie.getY())) || this.chemin.getSize() < this.maxChemin) {
+                alea = rand.nextInt(4);
+                if (alea == 0 && c.getX() < this.height - 1) {
+                    c = new Cellule(c.getX() + 1, c.getY(), false);
+                    this.labyrinthe[c.getX()][c.getY()] = c;
+                    this.chemin.add(c);
+                } else if (alea == 1 && c.getY() < this.width - 1) {
+                    c = new Cellule(c.getX(), c.getY() + 1, false);
+                    this.labyrinthe[c.getX()][c.getY()] = c;
+                    this.chemin.add(c);
+                } else if (alea == 2 && c.getX() > 0) {
+                    c = new Cellule(c.getX() - 1, c.getY(), false);
+                    this.labyrinthe[c.getX()][c.getY()] = c;
+                    this.chemin.add(c);
+                } else if (alea == 3 && c.getY() > 0) {
+                    c = new Cellule(c.getX(), c.getY() - 1, false);
+                    this.labyrinthe[c.getX()][c.getY()] = c;
+                    this.chemin.add(c);
+                }
             }
+        } catch (Exception e) {
+            System.out.println("File pleine");
         }
         if(this.maxChemin == this.chemin.getSize()) {
             Cellule cell = this.chemin.getElt(this.maxChemin-1);
