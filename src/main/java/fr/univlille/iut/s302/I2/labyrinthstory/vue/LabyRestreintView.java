@@ -23,7 +23,8 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
     private GridPane dessin;
     private GridPane map;
     private final static int TAILLE_PIXEL= 20;
-    private final static int TAILLE_PIXEL_MAP= 10;
+    private final static int TAILLE_PIXEL_MAP = 10;
+    private final static int DISTANCE_VISION = 3;
     private int timer;
     private int posX;
     private int posY;
@@ -42,6 +43,7 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
     public void setControleur(LabyrintheControleur controleur) {
         this.controleur = controleur;
         paintMap();
+        paintLaby();
     }
 
     public void paintWall(int x, int y, int taillePixel) {
@@ -84,10 +86,34 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
     @Override
     public void updateLabyrinthe(Labyrinthe l) throws FileNotFoundException {
         paintMap();
+        paintLaby();
     }
 
     @Override
     public void updateDeplacement(Labyrinthe l) {
+        posX = l.getPosX();
+        posY = l.getPosY();
+        System.out.println("test " + posX + " " + posY);
+        for(int i = 0; i < DISTANCE_VISION*2+1; i++){
+            for(int k = 0; k < DISTANCE_VISION*2+1; k++){
+                int x = i - posY;
+                int y = k - posX;
+                System.out.println(x + " " + y);
+                if(x < 0 || y < 0 || x > l.getWidth()-1 || y > l.getHeight()-1){
+                    dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL, Color.BLACK),i,k);
+                }else{
+                    try{
+                        if(l.getCellule(x,y).isMur()){
+                            dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,new ImagePattern(new Image(new FileInputStream("img/buisson.png")))),i,k);
+                        }else{
+                            dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.WHITE),i,k);
+                        }
+                    }catch(Exception e){
+                        e.printStackTrace();
+                    }
+                }
 
+            }
+        }
     }
 }

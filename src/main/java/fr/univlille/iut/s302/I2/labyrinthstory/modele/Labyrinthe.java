@@ -89,7 +89,6 @@ public class Labyrinthe {
         }
         labyrinthe[3][3] = new Cellule(3,3,true);
         labyrinthe[3][4] = new Cellule(3,4,true);
-
         notifyObserversLabyrinthe();
     }
 
@@ -215,5 +214,6 @@ public class Labyrinthe {
             }
         }
         notifyObserversLabyrinthe();
+        notifyObserversDeplacement();
     }
 }
