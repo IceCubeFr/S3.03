@@ -173,6 +173,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         labyrinth[posX][posY].setFill(getCellColor(posX, posY));
         labyrinth[posX-xVariation][posY-yVariation].setFill(getCellColor(posX-xVariation, posY-yVariation));
         if(this.controleur.getSortie().equals(new Cellule(posX, posY, false))) {
+            endLevel();
             this.controleur.genererLabyrinthe(controleur.getPourcentage());
             posX = l.getPosX();
             posY = l.getPosY();

@@ -2,8 +2,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
 
-import java.io.File;
-import java.io.FileNotFoundException;
+import java.io.*;
 import java.util.*;
 
 public class Labyrinthe {
@@ -226,11 +225,24 @@ public class Labyrinthe {
         notifyObserversDeplacement();
     }
 
+    public void saveUtilisateur(){
+        try{
+            FileOutputStream out = new FileOutputStream("data/utilisateur/"+user.getNom()+".laby");
+            ObjectOutputStream oout = new ObjectOutputStream(out);
+            oout.writeObject(user);
+            oout.flush();
+            oout.close();
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+    }
+
     public void finExec(int score){
         if(this.user == null){
             return;
         }
         this.user.setChallengeScore(this.etape, this.challenge, score);
-
+        saveUtilisateur();
+        System.out.println("test");
     }
 }
