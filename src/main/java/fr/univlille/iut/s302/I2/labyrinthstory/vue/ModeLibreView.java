@@ -3,6 +3,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLibreControleur;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -60,6 +61,7 @@ public class ModeLibreView extends Stage {
         walls.getChildren().addAll(wallsText,  sliderPourcentage, indication);
         Button buttonCreerLaby = new Button("Creer labyrinthe");
         setButtonStyle(buttonCreerLaby);
+        buttonCreerLaby.setPadding(new Insets(20));
         form.getChildren().addAll(title, desc, height, width,  walls, buttonCreerLaby);
         content.getChildren().add(form);
 
@@ -77,11 +79,10 @@ public class ModeLibreView extends Stage {
         this.show();
     }
 
-    public static void setButtonStyle(Button b) {
+    public static void setButtonStyle(Node b) {
         b.setStyle("-fx-background-color: lightgrey;" +
                 "-fx-background-radius: 10px;" +
                 "-fx-text-fill: black;");
-        b.setPadding(new Insets(20));
         ColorAdjust hoverEffect = new ColorAdjust();
         hoverEffect.setBrightness(0.3);
 

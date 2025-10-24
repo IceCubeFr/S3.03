@@ -4,6 +4,7 @@ import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ChargerUtilisateurCont
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ChoisirUtilisateurControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.CreerUtilisateurControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -23,6 +24,7 @@ public class ChoisirUtilisateurView extends Stage {
         content.setSpacing(30);
         Button buttonNouvelUtilisateur = new Button("Nouvel utilisateur");
         ModeLibreView.setButtonStyle(buttonNouvelUtilisateur);
+        buttonNouvelUtilisateur.setPadding(new Insets(20));
         buttonNouvelUtilisateur.setOnAction(e -> {
             CreerUtilisateurView cuv = new CreerUtilisateurView();
             CreerUtilisateurControleur cuc = new CreerUtilisateurControleur(controleur.getModele(), cuv);
@@ -31,6 +33,7 @@ public class ChoisirUtilisateurView extends Stage {
 
         Button buttonChargerUtilisateur = new Button("Charger utilisateur");
         ModeLibreView.setButtonStyle(buttonChargerUtilisateur);
+        buttonChargerUtilisateur.setPadding(new Insets(20));
         buttonChargerUtilisateur.setOnAction(e -> {
             ChargerUtilisateurView cuv = new ChargerUtilisateurView();
             ChargerUtilisateurControleur cuc = new ChargerUtilisateurControleur(controleur.getModele(), cuv);

@@ -37,6 +37,7 @@ public class CreerUtilisateurView extends Stage {
 
         Button buttonCreerUtilisateur = new Button("Creer Utilisateur");
         ModeLibreView.setButtonStyle(buttonCreerUtilisateur);
+        buttonCreerUtilisateur.setPadding(new Insets(20));
         Label error = new Label("");
         error.setStyle("-fx-text-fill: red;");
         buttonCreerUtilisateur.setOnAction(e -> {

@@ -13,6 +13,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.scene.layout.HBox;
 
@@ -56,11 +57,14 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         this.conteneurPrincipal.setTop(header);
 
         this.etapeSelected = 0;
-        pseudoLabel = new Label("Nom d'utilisateur : ");
+        pseudoLabel = new Label("Bienvenue N/A !");
+        pseudoLabel.setPadding(new Insets(10));
+        pseudoLabel.setFont(new Font(24));
         etapesHbox = new HBox();
         challengeVbox = new VBox();
 
         VBox content = new VBox();
+        content.setAlignment(Pos.TOP_CENTER);
         HBox facileHbox = new HBox();
         facileLabel = new Label("--");
         Button buttonFacile = new Button("Facile");
@@ -69,6 +73,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
             this.close();
         });
         ModeLibreView.setButtonStyle(buttonFacile);
+        buttonFacile.setPadding(new Insets(20));
         buttonFacile.setMinWidth(100);
         facileHbox.getChildren().addAll(buttonFacile,new Label("Meilleur score : "),facileLabel);
         setDifficultyStyle(facileHbox);
@@ -76,6 +81,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         HBox moyenHbox = new HBox();
         moyenLabel = new Label("--");
         Button buttonMoyen = new Button("Moyen");
+        buttonMoyen.setPadding(new Insets(20));
         buttonMoyen.setMinWidth(100);
         buttonMoyen.setOnAction(e ->{
             controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage,etapeSelected, 1);
@@ -88,6 +94,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         HBox difficileHbox = new HBox();
         difficileLabel = new Label("--");
         Button buttonDifficile = new Button("Difficile");
+        buttonDifficile.setPadding(new Insets(20));
         buttonDifficile.setMinWidth(100);
         ModeLibreView.setButtonStyle(buttonDifficile);
         buttonDifficile.setOnAction(e ->{
@@ -120,7 +127,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
     }
 
     public void initEtapeButtons(ModeProgress mp){
-        pseudoLabel.setText(mp.getPseudo());
+        pseudoLabel.setText("Bienvenue " + mp.getPseudo().substring(0, Math.min(mp.getPseudo().length(), 24)) + " !");
         int i = 0;
         for(Etape etape: mp.getEtapes()){
             int numEtape = etape.getNumEtape();
