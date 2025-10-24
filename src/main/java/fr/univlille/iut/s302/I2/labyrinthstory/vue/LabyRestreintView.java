@@ -6,6 +6,7 @@ import fr.univlille.iut.s302.I2.labyrinthstory.modele.Cellule;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -38,6 +39,7 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
     public LabyRestreintView(){
         timer = 0;
         Label timeText = new Label("Temps: 0s");
+        timeText.setPadding(new Insets(30));
         timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
             timer++;
             timeText.setText("Temps: " + timer + "s");
@@ -56,6 +58,7 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
         this.conteneurPrincipal.setCenter(content);
 
         this.setScene(new Scene(conteneurPrincipal,600,400));
+        this.setResizable(false);
         this.setTitle("Labyrinthe");
         this.show();
         this.getScene().setOnKeyPressed(e -> {
