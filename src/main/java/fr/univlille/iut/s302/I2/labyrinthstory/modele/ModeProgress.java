@@ -125,7 +125,7 @@ public class ModeProgress {
     public void creerLabyrinthe(int l, int w, double p, int e, int challenge){
         labyrinthe = new Labyrinthe(l,w,true,utilisateur,e, challenge);
         labyrinthe.genererLabyrinthe((int)(p*100));
-        if(e == 3){
+        if(e == 2){
             labyView = new LabyRestreintView();
         }else{
             labyView = new LabyView();
