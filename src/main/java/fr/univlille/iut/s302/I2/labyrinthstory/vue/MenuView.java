@@ -17,6 +17,9 @@ import javafx.stage.Stage;
 
 
 public class MenuView extends Stage {
+    public static final String LIBRE_IMAGE_PATH = "file:src/main/resources/img/plan_de_travail.png";
+    public static final String PROGRESS_IMAGE_PASS = "file:src/main/resources/img/foret.png";
+    public static final String HOME_PATH = "file:src/main/resources/img/home.png";
 
     protected BorderPane conteneurPrincipal;
 
@@ -54,7 +57,7 @@ public class MenuView extends Stage {
         HBox.setHgrow(header, Priority.ALWAYS);
         header.setStyle("-fx-background-color: lightgray;");
         HBox homeBox = new HBox();
-        ImageView home = new ImageView(new Image("file:img/home.png", 20, 20, true, true));
+        ImageView home = new ImageView(new Image(HOME_PATH, 20, 20, true, true));
         homeBox.setOnMouseClicked(e -> {
             stg.close();
             MenuView mv = new MenuView();
@@ -80,7 +83,7 @@ public class MenuView extends Stage {
         HBox.setHgrow(content, Priority.ALWAYS);
         VBox.setVgrow(content, Priority.ALWAYS);
         Button libreButton = new Button("Mode libre");
-        setButtonStyle(libreButton, "file:img/plan_de_travail.png");
+        setButtonStyle(libreButton, LIBRE_IMAGE_PATH);
         libreButton.setOnAction(e -> {
             ModeLibre ml = new ModeLibre();
             ModeLibreView mlv = new ModeLibreView();
@@ -88,7 +91,7 @@ public class MenuView extends Stage {
             this.close();
         });
         Button progressButton = new Button("Mode progression");
-        setButtonStyle(progressButton, "file:img/foret.png");
+        setButtonStyle(progressButton, PROGRESS_IMAGE_PASS);
         HBox.setHgrow(progressButton, Priority.ALWAYS);
         VBox.setVgrow(progressButton, Priority.ALWAYS);
         progressButton.setOnAction(e -> {

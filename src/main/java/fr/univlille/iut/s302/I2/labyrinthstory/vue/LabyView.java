@@ -35,6 +35,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     private Label timeText;
     private int posX;
     private int posY;
+    public static final String WALL_PATH = "src/main/resources/img/buisson.png";
 
     public LabyView() {
         timer = 0;
@@ -103,7 +104,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     public void paintWall(int x, int y) {
         if(x < 0 || y < 0 || x >= this.labyrinth.length || y >= this.labyrinth[0].length){return;}
         try{
-            labyrinth[x][y]= new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,new ImagePattern(new Image(new FileInputStream("img/buisson.png"))));
+            labyrinth[x][y]= new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,new ImagePattern(new Image(new FileInputStream(WALL_PATH))));
         }catch(Exception e){
             labyrinth[x][y]= new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL, Color.BLACK);
         }
