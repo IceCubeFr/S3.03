@@ -132,7 +132,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         for(Etape etape: mp.getEtapes()){
             int numEtape = etape.getNumEtape();
             Button b = new Button("Etape " + numEtape);
-            if(numEtape > mp.getEtapeMax()){
+            if(numEtape > mp.getEtapeMax()+1){
                 b.setDisable(true);
                 setUnselectedButtonStyle(b);
             }
@@ -143,7 +143,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
             });
             etapesHbox.getChildren().add(b);
         }
-        configureLabels(1, mp);
+        configureLabels(Math.max(mp.getEtapeMax()+1, 1), mp);
     }
 
     private void configureLabels(int etape, ModeProgress mp) {

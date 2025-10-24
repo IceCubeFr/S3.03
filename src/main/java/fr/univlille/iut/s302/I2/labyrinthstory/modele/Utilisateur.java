@@ -14,7 +14,7 @@ public class Utilisateur implements Serializable {
     private int score;
     private int etapeMax;
     private static int cpt = 1;
-    private static final String AUTHORIZED_CHARS = "abcdefghijklmnopqrstuvwxyz 'éèàçù*ê$£=+";
+    private static final String AUTHORIZED_CHARS = "abcdefghijklmnopqrstuvwxyz 'éêèàç1234567890";
 
     private ArrayList<Etape> etapes;
 
@@ -37,7 +37,7 @@ public class Utilisateur implements Serializable {
     public Utilisateur(String nom) {
         this.ID = cpt;
         this.score = 0;
-        this.etapeMax = 3;
+        this.etapeMax = 0;
         if("".equals(nom)) {
             throw new InvalidUsernameException("Le pseudo ne doit pas être vide!");
         }

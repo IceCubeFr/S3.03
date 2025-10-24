@@ -247,6 +247,7 @@ public class Labyrinthe {
         if(this.user == null) return;
         System.out.println("Etape " + etape + " Challenge " + challenge);
         this.user.setChallengeScore(this.etape, this.challenge, score);
+        if(etape == this.user.getEtapeMax()) {this.user.setEtapeMax(this.user.getEtapeMax()+1);}
         saveUtilisateur();
         ModeProgress mp = new ModeProgress(user);
         ModeProgressView mpv = new ModeProgressView();
