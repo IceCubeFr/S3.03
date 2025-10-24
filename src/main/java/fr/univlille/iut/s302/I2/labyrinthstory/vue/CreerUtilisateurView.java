@@ -3,25 +3,39 @@ package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ChoisirUtilisateurControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.CreerUtilisateurControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeProgress;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class CreerUtilisateurView extends Stage {
     private CreerUtilisateurControleur controleur;
-    private HBox conteneurPrincipal = new HBox();
+    private BorderPane conteneurPrincipal = new BorderPane();
 
     public CreerUtilisateurView(){
+        HBox header = MenuView.getHeader(this);
+        this.conteneurPrincipal.setTop(header);
+        VBox content = new VBox();
+        content.setAlignment(Pos.CENTER);
+        content.setSpacing(10);
+        content.setPadding(new Insets(20));
+        content.setAlignment(Pos.CENTER);
         HBox pseudoHbox = new HBox();
+        pseudoHbox.setAlignment(Pos.CENTER);
         TextField pseudo = new TextField();
         Label pseudoLabel = new Label("Pseudo: ");
         pseudoHbox.getChildren().addAll(pseudoLabel,pseudo);
 
         Button buttonCreerUtilisateur = new Button("Creer Utilisateur");
+        ModeLibreView.setButtonStyle(buttonCreerUtilisateur);
         buttonCreerUtilisateur.setOnAction(e -> {
             controleur.creerUtilisateur(pseudo.getText());
             controleur.saveUtilisateur();
@@ -31,8 +45,10 @@ public class CreerUtilisateurView extends Stage {
             this.close();
         });
 
-        conteneurPrincipal.getChildren().addAll(pseudoHbox,buttonCreerUtilisateur);
-        this.setScene(new Scene(conteneurPrincipal,300,50));
+        content.getChildren().addAll(pseudoHbox,buttonCreerUtilisateur);
+        conteneurPrincipal.setCenter(content);
+        this.setScene(new Scene(conteneurPrincipal,500,200));
+        this.setResizable(false);
         this.setTitle("Creer utilisateur");
         this.show();
     }

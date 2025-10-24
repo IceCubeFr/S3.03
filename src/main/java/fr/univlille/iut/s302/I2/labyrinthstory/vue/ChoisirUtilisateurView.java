@@ -21,7 +21,7 @@ public class ChoisirUtilisateurView extends Stage {
         HBox content = new HBox();
         content.setAlignment(Pos.CENTER);
         content.setSpacing(30);
-        Button buttonNouvelUtilisateur = new Button("Nouvelle utilisateur");
+        Button buttonNouvelUtilisateur = new Button("Nouvel utilisateur");
         ModeLibreView.setButtonStyle(buttonNouvelUtilisateur);
         buttonNouvelUtilisateur.setOnAction(e -> {
             CreerUtilisateurView cuv = new CreerUtilisateurView();
