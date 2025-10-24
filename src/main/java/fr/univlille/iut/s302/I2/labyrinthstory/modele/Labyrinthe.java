@@ -1,6 +1,8 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeProgressView;
 
 import java.io.*;
 import java.util.*;
@@ -34,6 +36,8 @@ public class Labyrinthe {
         this.minChemin = (height*width) / 4;
         this.labyrinthe = new Cellule[this.height][width];
         this.user = user;
+        this.etape = etape;
+        this.challenge = challenge;
     }
 
     public Cellule getEntree() {return this.entree;}
@@ -237,12 +241,16 @@ public class Labyrinthe {
         }
     }
 
+    public boolean isLibre(){return user == null;}
+
     public void finExec(int score){
-        if(this.user == null){
-            return;
-        }
+        if(this.user == null) return;
+        System.out.println("Etape " + etape + " Challenge " + challenge);
         this.user.setChallengeScore(this.etape, this.challenge, score);
         saveUtilisateur();
-        System.out.println("test");
+        ModeProgress mp = new ModeProgress(user);
+        ModeProgressView mpv = new ModeProgressView();
+        mp.add(mpv);
+        ModeProgressControleur mpc = new ModeProgressControleur(mp,mpv);
     }
 }

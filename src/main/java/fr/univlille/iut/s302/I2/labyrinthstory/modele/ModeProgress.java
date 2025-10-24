@@ -46,6 +46,11 @@ public class ModeProgress {
         }
     }
 
+    public ModeProgress(Utilisateur u){
+        this();
+        utilisateur = u;
+    }
+
      /**
      * Ajoute un observateur à la liste et le notifie immédiatement.
      *

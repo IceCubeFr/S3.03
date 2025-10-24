@@ -123,14 +123,9 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     }
 
     public void endLevel() {
+        if(controleur.isLibre()) return;
         controleur.finExec(timer);
-        paintLaby();
-        timeline.stop();
-        timer = 0;
-        timeline = new Timeline(new  KeyFrame(Duration.seconds(1), event -> {
-            timer++;
-            timeText.setText("Temps : " +  timer + "s");
-        }));
+        this.close();
     }
 
     public void paintLaby() {
@@ -179,6 +174,5 @@ public class LabyView extends Stage implements  LabyrintheObserver {
             posX = l.getPosX();
             posY = l.getPosY();
         }
-        System.out.println(posX + " " + posY);
     }
 }

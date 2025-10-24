@@ -2,7 +2,10 @@ package fr.univlille.iut.s302.I2.labyrinthstory.controleur;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Cellule;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.Utilisateur;
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyView;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
+import jdk.jshell.execution.Util;
 
 public class LabyrintheControleur {
     private Labyrinthe modele;
@@ -39,6 +42,8 @@ public class LabyrintheControleur {
     public boolean isMoveLegal(int x, int y){return Math.abs(x - this.getx()) <= 1 && Math.abs(y - this.gety()) <= 1 && (x == this.getx() || y == this.gety());}
 
     public Cellule getCellule(int i, int j) {return modele.getCellule(i, j);}
+
+    public boolean isLibre(){return modele.isLibre();}
 
     public void finExec(int score){
         this.modele.finExec(score);
