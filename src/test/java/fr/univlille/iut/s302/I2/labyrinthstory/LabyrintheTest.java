@@ -1,4 +1,4 @@
-
+package fr.univlille.iut.s302.I2.labyrinthstory;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
