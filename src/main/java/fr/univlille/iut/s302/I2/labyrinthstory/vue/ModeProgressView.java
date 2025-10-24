@@ -1,10 +1,8 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
-import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLibreControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Difficulty;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Etape;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeProgress;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;

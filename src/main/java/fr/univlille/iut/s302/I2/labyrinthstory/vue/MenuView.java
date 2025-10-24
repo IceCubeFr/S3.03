@@ -1,9 +1,7 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ChoisirUtilisateurControleur;
-import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLibreControleur;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeProgress;
 import javafx.geometry.Insets;
@@ -15,13 +13,8 @@ import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
-import javafx.scene.paint.ImagePattern;
 import javafx.stage.Stage;
-import javafx.scene.control.TextField;
 
-import java.io.FileInputStream;
-import java.util.List;
 
 public class MenuView extends Stage {
 

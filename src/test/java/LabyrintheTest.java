@@ -5,18 +5,14 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.io.FileNotFoundException;
 import java.util.concurrent.atomic.AtomicBoolean;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Cellule;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Utilisateur;
-import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyView;
+
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
 
 /**
