@@ -39,7 +39,8 @@ public class CreerUtilisateurView extends Stage {
         ModeLibreView.setButtonStyle(buttonCreerUtilisateur);
         buttonCreerUtilisateur.setPadding(new Insets(20));
         Label error = new Label("");
-        error.setStyle("-fx-text-fill: red;");
+        error.setStyle("-fx-text-fill: red;" +
+                "-fx-text-alignment: center;");
         buttonCreerUtilisateur.setOnAction(e -> {
             try {
                 controleur.creerUtilisateur(pseudo.getText());
@@ -55,7 +56,7 @@ public class CreerUtilisateurView extends Stage {
 
         content.getChildren().addAll(pseudoHbox,buttonCreerUtilisateur, error);
         conteneurPrincipal.setCenter(content);
-        this.setScene(new Scene(conteneurPrincipal,500,200));
+        this.setScene(new Scene(conteneurPrincipal,500,250));
         this.setResizable(false);
         this.setTitle("Creer utilisateur");
         this.show();

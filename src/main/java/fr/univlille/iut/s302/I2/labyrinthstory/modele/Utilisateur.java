@@ -14,8 +14,18 @@ public class Utilisateur implements Serializable {
     private int score;
     private int etapeMax;
     private static int cpt = 1;
+    private static final String AUTHORIZED_CHARS = "abcdefghijklmnopqrstuvwxyz 'éèàçù*ê$£=+";
 
     private ArrayList<Etape> etapes;
+
+    private boolean checkChars(String username) {
+        for(int i = 0; i < username.length(); i++) {
+            if(!AUTHORIZED_CHARS.contains("" + username.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
 
 
     /**
@@ -33,6 +43,9 @@ public class Utilisateur implements Serializable {
         }
         if(nom.length() > 24) {
             throw new InvalidUsernameException("Le nom d'utilisateur ne doit pas excéder 24 caractères");
+        }
+        if(!checkChars(nom)) {
+            throw new InvalidUsernameException("Le nom contient des caractères interdits.\nCaractères autorisés : \"" + AUTHORIZED_CHARS + "\"");
         }
         this.nom = nom;
         etapes = new ArrayList<>();
