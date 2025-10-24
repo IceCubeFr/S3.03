@@ -1,8 +1,6 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.controleur;
 
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
-import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyView;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeLibreView;
 
 public class ModeLibreControleur {
@@ -18,12 +16,12 @@ public class ModeLibreControleur {
     public void creerLabyrinth(){
         modele.creerLabyrinthe();
     }
-    public void creerLabyrinth(int l, int w, double p){
-        modele.creerLabyrinthe(l, w, p);
+    public void creerLabyrinth(int h, int w, double p){
+        modele.creerLabyrinthe(h, w, p);
     }
 
     public void setValues(int l, int w,double p){
-        modele.setL(l);
+        modele.setH(l);
         modele.setW(w);
         modele.setP(p);
     }

@@ -2,16 +2,12 @@ package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyView;
-import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
-import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeLibreView;
-
-import java.util.ArrayList;
 
 public class ModeLibre {
     protected Labyrinthe labyrinthe;
     protected LabyView labyView;
     protected LabyrintheControleur labyControleur;
-    private int l;
+    private int h;
     private int w;
     private double p;
 
@@ -19,11 +15,11 @@ public class ModeLibre {
         creerLabyrinthe(15, 10, 0.5);
     }
 
-    public void creerLabyrinthe(int l, int w, double p){
-        this.l = l;
+    public void creerLabyrinthe(int h, int w, double p){
+        this.h = h;
         this.w = w;
         this.p = p;
-        labyrinthe = new Labyrinthe(l,w,true, null, 1, 1);
+        labyrinthe = new Labyrinthe(h,w,true, null, 1, 1);
         labyrinthe.genererLabyrinthe((int)(p*100));
         labyView = new LabyView();
         labyrinthe.add(labyView);
@@ -31,8 +27,8 @@ public class ModeLibre {
     }
 
 
-    public int getL() {
-        return l;
+    public int getH() {
+        return h;
     }
 
     public int getW() {
@@ -43,8 +39,8 @@ public class ModeLibre {
         return p;
     }
 
-    public void setL(int l) {
-        this.l = l;
+    public void setH(int h) {
+        this.h = h;
     }
 
     public void setW(int w) {

@@ -38,14 +38,14 @@ public class ModeLibreView extends Stage {
         height.setAlignment(Pos.CENTER);
         height.setPadding(new Insets(10));
         Label heightText = new Label("Hauteur : ");
-        Spinner<Integer> spinnerHeight = new Spinner<>(10,200,10);
+        Spinner<Integer> spinnerHeight = new Spinner<>(10,40,10);
         height.getChildren().addAll(heightText, spinnerHeight);
 
         HBox width = new HBox();
         width.setAlignment(Pos.CENTER);
         width.setPadding(new Insets(10));
-        Label widthText = new Label("Width : ");
-        Spinner<Integer> spinnerWidth = new Spinner<>(10,200,10);
+        Label widthText = new Label("Largeur : ");
+        Spinner<Integer> spinnerWidth = new Spinner<>(10,75,10);
         width.getChildren().addAll(widthText, spinnerWidth);
 
         HBox walls = new HBox();
@@ -64,7 +64,7 @@ public class ModeLibreView extends Stage {
         content.getChildren().add(form);
 
         buttonCreerLaby.setOnAction(e -> {
-            controleur.creerLabyrinth(spinnerHeight.getValue(),spinnerWidth.getValue(),sliderPourcentage.getValue());
+            controleur.creerLabyrinth(spinnerWidth.getValue(),spinnerHeight.getValue(),sliderPourcentage.getValue());
             this.close();
         });
 

@@ -134,6 +134,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     }
 
     public void paintLaby() {
+        System.out.println(this.controleur.getHeight() + " hauteur et " + this.controleur.getWidth() + " largeur");
         labyrinth = new Rectangle[controleur.getHeight()][controleur.getWidth()];
         for(int i = 0; i < labyrinth[0].length + 2; i++) {
             dessin.add(new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.BLACK),0,i);
