@@ -38,14 +38,14 @@ public class Utilisateur implements Serializable {
         this.ID = cpt;
         this.score = 0;
         this.etapeMax = 0;
-        nom = nom.toLowerCase();
-        if("".equals(nom)) {
+        String check = nom.toLowerCase();
+        if("".equals(check)) {
             throw new InvalidUsernameException("Le pseudo ne doit pas être vide!");
         }
         if(nom.length() > 24) {
             throw new InvalidUsernameException("Le nom d'utilisateur ne doit pas excéder 24 caractères");
         }
-        if(!checkChars(nom)) {
+        if(!checkChars(check)) {
             throw new InvalidUsernameException("Le nom contient des caractères interdits.\nCaractères autorisés : \"" + AUTHORIZED_CHARS + "\"");
         }
         this.nom = nom;
