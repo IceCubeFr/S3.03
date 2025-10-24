@@ -15,5 +15,11 @@ public class ChargerUtilisateurControleur {
 
     public ModeProgress getModele() {return this.modele;}
 
-    public void chargerUtilisateur(String pseudo) {modele.chargerUtilisateur(pseudo);}
+    public void chargerUtilisateur(String pseudo) {
+        try {
+            modele.chargerUtilisateur(pseudo);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

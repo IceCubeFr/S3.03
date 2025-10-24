@@ -3,6 +3,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ChoisirUtilisateurControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.CreerUtilisateurControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.InvalidUsernameException;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeProgress;
 import javafx.geometry.Insets;
@@ -36,16 +37,22 @@ public class CreerUtilisateurView extends Stage {
 
         Button buttonCreerUtilisateur = new Button("Creer Utilisateur");
         ModeLibreView.setButtonStyle(buttonCreerUtilisateur);
+        Label error = new Label("");
+        error.setStyle("-fx-text-fill: red;");
         buttonCreerUtilisateur.setOnAction(e -> {
-            controleur.creerUtilisateur(pseudo.getText());
-            controleur.saveUtilisateur();
-            ModeProgressView mpv = new ModeProgressView();
-            ModeProgressControleur mpc = new ModeProgressControleur(controleur.getModele(), mpv);
-            controleur.getModele().add(mpv);
-            this.close();
+            try {
+                controleur.creerUtilisateur(pseudo.getText());
+                controleur.saveUtilisateur();
+                ModeProgressView mpv = new ModeProgressView();
+                ModeProgressControleur mpc = new ModeProgressControleur(controleur.getModele(), mpv);
+                controleur.getModele().add(mpv);
+                this.close();
+            } catch (InvalidUsernameException ex) {
+                error.setText(ex.getMessage());
+            }
         });
 
-        content.getChildren().addAll(pseudoHbox,buttonCreerUtilisateur);
+        content.getChildren().addAll(pseudoHbox,buttonCreerUtilisateur, error);
         conteneurPrincipal.setCenter(content);
         this.setScene(new Scene(conteneurPrincipal,500,200));
         this.setResizable(false);

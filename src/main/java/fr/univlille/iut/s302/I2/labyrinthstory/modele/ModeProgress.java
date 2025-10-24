@@ -69,19 +69,12 @@ public class ModeProgress {
      *
      * @param uti le nom de l'utilisateur à charger
      */
-    public void chargerUtilisateur(String uti){
-        try{
-            FileInputStream in = new FileInputStream("data/utilisateur/" + uti + ".laby");
-            ObjectInputStream oin = new ObjectInputStream(in);
-            Utilisateur user = (Utilisateur) oin.readObject();
-            utilisateur = user;
-            oin.close();
-        }catch (IOException e){
-            e.printStackTrace();
-        }catch (ClassNotFoundException e){
-            e.printStackTrace();
-        }
-
+    public void chargerUtilisateur(String uti) throws IOException, ClassNotFoundException {
+        FileInputStream in = new FileInputStream("data/utilisateur/" + uti + ".laby");
+        ObjectInputStream oin = new ObjectInputStream(in);
+        Utilisateur user = (Utilisateur) oin.readObject();
+        utilisateur = user;
+        oin.close();
     }
 
     /**
@@ -90,7 +83,14 @@ public class ModeProgress {
      * @param nom le nom de l'utilisateur
      */
     public void creerUtilisateur(String nom){
-        utilisateur = new Utilisateur(nom);
+        try {
+            this.chargerUtilisateur(nom);
+            throw new InvalidUsernameException("Cet utilisateur existe déjà!");
+        } catch (InvalidUsernameException e) {
+            throw e;
+        } catch (Exception e) {
+            utilisateur = new Utilisateur(nom);
+        }
     }
 
     /**

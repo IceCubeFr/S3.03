@@ -28,6 +28,9 @@ public class Utilisateur implements Serializable {
         this.ID = cpt;
         this.score = 0;
         this.etapeMax = 3;
+        if("".equals(nom)) {
+            throw new InvalidUsernameException("Le pseudo ne doit pas être vide!");
+        }
         this.nom = nom;
         etapes = new ArrayList<>();
         for(int i = 1; i <= 3; i++){
