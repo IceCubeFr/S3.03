@@ -143,7 +143,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
             });
             etapesHbox.getChildren().add(b);
         }
-        configureLabels(Math.max(mp.getEtapeMax()+1, 1), mp);
+        configureLabels(Math.min(Math.max(mp.getEtapeMax()+1, 1), 3), mp);
     }
 
     private void configureLabels(int etape, ModeProgress mp) {

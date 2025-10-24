@@ -4,6 +4,8 @@ import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ChoisirUtilisateurCont
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Cellule;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -14,6 +16,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -30,8 +33,17 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
     private int timer;
     private int posX;
     private int posY;
+    private Timeline timeline;
 
     public LabyRestreintView(){
+        timer = 0;
+        Label timeText = new Label("Temps: 0s");
+        timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
+            timer++;
+            timeText.setText("Temps: " + timer + "s");
+        }));
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
         HBox header = MenuView.getHeader(this);
         this.conteneurPrincipal.setTop(header);
 
@@ -39,11 +51,11 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
         map = new GridPane();
         dessin = new GridPane();
 
-        content.getChildren().addAll(map,dessin);
+        content.getChildren().addAll(map,dessin, timeText);
 
         this.conteneurPrincipal.setCenter(content);
 
-        this.setScene(new Scene(conteneurPrincipal,500,400));
+        this.setScene(new Scene(conteneurPrincipal,600,400));
         this.setTitle("Labyrinthe");
         this.show();
         this.getScene().setOnKeyPressed(e -> {
@@ -146,7 +158,8 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
         }
         dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.BLUE),DISTANCE_VISION,DISTANCE_VISION);
         if(l.getSortie().equals(new Cellule(posX, posY, false))) {
-            this.controleur.finExec(100);
+            this.controleur.finExec(timer);
+            this.close();
         }
     }
 }
