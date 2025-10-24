@@ -50,4 +50,18 @@ public class ModeLibre {
     public void setP(double p) {
         this.p = p;
     }
+
+    public Labyrinthe getLabyrinthe() {
+        return labyrinthe;
+    }
+
+    public LabyView getLabyView() {
+        return labyView;
+    }
+
+    public LabyrintheControleur getLabyControleur() {
+        return labyControleur;
+    }
+
+    
 }
