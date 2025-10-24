@@ -21,7 +21,11 @@ public class Labyrinthe {
     private Cellule sortie;
     private ArrayList<LabyrintheObserver> observateurs = new ArrayList<>();
 
-    public Labyrinthe(int height, int width, boolean canSeeAll){
+    private Utilisateur user;
+    private int etape;
+    private int challenge;
+
+    public Labyrinthe(int height, int width, boolean canSeeAll, Utilisateur user, int etape, int challenge){
         this.posX = 0;
         this.posY = 0;
         this.height = height;
@@ -30,6 +34,7 @@ public class Labyrinthe {
         this.maxChemin = (height*width) / 2;
         this.minChemin = (height*width) / 4;
         this.labyrinthe = new Cellule[this.height][width];
+        this.user = user;
     }
 
     public Cellule getEntree() {return this.entree;}
@@ -219,5 +224,13 @@ public class Labyrinthe {
         }
         notifyObserversLabyrinthe();
         notifyObserversDeplacement();
+    }
+
+    public void finExec(int score){
+        if(this.user == null){
+            return;
+        }
+        this.user.setChallengeScore(this.etape, this.challenge, score);
+
     }
 }

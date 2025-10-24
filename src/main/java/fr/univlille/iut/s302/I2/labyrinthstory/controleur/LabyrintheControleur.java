@@ -40,4 +40,8 @@ public class LabyrintheControleur {
     public boolean isMoveLegal(int x, int y){return Math.abs(x - this.getx()) <= 1 && Math.abs(y - this.gety()) <= 1 && (x == this.getx() || y == this.gety());}
 
     public Cellule getCellule(int i, int j) {return modele.getCellule(i, j);}
+
+    public void finExec(int score){
+        this.modele.finExec(score);
+    }
 }

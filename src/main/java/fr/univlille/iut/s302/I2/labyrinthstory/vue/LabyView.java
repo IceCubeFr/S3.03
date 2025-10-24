@@ -123,6 +123,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     }
 
     public void endLevel() {
+        controleur.finExec(timer);
         paintLaby();
         timeline.stop();
         timer = 0;

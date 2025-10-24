@@ -23,7 +23,7 @@ public class ModeLibre {
         this.l = l;
         this.w = w;
         this.p = p;
-        labyrinthe = new Labyrinthe(l,w,true);
+        labyrinthe = new Labyrinthe(l,w,true, null, 1, 1);
         labyrinthe.genererLabyrinthe((int)(p*100));
         labyView = new LabyView();
         labyrinthe.add(labyView);

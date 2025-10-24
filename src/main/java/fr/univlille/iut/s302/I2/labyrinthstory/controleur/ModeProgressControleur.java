@@ -16,8 +16,8 @@ public class ModeProgressControleur {
         this.vue.setControleur(this);
     }
 
-    public void creerLabyrinth(int l, int w, double p,int e){
-        modele.creerLabyrinthe(l, w, p, e);
+    public void creerLabyrinth(int l, int w, double p,int e, int c){
+        modele.creerLabyrinthe(l, w, p, e, c);
     }
 
     public void chargerLabyrinth(String laby) {modele.chargerLabyrinthe(laby);}
