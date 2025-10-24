@@ -146,9 +146,7 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
         }
         dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.BLUE),DISTANCE_VISION,DISTANCE_VISION);
         if(l.getSortie().equals(new Cellule(posX, posY, false))) {
-            this.controleur.genererLabyrinthe(controleur.getPourcentage());
-            posX = l.getPosX();
-            posY = l.getPosY();
+            this.controleur.finExec(100);
         }
     }
 }
