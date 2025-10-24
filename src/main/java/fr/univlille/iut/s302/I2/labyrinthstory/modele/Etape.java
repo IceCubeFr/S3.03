@@ -54,4 +54,8 @@ public class Etape implements Serializable {
     public int getScore(int challenge){
         return challenges[challenge].getScore();
     }
+
+    public void setChallengeScore(int challenge, int score){
+        challenges[challenge].setScore(score);
+    }
 }

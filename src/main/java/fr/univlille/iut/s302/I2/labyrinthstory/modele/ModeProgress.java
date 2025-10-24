@@ -182,6 +182,9 @@ public class ModeProgress {
         return utilisateur.getEtapes().get(etape-1).getScore(challenge-1);
     };
 
+    public void setChallengeScore(int etape, int challenge, int score){
+        utilisateur.setChallengeScore(etape,challenge,score);
+    }
 
     /**
      * Notifie tous les observateurs d'un changement dans le mode progression.

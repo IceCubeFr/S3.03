@@ -111,4 +111,8 @@ public class Utilisateur implements Serializable {
     public void setEtapeMax(int etapeMax) {
         this.etapeMax = etapeMax;
     }
+
+    public void setChallengeScore(int etape,int challenge,int score){
+        etapes.get(etape).setChallengeScore(challenge,score);
+    }
 }
