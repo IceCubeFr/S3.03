@@ -1,9 +1,7 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.controleur;
 
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
+
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeProgress;
-import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeLibreView;
-import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeProgressObserver;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeProgressView;
 
 public class ModeProgressControleur {

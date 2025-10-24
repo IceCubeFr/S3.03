@@ -2,7 +2,6 @@ package fr.univlille.iut.s302.I2.labyrinthstory.controleur;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Cellule;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
-import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyView;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
 
 public class LabyrintheControleur {
