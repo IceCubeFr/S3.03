@@ -6,13 +6,39 @@ import fr.univlille.iut.s302.I2.labyrinthstory.vue.*;
 import java.io.*;
 import java.util.ArrayList;
 
+
+/**
+ * Gère la progression d'un utilisateur dans le jeu Labyrinth Story.
+ * <p>
+ * Cette classe permet la création, le chargement et la sauvegarde d'un utilisateur,
+ * ainsi que la création et la gestion d'un labyrinthe associé. Elle notifie
+ * également les observateurs de tout changement d'état.
+ * </p>
+ */
+
 public class ModeProgress {
+    /** L'utilisateur actuellement chargé. */
     private Utilisateur utilisateur;
+
+    /** Liste des observateurs du mode progression. */
     private ArrayList<ModeProgressObserver> observateurs = new ArrayList<>();
+    
+    /** Le labyrinthe courant du mode. */
     protected Labyrinthe labyrinthe;
+
+    /** La vue du labyrinthe (classique ou restreinte). */
     protected LabyrintheObserver labyView;
+
+    /** Le contrôleur associé au labyrinthe. */
     protected LabyrintheControleur labyControleur;
 
+
+    /**
+     * Constructeur du mode progression.
+     * <p>
+     * Crée le dossier de sauvegarde des utilisateurs s'il n'existe pas encore.
+     * </p>
+     */
     public ModeProgress(){
         File dossier = new File("data/utilisateur");
         if (!dossier.exists()) {
@@ -20,15 +46,29 @@ public class ModeProgress {
         }
     }
 
+     /**
+     * Ajoute un observateur à la liste et le notifie immédiatement.
+     *
+     * @param o l'observateur à ajouter
+     */
     public void add(ModeProgressObserver o) {
         observateurs.add(o);
         notifyObservers();
     }
 
+    /**
+     * Supprime un observateur de la liste.
+     *
+     * @param o l'observateur à retirer
+     */
     public void remove(ModeProgressObserver o) {
         observateurs.remove(o);
     }
-
+    /**
+     * Charge un utilisateur à partir d'un fichier de sauvegarde.
+     *
+     * @param uti le nom de l'utilisateur à charger
+     */
     public void chargerUtilisateur(String uti){
         try{
             FileInputStream in = new FileInputStream("data/utilisateur/" + uti + ".laby");
@@ -44,10 +84,18 @@ public class ModeProgress {
 
     }
 
+    /**
+     * Crée un nouvel utilisateur avec le nom spécifié.
+     *
+     * @param nom le nom de l'utilisateur
+     */
     public void creerUtilisateur(String nom){
         utilisateur = new Utilisateur(nom);
     }
 
+    /**
+     * Sauvegarde l'utilisateur courant dans un fichier.
+    */
     public void saveUtilisateur(){
         try{
             FileOutputStream out = new FileOutputStream("data/utilisateur/"+utilisateur.getNom()+".laby");
@@ -60,6 +108,15 @@ public class ModeProgress {
         }
     }
 
+
+    /**
+     * Crée un nouveau labyrinthe pour le mode progression.
+     *
+     * @param l longueur du labyrinthe
+     * @param w largeur du labyrinthe
+     * @param p pourcentage de murs à générer (entre 0 et 1)
+     * @param e mode d'affichage (3 = restreint, autre = normal)
+     */
     public void creerLabyrinthe(int l, int w, double p, int e){
         labyrinthe = new Labyrinthe(l,w,true);
         labyrinthe.genererLabyrinthe((int)(p*100));
@@ -73,26 +130,62 @@ public class ModeProgress {
         labyView.updateDeplacement(labyrinthe);
     }
 
+
+    /**
+     * Charge un labyrinthe à partir d'une sauvegarde.
+     * <p>
+     * (Méthode non encore implémentée.)
+     * </p>
+     *
+     * @param laby le nom du fichier du labyrinthe
+     */
     public void chargerLabyrinthe(String laby){
 
     }
 
+     /**
+     * Renvoie le pseudonyme de l'utilisateur courant.
+     *
+     * @return le nom de l'utilisateur
+     */
     public String getPseudo(){
         return utilisateur.getNom();
     }
 
+    /**
+     * Renvoie la liste des étapes associées à l'utilisateur.
+     *
+     * @return la liste des étapes
+     */
     public ArrayList<Etape> getEtapes(){
         return utilisateur.getEtapes();
     }
 
+
+    /**
+     * Renvoie l'étape maximale atteinte par l'utilisateur.
+     *
+     * @return le numéro de l'étape maximale
+     */
     public int getEtapeMax(){
         return utilisateur.getEtapeMax();
     }
 
+    /**
+     * Renvoie le score obtenu pour une étape et un défi donnés.
+     *
+     * @param etape numéro de l'étape (1-indexé)
+     * @param challenge numéro du challenge (1-indexé)
+     * @return le score correspondant
+     */
     public int getScore(int etape,int challenge){
         return utilisateur.getEtapes().get(etape-1).getScore(challenge-1);
     };
 
+
+    /**
+     * Notifie tous les observateurs d'un changement dans le mode progression.
+     */
     protected void notifyObservers(){
         for(ModeProgressObserver d: observateurs){
             d.update(this);
