@@ -120,7 +120,6 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
     public void updateDeplacement(Labyrinthe l) {
         posX = l.getPosX();
         posY = l.getPosY();
-        System.out.println("test " + posX + " " + posY);
         for(int i = 0; i < DISTANCE_VISION*2+1; i++){
             for(int k = 0; k < DISTANCE_VISION*2+1; k++){
                 int x = posX - DISTANCE_VISION + i;
