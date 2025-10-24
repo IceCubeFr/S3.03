@@ -12,8 +12,10 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Cellule;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.Utilisateur;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyView;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
 
@@ -23,10 +25,11 @@ import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
 public class LabyrintheTest {
 
     private Labyrinthe labyrinthe;
+    private Utilisateur utilisateur = new Utilisateur("TestUser");
 
     @BeforeEach
     void setUp() {
-        labyrinthe = new Labyrinthe(5, 5, true);
+        labyrinthe = new Labyrinthe(5, 5, true, utilisateur, 0, 0);
     }
 
     @Test
@@ -61,6 +64,10 @@ public class LabyrintheTest {
             @Override
             public void updateDeplacement(Labyrinthe l) {
                 moved.set(true);
+            }
+            @Override
+            public void setControleur(LabyrintheControleur controleur) {
+                throw new UnsupportedOperationException("Unimplemented method 'setControleur'");
             }
         };
         labyrinthe.add(obs);

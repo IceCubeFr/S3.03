@@ -95,7 +95,7 @@ public class UneFile<E> {
     /**
      * Renvoie l'élément en tête de la file sans le retirer.
      *
-     * @return l'élément en tête
+     * @return l'élément en têimport fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;te
      * @throws NoSuchElementException si la file est vide
      */
     public E sommet() {
