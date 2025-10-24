@@ -40,7 +40,7 @@ public class ModeLibreTest {
     }
 
     @Test
-    void testCreationParDefaut() throws Exception {
+    void test_creation_par_defaut() throws Exception {
         CountDownLatch latch = new CountDownLatch(1);
         Platform.runLater(() -> {
             modeLibre.creerLabyrinthe();
