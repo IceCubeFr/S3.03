@@ -33,14 +33,15 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
     private int etapeSelected = 1;
 
     private void setSelectedButtonStyle(Button b) {
-        b.setStyle("-fx-font-style: bold;" +
-                "-fx-border-width: 0;" +
+        b.setStyle("-fx-border-width: 0;" +
                 "-fx-background-color: black;" +
+                "-fx-cursor: default;" +
                 "-fx-text-fill: white;");
     }
 
     private void setUnselectedButtonStyle(Button b) {
         b.setStyle("-fx-border-width: 0;" +
+                "-fx-cursor: hand;" +
                 "-fx-background-color: transparent;");
     }
 

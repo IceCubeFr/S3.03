@@ -11,12 +11,13 @@ import static org.junit.Assert.fail;
 
 public class ModeProgresseTest {
 
-    public static void main(String[] args) {
+    @Before
+    public void setup() {
         ModeProgresseTest test = new ModeProgresseTest();
         test.testCreerUtilisateur();
         test.testChargerUtilisateur();
         test.testSaveUtilisateur();
-    }
+    }œ
 
     @Test
     public void testCreerUtilisateur() {
