@@ -89,7 +89,7 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
     public void paintWall(int x, int y, int taillePixel) {
         if(x < 0 || y < 0 || x >= this.labyrinth.length || y >= this.labyrinth[0].length){return;}
         try{
-            labyrinth[x][y]= new Rectangle(taillePixel,taillePixel,new ImagePattern(new Image(new FileInputStream("img/buisson.png"))));
+            labyrinth[x][y]= new Rectangle(taillePixel,taillePixel,new ImagePattern(new Image(new FileInputStream("src/main/resources/img/buisson.png"))));
         }catch(Exception e){
             labyrinth[x][y]= new Rectangle(taillePixel,taillePixel, Color.BLACK);
         }
@@ -140,7 +140,7 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
                         }else if(l.getCellule(x,y).equals(l.getSortie())){
                             dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.PURPLE),i,k);
                         }else if(l.getCellule(x,y).isMur()){
-                            dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,new ImagePattern(new Image(new FileInputStream("img/buisson.png")))),i,k);
+                            dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,new ImagePattern(new Image(new FileInputStream("src/main/resources/img/buisson.png")))),i,k);
                         }else{
                             dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.WHITE),i,k);
                         }
