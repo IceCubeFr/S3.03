@@ -35,18 +35,24 @@ public class ModeProgressTest {
 
     @Test
     void testSaveAndLoadUtilisateur() throws IOException, ClassNotFoundException {
+        //Supprimer le fichier s'il existe déjà
+        File fichierExist = new File("data/utilisateur/Test.laby");
+        if (fichierExist.exists()) {
+            fichierExist.delete();
+        }
+
         // Création d’un utilisateur
-        modeProgress.creerUtilisateur("Bob");
+        modeProgress.creerUtilisateur("Test");
 
         // Sauvegarde
         modeProgress.saveUtilisateur();
-        File fichier = new File("data/utilisateur/Bob.laby");
+        File fichier = new File("data/utilisateur/Test.laby");
         assertTrue(fichier.exists(), "Le fichier de sauvegarde doit exister");
 
         // Chargement
-        modeProgress.chargerUtilisateur("Bob");
+        modeProgress.chargerUtilisateur("Test");
         assertNotNull(modeProgress.getPseudo());
-        assertEquals("Bob", modeProgress.getPseudo());
+        assertEquals("Test", modeProgress.getPseudo());
 
         // Nettoyage
         if (fichier.exists()) {
