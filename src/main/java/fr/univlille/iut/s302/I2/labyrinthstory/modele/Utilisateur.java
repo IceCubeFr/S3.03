@@ -31,6 +31,9 @@ public class Utilisateur implements Serializable {
         if("".equals(nom)) {
             throw new InvalidUsernameException("Le pseudo ne doit pas être vide!");
         }
+        if(nom.length() > 24) {
+            throw new InvalidUsernameException("Le nom d'utilisateur ne doit pas excéder 24 caractères");
+        }
         this.nom = nom;
         etapes = new ArrayList<>();
         for(int i = 1; i <= 3; i++){

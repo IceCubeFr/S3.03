@@ -127,7 +127,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
     }
 
     public void initEtapeButtons(ModeProgress mp){
-        pseudoLabel.setText("Bienvenue " + mp.getPseudo().substring(0, Math.min(mp.getPseudo().length(), 24)) + " !");
+        pseudoLabel.setText("Bienvenue " + mp.getPseudo() + " !");
         int i = 0;
         for(Etape etape: mp.getEtapes()){
             int numEtape = etape.getNumEtape();
