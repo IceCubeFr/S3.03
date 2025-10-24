@@ -1,8 +1,9 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
+import java.io.Serializable;
 import java.util.Objects;
 
-public class Cellule {
+public class Cellule implements Serializable {
     private int x;
     private int y;
     private boolean Mur;

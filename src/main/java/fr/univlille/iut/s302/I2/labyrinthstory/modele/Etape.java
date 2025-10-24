@@ -1,11 +1,13 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
 
-    /**
+import java.io.Serializable;
+
+/**
      * Represents a single stage (étape) in the game.
      * Each stage contains three {@link Challenge} objects of increasing difficulty.
      */
-public class Etape {
+public class Etape implements Serializable {
     private int numEtape;
 
     private Challenge[] challenges = new Challenge[3];

@@ -1,12 +1,13 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
 
+import java.io.Serializable;
 
 /**
  * Represents a challenge in the game.
  * Each challenge has a {@link Difficulty} level and a score.
  */
-public class Challenge {
+public class Challenge implements Serializable {
     private Difficulty diff;
     private int score;
 
