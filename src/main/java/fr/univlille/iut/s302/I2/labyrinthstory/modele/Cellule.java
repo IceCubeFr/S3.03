@@ -31,6 +31,11 @@ public class Cellule implements Serializable {
     }
     public boolean isMur() {return Mur;}
 
+    public Cellule setMur(boolean mur) {
+        Mur = mur;
+        return this;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;

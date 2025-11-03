@@ -254,4 +254,12 @@ public class Labyrinthe {
         mp.add(mpv);
         ModeProgressControleur mpc = new ModeProgressControleur(mp,mpv);
     }
+
+    public void setLabyrinthe(Cellule[][] labyrinthe) {
+        this.labyrinthe = labyrinthe;
+    }
+
+    public void setEntree(Cellule entree) {
+        this.entree = entree;
+    }
 }
