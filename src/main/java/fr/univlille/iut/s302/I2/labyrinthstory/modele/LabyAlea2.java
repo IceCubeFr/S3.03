@@ -62,7 +62,6 @@ public class LabyAlea2 implements LabyGen {
                 int[] next = neighbors.get(rand.nextInt(neighbors.size()));
                 int ny = next[0];
                 int nx = next[1];
-                // Ouvre le mur entre les deux cellules
                 grid[(cy + ny) / 2][(cx + nx) / 2].setMur(false);
                 grid[ny][nx].setMur(false);
                 stack.push(grid[ny][nx]);
@@ -77,10 +76,8 @@ public class LabyAlea2 implements LabyGen {
             }
         }
 
-        // 6️⃣ Entrée / Sortie
         laby.entreeSortie();
 
-        // 7️⃣ Ajustement du pourcentage de murs (densité)
         int totalCells = height * width;
         int targetWalls = (pourcentage * totalCells) / 100;
 
