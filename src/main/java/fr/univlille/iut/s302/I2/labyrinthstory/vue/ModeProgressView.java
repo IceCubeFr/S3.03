@@ -67,7 +67,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         facileLabel = new Label("--");
         Button buttonFacile = new Button("Facile");
         buttonFacile.setOnAction(e ->{
-            controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage,etapeSelected-1,0);
+            controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage,etapeSelected-1,0, this.etapeSelected == 3 || this.etapeSelected == 6);
             this.close();
         });
         ModeLibreView.setButtonStyle(buttonFacile);
@@ -82,7 +82,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         buttonMoyen.setPadding(new Insets(20));
         buttonMoyen.setMinWidth(100);
         buttonMoyen.setOnAction(e ->{
-            controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage,etapeSelected-1, 1);
+            controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage,etapeSelected-1, 1, this.etapeSelected == 3 || this.etapeSelected == 6);
             this.close();
         });
         ModeLibreView.setButtonStyle(buttonMoyen);
@@ -96,7 +96,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         buttonDifficile.setMinWidth(100);
         ModeLibreView.setButtonStyle(buttonDifficile);
         buttonDifficile.setOnAction(e ->{
-            controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage,etapeSelected-1, 2);
+            controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage,etapeSelected-1, 2, this.etapeSelected == 3 || this.etapeSelected == 6);
             this.close();
         });
         setDifficultyStyle(difficileHbox);
@@ -141,7 +141,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
             });
             etapesHbox.getChildren().add(b);
         }
-        configureLabels(Math.min(Math.max(mp.getEtapeMax()+1, 1), 3), mp);
+        configureLabels(Math.min(Math.max(mp.getEtapeMax()+1, 1), mp.getEtapes().size()), mp);
     }
 
     private void configureLabels(int etape, ModeProgress mp) {

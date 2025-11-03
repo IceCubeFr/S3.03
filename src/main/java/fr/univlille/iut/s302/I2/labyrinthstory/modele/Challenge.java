@@ -19,7 +19,7 @@ public class Challenge implements Serializable {
      * @param diff the difficulty level of the challenge
      */
     public Challenge(Difficulty diff){
-        score = 0;
+        score = -1;
         this.diff = diff;
     }
 

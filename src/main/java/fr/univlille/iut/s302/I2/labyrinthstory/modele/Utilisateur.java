@@ -50,7 +50,7 @@ public class Utilisateur implements Serializable {
         }
         this.nom = nom;
         etapes = new ArrayList<>();
-        for(int i = 1; i <= 3; i++){
+        for(int i = 1; i <= 6; i++){
             etapes.add(new Etape(i));
         }
         cpt++;

@@ -122,10 +122,10 @@ public class ModeProgress {
      * @param p pourcentage de murs à générer (entre 0 et 1)
      * @param e mode d'affichage (3 = restreint, autre = normal)
      */
-    public void creerLabyrinthe(int l, int w, double p, int e, int challenge){
+    public void creerLabyrinthe(int l, int w, double p, int e, int challenge, boolean restreintView){
         labyrinthe = new Labyrinthe(l,w,true,utilisateur,e, challenge);
         labyrinthe.genererLabyrinthe((int)(p*100));
-        if(e == 2){
+        if(restreintView){
             labyView = new LabyRestreintView();
         }else{
             labyView = new LabyView();
