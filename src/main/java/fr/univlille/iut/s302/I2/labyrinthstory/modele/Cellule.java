@@ -31,11 +31,19 @@ public class Cellule implements Serializable {
     }
     public boolean isMur() {return Mur;}
 
+<<<<<<< HEAD
     public Cellule setMur(boolean mur) {
         Mur = mur;
         return this;
     }
 
+=======
+    public void setMur(boolean mur) {
+        this.Mur = mur;
+    }
+
+
+>>>>>>> 41447e7 (dev ::Adding setter for Cellule, Add New Algo For genLaby)
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
