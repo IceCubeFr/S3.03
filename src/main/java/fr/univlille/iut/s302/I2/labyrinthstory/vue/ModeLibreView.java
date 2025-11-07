@@ -5,16 +5,15 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.Slider;
-import javafx.scene.control.Spinner;
+import javafx.scene.control.*;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
+
+import java.beans.EventHandler;
 
 public class ModeLibreView extends Stage {
     protected ModeLibreControleur controleur;
@@ -39,14 +38,17 @@ public class ModeLibreView extends Stage {
         height.setAlignment(Pos.CENTER);
         height.setPadding(new Insets(10));
         Label heightText = new Label("Hauteur : ");
-        Spinner<Integer> spinnerHeight = new Spinner<>(10,40,10);
+        Spinner<Integer> spinnerHeight = new Spinner<>();
+        configSpinner(spinnerHeight, 10, 10, 40);
         height.getChildren().addAll(heightText, spinnerHeight);
 
         HBox width = new HBox();
         width.setAlignment(Pos.CENTER);
         width.setPadding(new Insets(10));
         Label widthText = new Label("Largeur : ");
-        Spinner<Integer> spinnerWidth = new Spinner<>(10,75,10);
+        Spinner<Integer> spinnerWidth = new Spinner<>();
+        spinnerWidth.setEditable(true);
+        configSpinner(spinnerWidth, 10, 10, 70);
         width.getChildren().addAll(widthText, spinnerWidth);
 
         HBox walls = new HBox();
@@ -77,6 +79,32 @@ public class ModeLibreView extends Stage {
         this.setResizable(false);
         this.setTitle("Mode Libre");
         this.show();
+    }
+
+    public void configSpinner(Spinner<Integer> sp, int start, int min, int max) {
+        SpinnerValueFactory.IntegerSpinnerValueFactory valueFactory =
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(min, max, start);
+        sp.setValueFactory(valueFactory);
+        sp.getEditor().textProperty().addListener((obs, oldText, newText) -> {
+            try {
+                int value;
+                if(newText.length() < 2) {
+                    value = Integer.parseInt(newText);
+                } else {
+                    value = Integer.parseInt(newText.substring(0, 2));
+                }
+                if (value < valueFactory.getMin()) {
+                    sp.getEditor().setText(valueFactory.getMin() + "");
+                } else if (value > valueFactory.getMax()) {
+                    sp.getEditor().setText(valueFactory.getMax() + "");
+                }
+                else {
+                    valueFactory.setValue(value);
+                }
+            } catch (NumberFormatException e) {
+                sp.getEditor().setText(oldText);
+            }
+        });
     }
 
     public static void setButtonStyle(Node b) {
