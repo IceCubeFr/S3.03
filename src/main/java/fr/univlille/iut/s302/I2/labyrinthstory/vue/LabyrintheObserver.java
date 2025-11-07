@@ -9,4 +9,6 @@ public interface LabyrintheObserver {
     public void updateLabyrinthe(Labyrinthe l) throws FileNotFoundException;
     public void updateDeplacement(Labyrinthe l);
     public void setControleur(LabyrintheControleur controleur);
+    public void paintLaby();
+    public void close();
 }

@@ -124,9 +124,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     }
 
     public void endLevel() {
-        if(controleur.isLibre()) return;
         controleur.finExec(timer);
-        this.close();
     }
 
     public void paintLaby() {

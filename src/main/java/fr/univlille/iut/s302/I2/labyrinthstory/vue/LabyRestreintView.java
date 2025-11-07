@@ -83,7 +83,7 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
     @Override
     public void setControleur(LabyrintheControleur controleur) {
         this.controleur = controleur;
-        paintMap();
+        paintLaby();
     }
 
     public void paintWall(int x, int y, int taillePixel) {
@@ -95,7 +95,7 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
         }
     }
 
-    public void paintMap() {
+    public void paintLaby() {
         labyrinth = new Rectangle[controleur.getHeight()][controleur.getWidth()];
         for(int i = 0; i < labyrinth[0].length + 2; i++) {
             map.add(new Rectangle(TAILLE_PIXEL_MAP, TAILLE_PIXEL_MAP, Color.BLACK),0,i);
@@ -120,7 +120,7 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
 
     @Override
     public void updateLabyrinthe(Labyrinthe l) throws FileNotFoundException {
-        paintMap();
+        paintLaby();
     }
 
     @Override

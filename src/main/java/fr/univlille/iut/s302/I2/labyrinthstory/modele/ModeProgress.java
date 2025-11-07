@@ -1,6 +1,7 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.*;
 
 import java.io.*;
@@ -16,7 +17,7 @@ import java.util.ArrayList;
  * </p>
  */
 
-public class ModeProgress {
+public class ModeProgress implements GameMode {
     /** L'utilisateur actuellement chargé. */
     private Utilisateur utilisateur;
 
@@ -123,7 +124,7 @@ public class ModeProgress {
      * @param e mode d'affichage (3 = restreint, autre = normal)
      */
     public void creerLabyrinthe(int l, int w, double p, int e, int challenge, boolean restreintView){
-        labyrinthe = new Labyrinthe(l,w,true,utilisateur,e, challenge);
+        labyrinthe = new Labyrinthe(l,w,true,this,e, challenge);
         labyrinthe.genererLabyrinthe((int)(p*100));
         if(restreintView){
             labyView = new LabyRestreintView();
@@ -198,5 +199,18 @@ public class ModeProgress {
         for(ModeProgressObserver d: observateurs){
             d.update(this);
         }
+    }
+
+    @Override
+    public void finExec(int score, int etape, int challenge) {
+        this.labyView.close();
+        System.out.println("Etape " + etape + " Challenge " + challenge);
+        this.utilisateur.setChallengeScore(etape, challenge, score);
+        if(etape == this.utilisateur.getEtapeMax()) {this.utilisateur.setEtapeMax(this.utilisateur.getEtapeMax()+1);}
+        saveUtilisateur();
+        ModeProgress mp = new ModeProgress(utilisateur);
+        ModeProgressView mpv = new ModeProgressView();
+        mp.add(mpv);
+        ModeProgressControleur mpc = new ModeProgressControleur(mp,mpv);
     }
 }

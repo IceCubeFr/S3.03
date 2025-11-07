@@ -1,9 +1,11 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyView;
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeProgressView;
 
-public class ModeLibre {
+public class ModeLibre implements GameMode {
     protected Labyrinthe labyrinthe;
     protected LabyView labyView;
     protected LabyrintheControleur labyControleur;
@@ -19,7 +21,7 @@ public class ModeLibre {
         this.h = h;
         this.w = w;
         this.p = p;
-        labyrinthe = new Labyrinthe(h,w,true, null, 1, 1);
+        labyrinthe = new Labyrinthe(h,w,true, this, 1, 1);
         labyrinthe.genererLabyrinthe((int)(p*100));
         labyView = new LabyView();
         labyrinthe.add(labyView);
@@ -63,5 +65,10 @@ public class ModeLibre {
         return labyControleur;
     }
 
-    
+
+    @Override
+    public void finExec(int score, int etape, int challenge) {
+        labyrinthe.genererLabyrinthe((int)(p*100));
+        labyControleur.paintLaby();
+    }
 }

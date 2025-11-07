@@ -82,7 +82,7 @@ public class LabyAlea2 implements LabyGen {
 
         laby.genererLabyrinthe(pourcentage);
         return laby;
-         **/
+
         laby.setLabyrinthe(new Cellule[this.height][width]);
         this.entreeSortie();
         this.cheminAlea();
@@ -137,5 +137,8 @@ public class LabyAlea2 implements LabyGen {
             this.sortie = new Cellule(this.height-1, sort, false);
             this.labyrinthe[this.height-1][sort] = this.sortie;
         }
+        **/
+        return laby;
     }
+
 }

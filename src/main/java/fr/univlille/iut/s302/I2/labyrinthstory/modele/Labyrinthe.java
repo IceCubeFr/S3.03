@@ -22,11 +22,11 @@ public class Labyrinthe {
     private Cellule sortie;
     private ArrayList<LabyrintheObserver> observateurs = new ArrayList<>();
 
-    private Utilisateur user;
+    private GameMode gm;
     private int etape;
     private int challenge;
 
-    public Labyrinthe(int height, int width, boolean canSeeAll, Utilisateur user, int etape, int challenge){
+    public Labyrinthe(int height, int width, boolean canSeeAll, GameMode gm, int etape, int challenge){
         this.posX = 0;
         this.posY = 0;
         this.height = height;
@@ -35,7 +35,7 @@ public class Labyrinthe {
         this.maxChemin = (height*width) / 2;
         this.minChemin = (height*width) / 4;
         this.labyrinthe = new Cellule[this.height][width];
-        this.user = user;
+        this.gm = gm;
         this.etape = etape;
         this.challenge = challenge;
     }
@@ -174,6 +174,26 @@ public class Labyrinthe {
         return free;
     }
 
+    public void entreeSortie(){
+        this.entree = new Cellule(2, 0, false);
+        this.posX = 2;
+        this.posY = 0;
+        this.labyrinthe[2][0] = entree;
+        Random mur = new Random();
+        Random sortie = new Random();
+        int sort;
+        int alea = mur.nextInt(2);
+        if(alea == 0){
+            sort = sortie.nextInt(this.height);
+            this.sortie = new Cellule(sort, this.width-1, false);
+            this.labyrinthe[sort][this.width-1] = this.sortie;
+        } else {
+            sort = sortie.nextInt(this.width);
+            this.sortie = new Cellule(this.height-1, sort, false);
+            this.labyrinthe[this.height-1][sort] = this.sortie;
+        }
+    }
+
     public void genererLabyrinthe(int pourcentage){
         this.labyrinthe = new Cellule[this.height][width];
         this.entreeSortie();
@@ -211,30 +231,8 @@ public class Labyrinthe {
         notifyObserversDeplacement();
     }
 
-    public void saveUtilisateur(){
-        try{
-            FileOutputStream out = new FileOutputStream("data/utilisateur/"+user.getNom()+".laby");
-            ObjectOutputStream oout = new ObjectOutputStream(out);
-            oout.writeObject(user);
-            oout.flush();
-            oout.close();
-        }catch(IOException e){
-            e.printStackTrace();
-        }
-    }
-
-    public boolean isLibre(){return user == null;}
-
     public void finExec(int score){
-        if(this.user == null) return;
-        System.out.println("Etape " + etape + " Challenge " + challenge);
-        this.user.setChallengeScore(this.etape, this.challenge, score);
-        if(etape == this.user.getEtapeMax()) {this.user.setEtapeMax(this.user.getEtapeMax()+1);}
-        saveUtilisateur();
-        ModeProgress mp = new ModeProgress(user);
-        ModeProgressView mpv = new ModeProgressView();
-        mp.add(mpv);
-        ModeProgressControleur mpc = new ModeProgressControleur(mp,mpv);
+        gm.finExec(score, this.etape, this.challenge);
     }
 
     public void setLabyrinthe(Cellule[][] labyrinthe) {

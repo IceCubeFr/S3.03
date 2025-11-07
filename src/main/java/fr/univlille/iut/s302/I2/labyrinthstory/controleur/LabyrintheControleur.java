@@ -43,7 +43,9 @@ public class LabyrintheControleur {
 
     public Cellule getCellule(int i, int j) {return modele.getCellule(i, j);}
 
-    public boolean isLibre(){return modele.isLibre();}
+    public void paintLaby() {
+        vue.paintLaby();
+    }
 
     public void finExec(int score){
         this.modele.finExec(score);

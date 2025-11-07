@@ -9,7 +9,7 @@ public class LabyParfait implements  LabyGen{
                 cells[i][j] = new Cellule(i, j, true);
             }
         }
-        laby.setEntree(cells[2][0].setMur(false));
+        //laby.setEntree(cells[2][0].setMur(false));
         laby.setLabyrinthe(cells);
     }
     public Labyrinthe generate(int pourcentage, Labyrinthe laby ){

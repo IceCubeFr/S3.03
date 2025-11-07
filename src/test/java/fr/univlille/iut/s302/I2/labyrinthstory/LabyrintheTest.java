@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyView;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -27,7 +29,7 @@ public class LabyrintheTest {
 
     @BeforeEach
     void setUp() {
-        labyrinthe = new Labyrinthe(5, 5, true, utilisateur, 0, 0);
+        labyrinthe = new Labyrinthe(5, 5, true, new ModeLibre(), 0, 0);
     }
 
     @Test
@@ -56,7 +58,7 @@ public class LabyrintheTest {
         labyrinthe.setTestLabyrinthe();
 
         AtomicBoolean moved = new AtomicBoolean(false);
-        LabyrintheObserver obs = new LabyrintheObserver() {
+        LabyrintheObserver obs = new LabyView() {
             @Override
             public void updateLabyrinthe(Labyrinthe l) {}
             @Override
