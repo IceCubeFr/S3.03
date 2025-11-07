@@ -112,6 +112,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
 
     public Color getCellColor(int i, int j) {
         if(controleur.getx() == i && controleur.gety() == j) {
+            System.out.println("position joueur");
             return Color.BLUE;
         }
         if(controleur.getEntree().equals(controleur.getCellule(i, j))) {
@@ -169,9 +170,6 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         labyrinth[posX-xVariation][posY-yVariation].setFill(getCellColor(posX-xVariation, posY-yVariation));
         if(this.controleur.getSortie().equals(new Cellule(posX, posY, false))) {
             endLevel();
-            this.controleur.genererLabyrinthe(controleur.getPourcentage());
-            posX = l.getPosX();
-            posY = l.getPosY();
         }
     }
 }

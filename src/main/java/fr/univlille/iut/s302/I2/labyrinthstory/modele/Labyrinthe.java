@@ -20,13 +20,13 @@ public class Labyrinthe {
     private UneFile<Cellule> chemin;
     private Cellule entree;
     private Cellule sortie;
-    private ArrayList<LabyrintheObserver> observateurs = new ArrayList<>();
+    private ArrayList<LabyrintheObserver> observateurs;
 
     private GameMode gm;
     private int etape;
     private int challenge;
 
-    public Labyrinthe(int height, int width, boolean canSeeAll, GameMode gm, int etape, int challenge){
+    public Labyrinthe(int height, int width, boolean canSeeAll, GameMode gm, int etape, int challenge, ArrayList<LabyrintheObserver> observateurs){
         this.posX = 0;
         this.posY = 0;
         this.height = height;
@@ -38,6 +38,35 @@ public class Labyrinthe {
         this.gm = gm;
         this.etape = etape;
         this.challenge = challenge;
+        this.observateurs = observateurs;
+    }
+
+    public ArrayList<LabyrintheObserver> getObservateurs() {
+        return observateurs;
+    }
+
+    public void setPourcentage(int pourcentage) {
+        this.pourcentage = pourcentage;
+    }
+
+    public int getMinChemin() {
+        return minChemin;
+    }
+
+    public int getMaxChemin() {
+        return maxChemin;
+    }
+
+    public void setMinChemin(int minChemin) {
+        this.minChemin = minChemin;
+    }
+
+    public void setMaxChemin(int maxChemin) {
+        this.maxChemin = maxChemin;
+    }
+
+    public void setChemin(UneFile<Cellule> chemin) {
+        this.chemin = chemin;
     }
 
     public Cellule getEntree() {return this.entree;}
@@ -79,14 +108,18 @@ public class Labyrinthe {
         return posY;
     }
 
+    public boolean isMoveLegal(int x, int y){return Math.abs(x - this.posX) <= 1 && Math.abs(y - this.posY) <= 1 && (x == this.posX || y == this.posY);}
 
     public void move(int x, int y){
-        if(x < 0 || y < 0 || x >= this.height || y >= this.width){return;}
+        System.out.println("Move trouvé");
+        if((x < 0 || y < 0 || x >= this.height || y >= this.width) || !this.isMoveLegal(x, y)){return;}
         if(!labyrinthe[x][y].isMur()){
+            System.out.println("Pas un mur");
             posX = x;
             posY = y;
             notifyObserversDeplacement();
         }
+        System.out.println("Fin mouvement");
     }
 
     public void setTestLabyrinthe(){
@@ -116,6 +149,7 @@ public class Labyrinthe {
         }
     }
 
+    /*
     public void cheminAlea(){
         this.chemin = new UneFile<Cellule>(this.maxChemin);
         this.chemin.add(this.entree);
@@ -154,14 +188,15 @@ public class Labyrinthe {
             Cellule cell = this.chemin.getElt(this.maxChemin-1);
             this.sortie = cell;
         }
-    }
+    }*/
 
+    public UneFile<Cellule> getChemin() {return this.chemin;}
 
 
     public boolean isCellNotAWall(int x, int y) {
         return this.labyrinthe[x][y] == null || (this.labyrinthe[x][y] != null && !this.labyrinthe[x][y].isMur());
     }
-
+    /*
     public int getNbCellFree() {
         int free = 0;
         for(int i = 0; i < this.getHeight(); i++){
@@ -173,6 +208,7 @@ public class Labyrinthe {
         }
         return free;
     }
+    */
 
     public void entreeSortie(){
         this.entree = new Cellule(2, 0, false);
@@ -194,8 +230,9 @@ public class Labyrinthe {
         }
     }
 
-    public void genererLabyrinthe(int pourcentage){
-        this.labyrinthe = new Cellule[this.height][width];
+    public Labyrinthe genererLabyrinthe(int pourcentage, LabyGen lg){
+        Labyrinthe l = lg.generate(this.pourcentage, this.height, this.width, this.canSeeAll, this.gm, this.etape, this.challenge, this.observateurs);
+        /*this.labyrinthe = new Cellule[this.height][width];
         this.entreeSortie();
         this.cheminAlea();
         this.pourcentage = pourcentage;
@@ -228,7 +265,8 @@ public class Labyrinthe {
             }
         }
         notifyObserversLabyrinthe();
-        notifyObserversDeplacement();
+        notifyObserversDeplacement();*/
+        return l;
     }
 
     public void finExec(int score){

@@ -118,14 +118,14 @@ public class ModeProgress implements GameMode {
     /**
      * Crée un nouveau labyrinthe pour le mode progression.
      *
-     * @param l longueur du labyrinthe
+     * @param h longueur du labyrinthe
      * @param w largeur du labyrinthe
      * @param p pourcentage de murs à générer (entre 0 et 1)
      * @param e mode d'affichage (3 = restreint, autre = normal)
      */
-    public void creerLabyrinthe(int l, int w, double p, int e, int challenge, boolean restreintView){
-        labyrinthe = new Labyrinthe(l,w,true,this,e, challenge);
-        labyrinthe.genererLabyrinthe((int)(p*100));
+    public void creerLabyrinthe(int h, int w, double p, int e, int challenge, boolean restreintView){
+        RandomGen rg = new RandomGen();
+        labyrinthe = rg.generate(p, h, w, true, this, e, challenge, new ArrayList<LabyrintheObserver>());
         if(restreintView){
             labyView = new LabyRestreintView();
         }else{
@@ -204,7 +204,6 @@ public class ModeProgress implements GameMode {
     @Override
     public void finExec(int score, int etape, int challenge) {
         this.labyView.close();
-        System.out.println("Etape " + etape + " Challenge " + challenge);
         this.utilisateur.setChallengeScore(etape, challenge, score);
         if(etape == this.utilisateur.getEtapeMax()) {this.utilisateur.setEtapeMax(this.utilisateur.getEtapeMax()+1);}
         saveUtilisateur();

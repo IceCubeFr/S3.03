@@ -3,7 +3,10 @@ package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyView;
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeProgressView;
+
+import java.util.ArrayList;
 
 public class ModeLibre implements GameMode {
     protected Labyrinthe labyrinthe;
@@ -21,8 +24,8 @@ public class ModeLibre implements GameMode {
         this.h = h;
         this.w = w;
         this.p = p;
-        labyrinthe = new Labyrinthe(h,w,true, this, 1, 1);
-        labyrinthe.genererLabyrinthe((int)(p*100));
+        RandomGen rg = new RandomGen();
+        this.labyrinthe = rg.generate(this.p, this.h, this.w, true, this, -1, 0, new ArrayList<LabyrintheObserver>());
         labyView = new LabyView();
         labyrinthe.add(labyView);
         labyControleur = new LabyrintheControleur(labyrinthe,labyView);
@@ -68,7 +71,9 @@ public class ModeLibre implements GameMode {
 
     @Override
     public void finExec(int score, int etape, int challenge) {
-        labyrinthe.genererLabyrinthe((int)(p*100));
+        RandomGen rg = new RandomGen();
+        this.labyrinthe = rg.generate(this.p, this.h, this.w, true, this, -1, 0, this.labyrinthe.getObservateurs());
+        labyControleur.setModele(this.labyrinthe);
         labyControleur.paintLaby();
     }
 }

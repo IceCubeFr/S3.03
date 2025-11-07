@@ -1,6 +1,10 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
-public class LabyParfait implements  LabyGen{
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
+
+import java.util.ArrayList;
+
+public class LabyParfait {
 
     public void init(Labyrinthe laby){
         Cellule[][] cells = new Cellule[laby.getHeight()][laby.getHeight()];
@@ -12,8 +16,8 @@ public class LabyParfait implements  LabyGen{
         //laby.setEntree(cells[2][0].setMur(false));
         laby.setLabyrinthe(cells);
     }
-    public Labyrinthe generate(int pourcentage, Labyrinthe laby ){
-
+    public Labyrinthe generate(int pourcentage, int height, int width, boolean canSeeAll, GameMode gm, int etape, int challenge) {
+        Labyrinthe laby = new Labyrinthe(height, width, canSeeAll, gm, etape, challenge, new ArrayList<LabyrintheObserver>());
         return laby;
     }
 }

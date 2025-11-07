@@ -25,26 +25,23 @@ public class LabyrintheControleur {
 
     public int getPourcentage() {return modele.getPourcentage();}
 
-    public void genererLabyrinthe(int pourcentage) {
-        this.modele.genererLabyrinthe(pourcentage);
-    }
-
     public int getHeight() {return modele.getHeight();}
     public int getWidth() {return modele.getWidth();}
 
     public void deplacerUtilisateur(int x, int y){
-        if(this.isMoveLegal(x, y)){
-            modele.move(x,y);
-        }
+        modele.move(x,y);
     }
     public int getx() {return this.modele.getPosX();}
     public int gety() {return this.modele.getPosY();}
-    public boolean isMoveLegal(int x, int y){return Math.abs(x - this.getx()) <= 1 && Math.abs(y - this.gety()) <= 1 && (x == this.getx() || y == this.gety());}
 
     public Cellule getCellule(int i, int j) {return modele.getCellule(i, j);}
 
     public void paintLaby() {
         vue.paintLaby();
+    }
+
+    public void setModele(Labyrinthe modele) {
+        this.modele = modele;
     }
 
     public void finExec(int score){
