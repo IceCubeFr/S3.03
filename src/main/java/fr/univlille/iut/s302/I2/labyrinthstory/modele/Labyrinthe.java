@@ -111,15 +111,12 @@ public class Labyrinthe {
     public boolean isMoveLegal(int x, int y){return Math.abs(x - this.posX) <= 1 && Math.abs(y - this.posY) <= 1 && (x == this.posX || y == this.posY);}
 
     public void move(int x, int y){
-        System.out.println("Move trouvé");
         if((x < 0 || y < 0 || x >= this.height || y >= this.width) || !this.isMoveLegal(x, y)){return;}
         if(!labyrinthe[x][y].isMur()){
-            System.out.println("Pas un mur");
             posX = x;
             posY = y;
             notifyObserversDeplacement();
         }
-        System.out.println("Fin mouvement");
     }
 
     public void setTestLabyrinthe(){
