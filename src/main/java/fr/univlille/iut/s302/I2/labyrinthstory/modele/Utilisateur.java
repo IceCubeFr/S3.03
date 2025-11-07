@@ -81,6 +81,14 @@ public class Utilisateur implements Serializable {
      * @return the user's score
      */
     public int getScore() {
+        int score = 0;
+        for(int i = 0; i < this.getEtapes().size(); i++){
+            for(int j = 0; j < 3; j++) {
+                if(this.getEtapes().get(i).getScore(j) > 0) {
+                    score = this.getEtapes().get(i).getScore(j);
+                }
+            }
+        }
         return score;
     }
 

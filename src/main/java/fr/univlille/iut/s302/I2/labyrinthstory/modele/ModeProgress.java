@@ -204,7 +204,9 @@ public class ModeProgress implements GameMode {
     @Override
     public void finExec(int score, int etape, int challenge) {
         this.labyView.close();
-        this.utilisateur.setChallengeScore(etape, challenge, score);
+        if(this.utilisateur.getEtapes().get(etape).getScore(challenge) > score) {
+            this.utilisateur.setChallengeScore(etape, challenge, score);
+        }
         if(etape == this.utilisateur.getEtapeMax()) {this.utilisateur.setEtapeMax(this.utilisateur.getEtapeMax()+1);}
         saveUtilisateur();
         ModeProgress mp = new ModeProgress(utilisateur);
