@@ -1,6 +1,7 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLibreControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -39,7 +40,7 @@ public class ModeLibreView extends Stage {
         height.setPadding(new Insets(10));
         Label heightText = new Label("Hauteur : ");
         Spinner<Integer> spinnerHeight = new Spinner<>();
-        configSpinner(spinnerHeight, 10, 10, 40);
+        configSpinner(spinnerHeight, 10, 10, Labyrinthe.MAX_HEIGHT);
         height.getChildren().addAll(heightText, spinnerHeight);
 
         HBox width = new HBox();
@@ -48,7 +49,7 @@ public class ModeLibreView extends Stage {
         Label widthText = new Label("Largeur : ");
         Spinner<Integer> spinnerWidth = new Spinner<>();
         spinnerWidth.setEditable(true);
-        configSpinner(spinnerWidth, 10, 10, 70);
+        configSpinner(spinnerWidth, 10, 10, Labyrinthe.MAX_WIDTH);
         width.getChildren().addAll(widthText, spinnerWidth);
 
         HBox walls = new HBox();

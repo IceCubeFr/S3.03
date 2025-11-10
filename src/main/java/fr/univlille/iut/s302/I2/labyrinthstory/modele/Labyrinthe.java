@@ -26,6 +26,9 @@ public class Labyrinthe {
     private int etape;
     private int challenge;
 
+    public static final int MAX_HEIGHT = 35;
+    public static final int MAX_WIDTH = 70;
+
     public Labyrinthe(int height, int width, boolean canSeeAll, GameMode gm, int etape, int challenge, ArrayList<LabyrintheObserver> observateurs){
         this.posX = 0;
         this.posY = 0;
