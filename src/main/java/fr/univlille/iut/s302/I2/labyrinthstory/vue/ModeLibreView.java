@@ -1,6 +1,10 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLibreControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.LabyGen;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.LabyParfait;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.RandomGen;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -18,6 +22,7 @@ import java.beans.EventHandler;
 public class ModeLibreView extends Stage {
     protected ModeLibreControleur controleur;
     protected BorderPane conteneurPrincipal;
+    private boolean isGenRadom;
 
     public ModeLibreView() {
         conteneurPrincipal = new BorderPane();
@@ -39,7 +44,7 @@ public class ModeLibreView extends Stage {
         height.setPadding(new Insets(10));
         Label heightText = new Label("Hauteur : ");
         Spinner<Integer> spinnerHeight = new Spinner<>();
-        configSpinner(spinnerHeight, 10, 10, 40);
+        configSpinner(spinnerHeight, 10, 10, Labyrinthe.MAX_HEIGHT);
         height.getChildren().addAll(heightText, spinnerHeight);
 
         HBox width = new HBox();
@@ -48,7 +53,7 @@ public class ModeLibreView extends Stage {
         Label widthText = new Label("Largeur : ");
         Spinner<Integer> spinnerWidth = new Spinner<>();
         spinnerWidth.setEditable(true);
-        configSpinner(spinnerWidth, 10, 10, 70);
+        configSpinner(spinnerWidth, 10, 10, Labyrinthe.MAX_WIDTH);
         width.getChildren().addAll(widthText, spinnerWidth);
 
         HBox walls = new HBox();
@@ -61,14 +66,39 @@ public class ModeLibreView extends Stage {
             indication.setText(String.format("%.0f", sliderPourcentage.getValue() * 100) + " %");
         });
         walls.getChildren().addAll(wallsText,  sliderPourcentage, indication);
+
+        VBox generation = new VBox();
+        generation.setAlignment(Pos.CENTER);
+        generation.setPadding(new Insets(10));
+        generation.setSpacing(10);
+        Label genLabel = new Label("Mode de génération du Labyrinthe : ");
+        HBox genButtons = new HBox();
+        genButtons.setAlignment(Pos.CENTER);
+        genButtons.setPadding(new Insets(10));
+        genButtons.setSpacing(10);
+        Button random = new Button("Aléatoire");
+        Button perfect = new Button("Perfect");
+        this.isGenRadom = true;
+        ModeProgressView.setSelectedButtonStyle(random);
+        ModeProgressView.setUnselectedButtonStyle(perfect);
+        updateGenButtons(random, perfect);
+        genButtons.getChildren().addAll(random, perfect);
+        generation.getChildren().addAll(genLabel, genButtons);
+
         Button buttonCreerLaby = new Button("Creer labyrinthe");
         setButtonStyle(buttonCreerLaby);
         buttonCreerLaby.setPadding(new Insets(20));
-        form.getChildren().addAll(title, desc, height, width,  walls, buttonCreerLaby);
+        form.getChildren().addAll(title, desc, height, width,  walls, generation, buttonCreerLaby);
         content.getChildren().add(form);
 
         buttonCreerLaby.setOnAction(e -> {
-            controleur.creerLabyrinth(spinnerWidth.getValue(),spinnerHeight.getValue(),sliderPourcentage.getValue());
+            LabyGen lg;
+            if(this.isGenRadom){
+                lg = new RandomGen();
+            } else {
+                lg = new LabyParfait();
+            }
+            controleur.creerLabyrinth(spinnerWidth.getValue(),spinnerHeight.getValue(),sliderPourcentage.getValue(), lg);
             this.close();
         });
 
@@ -79,6 +109,19 @@ public class ModeLibreView extends Stage {
         this.setResizable(false);
         this.setTitle("Mode Libre");
         this.show();
+    }
+
+    private void updateGenButtons(Button rand, Button perf) {
+        rand.setOnAction(e -> {
+            this.isGenRadom = true;
+            ModeProgressView.setSelectedButtonStyle(rand);
+            ModeProgressView.setUnselectedButtonStyle(perf);
+        });
+        perf.setOnAction(e -> {
+            this.isGenRadom = false;
+            ModeProgressView.setSelectedButtonStyle(perf);
+            ModeProgressView.setUnselectedButtonStyle(rand);
+        });
     }
 
     public void configSpinner(Spinner<Integer> sp, int start, int min, int max) {

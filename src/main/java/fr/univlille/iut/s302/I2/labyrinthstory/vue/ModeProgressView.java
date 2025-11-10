@@ -3,6 +3,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Difficulty;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Etape;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeProgress;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -31,14 +32,14 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
 
     private int etapeSelected = 1;
 
-    private void setSelectedButtonStyle(Button b) {
+    public static void setSelectedButtonStyle(Button b) {
         b.setStyle("-fx-border-width: 0;" +
                 "-fx-background-color: black;" +
                 "-fx-cursor: default;" +
                 "-fx-text-fill: white;");
     }
 
-    private void setUnselectedButtonStyle(Button b) {
+    public static void setUnselectedButtonStyle(Button b) {
         b.setStyle("-fx-border-width: 0;" +
                 "-fx-cursor: hand;" +
                 "-fx-background-color: transparent;");
@@ -67,7 +68,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         facileLabel = new Label("--");
         Button buttonFacile = new Button("Facile");
         buttonFacile.setOnAction(e ->{
-            controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage,etapeSelected-1,0, this.etapeSelected == 3 || this.etapeSelected == 6);
+            controleur.creerLabyrinth(Math.min(10*etapeSelected, Labyrinthe.MAX_WIDTH),Math.min(10*etapeSelected, Labyrinthe.MAX_HEIGHT), Difficulty.EASY.pourcentage,etapeSelected-1,0, this.etapeSelected == 3 || this.etapeSelected == 6);
             this.close();
         });
         ModeLibreView.setButtonStyle(buttonFacile);
@@ -82,7 +83,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         buttonMoyen.setPadding(new Insets(20));
         buttonMoyen.setMinWidth(100);
         buttonMoyen.setOnAction(e ->{
-            controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage,etapeSelected-1, 1, this.etapeSelected == 3 || this.etapeSelected == 6);
+            controleur.creerLabyrinth(Math.min(10*etapeSelected, Labyrinthe.MAX_WIDTH),Math.min(10*etapeSelected, Labyrinthe.MAX_HEIGHT), Difficulty.MEDIUM.pourcentage,etapeSelected-1, 1, this.etapeSelected == 3 || this.etapeSelected == 6);
             this.close();
         });
         ModeLibreView.setButtonStyle(buttonMoyen);
@@ -96,7 +97,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         buttonDifficile.setMinWidth(100);
         ModeLibreView.setButtonStyle(buttonDifficile);
         buttonDifficile.setOnAction(e ->{
-            controleur.creerLabyrinth(10*etapeSelected,10*etapeSelected, Difficulty.EASY.pourcentage,etapeSelected-1, 2, this.etapeSelected == 3 || this.etapeSelected == 6);
+            controleur.creerLabyrinth(Math.min(10*etapeSelected, Labyrinthe.MAX_WIDTH),Math.min(10*etapeSelected, Labyrinthe.MAX_HEIGHT), Difficulty.HARD.pourcentage,etapeSelected-1, 2, this.etapeSelected == 3 || this.etapeSelected == 6);
             this.close();
         });
         setDifficultyStyle(difficileHbox);
@@ -146,9 +147,9 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
 
     private void configureLabels(int etape, ModeProgress mp) {
         etapeSelected = etape;
-        facileLabel.setText("" + mp.getScore(etape,1));
-        moyenLabel.setText("" + mp.getScore(etape,2));
-        difficileLabel.setText("" + mp.getScore(etape,3));
+        facileLabel.setText(mp.getScore(etape, 1) >= 0 ? "" + mp.getScore(etape, 1) : "--");
+        moyenLabel.setText(mp.getScore(etape, 2) >= 0 ? "" + mp.getScore(etape, 2) : "--");
+        difficileLabel.setText(mp.getScore(etape, 3) >= 0 ? "" + mp.getScore(etape, 3) : "--");
         updateButtonStyles((Button)(etapesHbox.getChildren().get(etape-1)));
     }
 

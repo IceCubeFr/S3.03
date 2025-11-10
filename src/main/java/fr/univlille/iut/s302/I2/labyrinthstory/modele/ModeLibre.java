@@ -17,15 +17,14 @@ public class ModeLibre implements GameMode {
     private double p;
 
     public void creerLabyrinthe() {
-        creerLabyrinthe(15, 10, 0.5);
+        creerLabyrinthe(15, 10, 0.5, new RandomGen());
     }
 
-    public void creerLabyrinthe(int h, int w, double p){
+    public void creerLabyrinthe(int h, int w, double p, LabyGen generator){
         this.h = h;
         this.w = w;
         this.p = p;
-        RandomGen rg = new RandomGen();
-        this.labyrinthe = rg.generate(this.p, this.h, this.w, true, this, -1, 0, new ArrayList<LabyrintheObserver>());
+        this.labyrinthe = generator.generate(this.p, this.h, this.w, true, this, -1, 0, new ArrayList<LabyrintheObserver>());
         labyView = new LabyView();
         labyrinthe.add(labyView);
         labyControleur = new LabyrintheControleur(labyrinthe,labyView);

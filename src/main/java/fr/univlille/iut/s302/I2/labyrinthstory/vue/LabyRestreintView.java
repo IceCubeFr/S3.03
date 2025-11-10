@@ -6,6 +6,7 @@ import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -49,6 +50,7 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
         this.conteneurPrincipal.setTop(header);
 
         HBox content = new HBox();
+        content.setAlignment(Pos.TOP_CENTER);
         map = new GridPane();
         dessin = new GridPane();
 
@@ -56,8 +58,9 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
 
         this.conteneurPrincipal.setCenter(content);
 
-        this.setScene(new Scene(conteneurPrincipal,600,400));
+        this.setScene(new Scene(conteneurPrincipal));
         this.setResizable(false);
+        this.setFullScreen(true);
         this.setTitle("Labyrinthe");
         this.show();
         this.getScene().setOnKeyPressed(e -> {
