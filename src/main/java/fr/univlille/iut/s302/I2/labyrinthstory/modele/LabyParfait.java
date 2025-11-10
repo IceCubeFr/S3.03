@@ -31,6 +31,7 @@ public class LabyParfait implements LabyGen{
 
     public void parcours(Labyrinthe laby, int limte){
         Cellule cell = laby.getEntree();
+        Cellule[] voisins;
         UnePile<Cellule> chemin = new UnePile<>(limte);
         ArrayList<Cellule> parcouru = new ArrayList<>();
         chemin.push(cell);
@@ -38,11 +39,20 @@ public class LabyParfait implements LabyGen{
         int[][] directions = {{0,1},{1,0},{-1,0},{0,-1}};
         Random rand = new Random();
         int randomInt;
-        while(!cell.equals(laby.getSortie())){
+        cell = laby.getCellule((cell.getX()),(cell.getY() + 1));
+        chemin.push(cell);
+        while(!(cell.equals(laby.getSortie())) && chemin.getSommet()<(laby.getWidth() * laby.getHeight() - limte)){
+            voisins = voisins(cell, laby);
             randomInt = rand.nextInt(4);
-            cell = laby.getCellule(directions[randomInt][0], directions[randomInt][1]);
-            chemin.push(cell);
-            if(estBordure(laby,cell) || parcouru.contains(cell)){
+            if (tropVoisins(voisins, parcouru)){
+                chemin.remove();
+                cell = chemin.peek();
+            }
+            else {
+                cell = voisins[randomInt];
+                chemin.push(cell);
+            }
+            if(estBordure(laby,cell) || parcouru.contains(cell) ){
                 chemin.remove();
                 cell = chemin.peek();
             }else{
@@ -59,5 +69,21 @@ public class LabyParfait implements LabyGen{
             }
         }
         return false;
+    }
+
+    public Cellule[] voisins(Cellule cellule, Labyrinthe laby){
+        Cellule[] voisins = {laby.getCellule(cellule.getX()+1,cellule.getY()), laby.getCellule(cellule.getX()-1,cellule.getY()),
+                laby.getCellule(cellule.getX(),cellule.getY()+1), laby.getCellule(cellule.getX(),cellule.getY()-1)};
+        return voisins;
+    }
+
+    public boolean tropVoisins(Cellule[] voisins, ArrayList<Cellule> parcouru){
+        int compt = 0;
+        for(Cellule vois : voisins){
+            if (parcouru.contains(vois)){
+                compt ++;
+            }
+        }
+        return compt>=2;
     }
 }
