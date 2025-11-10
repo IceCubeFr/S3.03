@@ -1,5 +1,6 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
+import com.sun.javafx.sg.prism.MediaFrameTracker;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ChoisirUtilisateurControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLibreControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
@@ -13,13 +14,16 @@ import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import javafx.scene.media.MediaView;
 import javafx.stage.Stage;
-
 
 public class MenuView extends Stage {
     public static final String LIBRE_IMAGE_PATH = "file:src/main/resources/img/plan_de_travail.png";
     public static final String PROGRESS_IMAGE_PASS = "file:src/main/resources/img/foret.png";
     public static final String HOME_PATH = "file:src/main/resources/img/home.png";
+    public static final String SOUND_PATH = "file:src/main/resources/sound/";
 
     protected BorderPane conteneurPrincipal;
 
@@ -105,7 +109,12 @@ public class MenuView extends Stage {
 
         conteneurPrincipal.setTop(header);
         conteneurPrincipal.setCenter(content);
-        this.setScene(new Scene(conteneurPrincipal));
+        Scene sc = new Scene(conteneurPrincipal);
+        Media media = new Media(SOUND_PATH + "Free/Maze_of_the_Mind.mp3");
+        MediaPlayer mp = new MediaPlayer(media);
+        MediaView mv = new MediaView();
+        mv.setMediaPlayer(mp);
+        this.setScene(sc);
         this.setResizable(false);
         this.setTitle("Menu");
         this.show();
