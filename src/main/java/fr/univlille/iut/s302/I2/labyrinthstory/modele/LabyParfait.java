@@ -40,12 +40,14 @@ public class LabyParfait implements LabyGen{
         while(!chemin.isEmpty() || (cell.getX()!=laby.getSortie().getX() && cell.getY()!=laby.getSortie().getY())){
             cell = chemin.remove();
             if(!parcouru.contains(cell)){
-                parcouru.add(cell);
-                cell.setMur(false);
-                voisins = listeVoisins(cell, laby);
-                for(Cellule voisin : voisins){
-                    if(parcouru.contains(voisin)){
-                        chemin.push(voisin);
+                if(!estBordure(laby, cell)) {
+                    parcouru.add(cell);
+                    cell.setMur(false);
+                    voisins = listeVoisins(cell, laby);
+                    for (Cellule voisin : voisins) {
+                        if (parcouru.contains(voisin)) {
+                            chemin.push(voisin);
+                        }
                     }
                 }
             }
