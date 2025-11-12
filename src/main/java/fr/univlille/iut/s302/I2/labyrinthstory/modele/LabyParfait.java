@@ -3,7 +3,6 @@ package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
 
 import java.util.ArrayList;
-import java.util.Random;
 
 public class LabyParfait implements LabyGen{
 
@@ -15,48 +14,40 @@ public class LabyParfait implements LabyGen{
             }
         }
         laby.setLabyrinthe(cells);
-        laby.entreeSortie();
+        cells[2][0].setMur(false);
+        laby.setEntree(cells[2][0]);
+        cells[laby.getHeight()-1][laby.getWidth()-1].setMur(false);
+        laby.setSortie( cells[laby.getHeight()-1][laby.getWidth()-1]);
     }
 
     @Override
     public Labyrinthe generate(double pourcentage, int height, int width, boolean canSeeAll, GameMode gm, int etape, int challenge, ArrayList<LabyrintheObserver> obs) {
-        Labyrinthe laby = new Labyrinthe(height, width, canSeeAll, gm, etape, challenge, new ArrayList<LabyrintheObserver>());
+        Labyrinthe laby = new Labyrinthe(height, width, canSeeAll, gm, etape, challenge, new ArrayList<>());
         laby.setPourcentage((int)(pourcentage*100));
         int limite = (int)((pourcentage * (width*height)));
         this.init(laby);
-        this.parcours(laby, limite);
+        this.parcours(laby, width*height - limite);
         return laby;
     }
 
-    public void parcours(Labyrinthe laby, int limte){
+    public void parcours(Labyrinthe laby, int limite){
         Cellule cell = laby.getEntree();
-        Cellule[] voisins;
-        UnePile<Cellule> chemin = new UnePile<>(limte);
+        ArrayList<Cellule> voisins;
+        UnePile<Cellule> chemin = new UnePile<>(limite*4);
         ArrayList<Cellule> parcouru = new ArrayList<>();
         chemin.push(cell);
         parcouru.add(cell);
-        int[][] directions = {{0,1},{1,0},{-1,0},{0,-1}};
-        Random rand = new Random();
-        int randomInt;
-        cell = laby.getCellule((cell.getX()),(cell.getY() + 1));
-        chemin.push(cell);
-        while(!(cell.equals(laby.getSortie())) && chemin.getSommet()<(laby.getWidth() * laby.getHeight() - limte)){
-            voisins = voisins(cell, laby);
-            randomInt = rand.nextInt(4);
-            if (tropVoisins(voisins, parcouru)){
-                chemin.remove();
-                cell = chemin.peek();
-            }
-            else {
-                cell = voisins[randomInt];
-                chemin.push(cell);
-            }
-            if(estBordure(laby,cell) || parcouru.contains(cell) ){
-                chemin.remove();
-                cell = chemin.peek();
-            }else{
+        while(!chemin.isEmpty() || (cell.getX()!=laby.getSortie().getX() && cell.getY()!=laby.getSortie().getY())){
+            cell = chemin.remove();
+            if(!parcouru.contains(cell)){
                 parcouru.add(cell);
                 cell.setMur(false);
+                voisins = listeVoisins(cell, laby);
+                for(Cellule voisin : voisins){
+                    if(parcouru.contains(voisin)){
+                        chemin.push(voisin);
+                    }
+                }
             }
         }
     }
@@ -70,9 +61,14 @@ public class LabyParfait implements LabyGen{
         return false;
     }
 
-    public Cellule[] voisins(Cellule cellule, Labyrinthe laby){
-        Cellule[] voisins = {laby.getCellule(cellule.getX()+1,cellule.getY()), laby.getCellule(cellule.getX()-1,cellule.getY()),
-                laby.getCellule(cellule.getX(),cellule.getY()+1), laby.getCellule(cellule.getX(),cellule.getY()-1)};
+    public ArrayList<Cellule> listeVoisins(Cellule cellule, Labyrinthe laby){
+        ArrayList<Cellule> voisins = new ArrayList<>();
+        int[][] directions = {{0,1},{1,0},{-1,0},{0,-1}};
+        for(int i =0; i< directions.length; i++){
+            if(laby.getCellule((cellule.getX() + directions[i][0]), (cellule.getY()) + directions[i][1]) != null){
+                voisins.add(laby.getCellule((cellule.getX() + directions[i][0]), (cellule.getY()) + directions[i][1]));
+            }
+        }
         return voisins;
     }
 
