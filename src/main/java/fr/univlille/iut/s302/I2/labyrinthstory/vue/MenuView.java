@@ -25,7 +25,7 @@ public class MenuView extends Stage {
     public static final String PROGRESS_IMAGE_PASS = "file:src/main/resources/img/foret.png";
     public static final String HOME_PATH = "file:src/main/resources/img/home.png";
     public static final String SOUND_PATH = "file:src/main/resources/sound/";
-
+    public static final AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Menu");
     protected BorderPane conteneurPrincipal;
 
     private void setButtonStyle(Button b, String path) {
@@ -80,6 +80,8 @@ public class MenuView extends Stage {
         return header;
     }
 
+
+
     public MenuView() {
         conteneurPrincipal = new BorderPane();
         HBox header = getHeader(this);
@@ -93,6 +95,7 @@ public class MenuView extends Stage {
             ModeLibre ml = new ModeLibre();
             ModeLibreView mlv = new ModeLibreView();
             ModeLibreControleur mlc = new ModeLibreControleur(ml,mlv);
+            menu.stop();
             this.close();
         });
         Button progressButton = new Button("Mode progression");
@@ -103,6 +106,7 @@ public class MenuView extends Stage {
             ModeProgress mp = new ModeProgress();
             ChoisirUtilisateurView cuv = new ChoisirUtilisateurView();
             ChoisirUtilisateurControleur cuc = new ChoisirUtilisateurControleur(mp,cuv);
+            menu.stop();
             this.close();
         });
 
@@ -111,7 +115,6 @@ public class MenuView extends Stage {
         conteneurPrincipal.setTop(header);
         conteneurPrincipal.setCenter(content);
         Scene sc = new Scene(conteneurPrincipal);
-        AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Menu");
         menu.play();
         this.setScene(sc);
         this.setResizable(false);
