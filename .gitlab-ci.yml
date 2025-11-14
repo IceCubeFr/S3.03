@@ -1,3 +1,6 @@
+stages:
+  - 🧪 tests
+
 junit:
   stage: 🧪 tests
   image: maven:3-eclipse-temurin-17
