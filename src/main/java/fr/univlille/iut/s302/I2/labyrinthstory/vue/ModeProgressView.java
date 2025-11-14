@@ -1,10 +1,7 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.Difficulty;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.Etape;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeProgress;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.*;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -52,6 +49,11 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
     }
 
     public ModeProgressView(){
+        if(!AudioPlayer.isAudioPlaying()) {
+            AudioPlayer player =  new AudioPlayer("src/main/resources/sound/Menu");
+            player.playLoop();
+        }
+
         HBox header = MenuView.getHeader(this);
         this.conteneurPrincipal.setTop(header);
 
@@ -69,7 +71,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         Button buttonFacile = new Button("Facile");
         buttonFacile.setOnAction(e ->{
             controleur.creerLabyrinth(Math.min(10*etapeSelected, Labyrinthe.MAX_WIDTH),Math.min(10*etapeSelected, Labyrinthe.MAX_HEIGHT), Difficulty.EASY.pourcentage,etapeSelected-1,0, this.etapeSelected == 3 || this.etapeSelected == 6);
-            this.close();
+            launchLevel();
         });
         ModeLibreView.setButtonStyle(buttonFacile);
         buttonFacile.setPadding(new Insets(20));
@@ -84,7 +86,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         buttonMoyen.setMinWidth(100);
         buttonMoyen.setOnAction(e ->{
             controleur.creerLabyrinth(Math.min(10*etapeSelected, Labyrinthe.MAX_WIDTH),Math.min(10*etapeSelected, Labyrinthe.MAX_HEIGHT), Difficulty.MEDIUM.pourcentage,etapeSelected-1, 1, this.etapeSelected == 3 || this.etapeSelected == 6);
-            this.close();
+            launchLevel();
         });
         ModeLibreView.setButtonStyle(buttonMoyen);
         moyenHbox.getChildren().addAll(buttonMoyen,new Label("Meilleur score : "),moyenLabel);
@@ -98,7 +100,7 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         ModeLibreView.setButtonStyle(buttonDifficile);
         buttonDifficile.setOnAction(e ->{
             controleur.creerLabyrinth(Math.min(10*etapeSelected, Labyrinthe.MAX_WIDTH),Math.min(10*etapeSelected, Labyrinthe.MAX_HEIGHT), Difficulty.HARD.pourcentage,etapeSelected-1, 2, this.etapeSelected == 3 || this.etapeSelected == 6);
-            this.close();
+            launchLevel();
         });
         setDifficultyStyle(difficileHbox);
 
@@ -161,6 +163,13 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
                 setUnselectedButtonStyle(button);
             }
         }
+    }
+
+    private void launchLevel() {
+        super.close();
+        AudioPlayer.stopAllSounds();
+        AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Progress");
+        menu.playLoop();
     }
 }
 

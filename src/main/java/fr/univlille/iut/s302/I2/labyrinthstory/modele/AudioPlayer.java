@@ -19,6 +19,7 @@ public class AudioPlayer {
     private boolean loop = false;
     private Thread playThread;
     private Player player;
+    private static final List<AudioPlayer> players = new ArrayList<>();
 
     /**
      * Creates a new {@code AudioPlayer} that reads MP3 files from a directory.
@@ -68,7 +69,7 @@ public class AudioPlayer {
             System.err.println("[AudioPlayer] No MP3 files found in " + directory.getAbsolutePath());
             return;
         }
-
+        players.add(this);
         playThread = new Thread(() -> {
             Random random = new Random();
             isPlaying = true;
@@ -103,13 +104,31 @@ public class AudioPlayer {
     /**
      * Stops the current playback and exits the loop if active.
      */
-    public void stop() {
+    public void stop(boolean removeFromList) {
         if (isPlaying) {
             isPlaying = false;
             loop = false;
             if (player != null) player.close();
             if (playThread != null) playThread.interrupt();
         }
+        if(removeFromList) {
+            players.remove(this);
+        }
+    }
+
+    public void stop() {
+        this.stop(true);
+    }
+
+    public static void stopAllSounds() {
+        for(AudioPlayer player : players) {
+            player.stop(false);
+        }
+        players.clear();
+    }
+
+    public static boolean isAudioPlaying() {
+        return !players.isEmpty();
     }
 
     /**

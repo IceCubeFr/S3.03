@@ -1,6 +1,7 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.AudioPlayer;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Cellule;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import javafx.animation.KeyFrame;
@@ -36,6 +37,8 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
     public static final String WALL_PATH = "src/main/resources/img/buisson.png";
 
     public LabyLimiteView(){
+        AudioPlayer transition = new AudioPlayer("src/main/resources/sound/Effects/bubble-transition.mp3");
+        transition.play();
         timer = 0;
         Label timeText = new Label("Temps: 0s");
         timeText.setPadding(new Insets(30));
@@ -168,5 +171,11 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
         }
     }
 
+    @Override
+    public void close() {
+        super.close();
+        AudioPlayer.stopAllSounds();
+        System.out.println("j'ai tout stoppé hihi");
+    }
 
 }

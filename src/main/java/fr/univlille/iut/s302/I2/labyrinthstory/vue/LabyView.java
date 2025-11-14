@@ -24,6 +24,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.io.FileInputStream;
+import java.util.Random;
 
 public class LabyView extends Stage implements  LabyrintheObserver {
     protected BorderPane conteneurPrincipal;
@@ -79,7 +80,10 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         this.setTitle("Labyrinth");
         this.show();
         this.getScene().setOnKeyPressed(e -> {
-            playScreamer();
+            Random r = new Random();
+            if(r.nextInt(10000) == 0) {
+                playScreamer();
+            }
             switch(e.getCode()) {
                 case Z, UP:
                     controleur.deplacerUtilisateur(controleur.getx(), controleur.gety() - 1);
@@ -179,5 +183,11 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         if(this.controleur.getSortie().equals(new Cellule(posX, posY, false))) {
             endLevel();
         }
+    }
+
+    @Override
+    public void close() {
+        super.close();
+        AudioPlayer.stopAllSounds();
     }
 }

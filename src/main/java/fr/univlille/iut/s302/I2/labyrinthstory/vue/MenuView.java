@@ -84,7 +84,10 @@ public class MenuView extends Stage {
     public MenuView() {
         conteneurPrincipal = new BorderPane();
         HBox header = getHeader(this);
-        AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Menu");
+        if(!AudioPlayer.isAudioPlaying()) {
+            AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Menu");
+            menu.playLoop();
+        }
         HBox content = new HBox();
         HBox.setHgrow(content, Priority.ALWAYS);
         VBox.setVgrow(content, Priority.ALWAYS);
@@ -94,7 +97,6 @@ public class MenuView extends Stage {
             ModeLibre ml = new ModeLibre();
             ModeLibreView mlv = new ModeLibreView();
             ModeLibreControleur mlc = new ModeLibreControleur(ml,mlv);
-            menu.stop();
             this.close();
         });
         Button progressButton = new Button("Mode progression");
@@ -105,7 +107,6 @@ public class MenuView extends Stage {
             ModeProgress mp = new ModeProgress();
             ChoisirUtilisateurView cuv = new ChoisirUtilisateurView();
             ChoisirUtilisateurControleur cuc = new ChoisirUtilisateurControleur(mp,cuv);
-            menu.stop();
             this.close();
         });
 
@@ -114,7 +115,6 @@ public class MenuView extends Stage {
         conteneurPrincipal.setTop(header);
         conteneurPrincipal.setCenter(content);
         Scene sc = new Scene(conteneurPrincipal);
-        menu.play();
         this.setScene(sc);
         this.setResizable(false);
         this.setTitle("Menu");

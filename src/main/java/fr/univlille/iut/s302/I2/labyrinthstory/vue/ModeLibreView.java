@@ -1,10 +1,7 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLibreControleur;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.LabyGen;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.LabyParfait;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.RandomGen;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.*;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -25,6 +22,7 @@ public class ModeLibreView extends Stage {
     private boolean isGenRadom;
 
     public ModeLibreView() {
+
         conteneurPrincipal = new BorderPane();
         HBox header = MenuView.getHeader(this);
         conteneurPrincipal.setTop(header);
@@ -163,6 +161,14 @@ public class ModeLibreView extends Stage {
         b.setOnMouseExited(event -> {
             b.setEffect(null);
         });
+    }
+
+    @Override
+    public void close() {
+        super.close();
+        AudioPlayer.stopAllSounds();
+        AudioPlayer audio = new AudioPlayer("src/main/resources/sound/Free");
+        audio.playLoop();
     }
 
     public void setControleur(ModeLibreControleur controleur){this.controleur=controleur;}

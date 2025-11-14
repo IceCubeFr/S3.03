@@ -1,6 +1,7 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.AudioPlayer;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Cellule;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import javafx.animation.KeyFrame;
@@ -99,6 +100,8 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
     }
 
     public void paintLaby() {
+        AudioPlayer transition = new AudioPlayer("src/main/resources/sound/Effects/bubble-transition.mp3");
+        transition.play();
         labyrinth = new Rectangle[controleur.getHeight()][controleur.getWidth()];
         for(int i = 0; i < labyrinth[0].length + 2; i++) {
             map.add(new Rectangle(TAILLE_PIXEL_MAP, TAILLE_PIXEL_MAP, Color.BLACK),0,i);
@@ -159,5 +162,12 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
             this.controleur.finExec(timer);
             this.close();
         }
+    }
+
+    @Override
+    public void close() {
+        super.close();
+        AudioPlayer.stopAllSounds();
+        System.out.println("j'ai tout stoppé hihi");
     }
 }
