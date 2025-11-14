@@ -62,7 +62,7 @@ public class ModeLibreTest {
     void testCreationAvecParametres() throws Exception {
         CountDownLatch latch = new CountDownLatch(1);
         Platform.runLater(() -> {
-            modeLibre.creerLabyrinthe(20, 12, 0.75);
+            modeLibre.creerLabyrinthe();
             latch.countDown();
         });
         latch.await();

@@ -1,8 +1,13 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
 import javazoom.jl.player.Player;
-import java.io.*;
-import java.util.*;
+
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 /**
  * A simple MP3 audio player.
@@ -14,12 +19,12 @@ import java.util.*;
  */
 public class AudioPlayer {
 
+    private static final List<AudioPlayer> players = new ArrayList<>();
     private final File directory;
     private boolean isPlaying = false;
     private boolean loop = false;
     private Thread playThread;
     private Player player;
-    private static final List<AudioPlayer> players = new ArrayList<>();
 
     /**
      * Creates a new {@code AudioPlayer} that reads MP3 files from a directory.
@@ -32,6 +37,17 @@ public class AudioPlayer {
         if (!directory.exists()) {
             throw new IllegalArgumentException("Invalid directory: " + folderPath);
         }
+    }
+
+    public static void stopAllSounds() {
+        for (AudioPlayer player : players) {
+            player.stop(false);
+        }
+        players.clear();
+    }
+
+    public static boolean isAudioPlaying() {
+        return !players.isEmpty();
     }
 
     /**
@@ -60,7 +76,7 @@ public class AudioPlayer {
      */
     private void startPlayback() {
         File[] mp3Files;
-        if(directory.isDirectory()) {
+        if (directory.isDirectory()) {
             mp3Files = directory.listFiles((dir, name) -> name.toLowerCase().endsWith(".mp3"));
         } else {
             mp3Files = new File[]{directory};
@@ -111,24 +127,13 @@ public class AudioPlayer {
             if (player != null) player.close();
             if (playThread != null) playThread.interrupt();
         }
-        if(removeFromList) {
+        if (removeFromList) {
             players.remove(this);
         }
     }
 
     public void stop() {
         this.stop(true);
-    }
-
-    public static void stopAllSounds() {
-        for(AudioPlayer player : players) {
-            player.stop(false);
-        }
-        players.clear();
-    }
-
-    public static boolean isAudioPlaying() {
-        return !players.isEmpty();
     }
 
     /**
