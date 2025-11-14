@@ -25,7 +25,6 @@ public class MenuView extends Stage {
     public static final String PROGRESS_IMAGE_PASS = "file:src/main/resources/img/foret.png";
     public static final String HOME_PATH = "file:src/main/resources/img/home.png";
     public static final String SOUND_PATH = "file:src/main/resources/sound/";
-    public static final AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Menu");
     protected BorderPane conteneurPrincipal;
 
     private void setButtonStyle(Button b, String path) {
@@ -85,7 +84,7 @@ public class MenuView extends Stage {
     public MenuView() {
         conteneurPrincipal = new BorderPane();
         HBox header = getHeader(this);
-
+        AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Menu");
         HBox content = new HBox();
         HBox.setHgrow(content, Priority.ALWAYS);
         VBox.setVgrow(content, Priority.ALWAYS);

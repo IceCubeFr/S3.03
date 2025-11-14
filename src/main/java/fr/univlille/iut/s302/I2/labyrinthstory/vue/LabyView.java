@@ -2,6 +2,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.AudioPlayer;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Cellule;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import javafx.animation.KeyFrame;
@@ -40,6 +41,8 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     public LabyView() {
         timer = 0;
         conteneurPrincipal = new BorderPane();
+        AudioPlayer transition = new AudioPlayer("src/main/resources/sound/Effects/bubble-transition.mp3");
+        transition.play();
 
         HBox header = MenuView.getHeader(this);
         conteneurPrincipal.setTop(header);
@@ -76,6 +79,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         this.setTitle("Labyrinth");
         this.show();
         this.getScene().setOnKeyPressed(e -> {
+            playScreamer();
             switch(e.getCode()) {
                 case Z, UP:
                     controleur.deplacerUtilisateur(controleur.getx(), controleur.gety() - 1);
@@ -94,6 +98,11 @@ public class LabyView extends Stage implements  LabyrintheObserver {
             }
         });
         this.setFullScreen(true);
+    }
+
+    public void playScreamer() {
+        AudioPlayer transition = new AudioPlayer("src/main/resources/sound/Effects/fahhhhhhhhhhhhhh.mp3");
+        transition.play();
     }
 
     public void setControleur(LabyrintheControleur controleur){

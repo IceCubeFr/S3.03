@@ -28,7 +28,7 @@ public class AudioPlayer {
      */
     public AudioPlayer(String folderPath) {
         this.directory = new File(folderPath);
-        if (!directory.exists() || !directory.isDirectory()) {
+        if (!directory.exists()) {
             throw new IllegalArgumentException("Invalid directory: " + folderPath);
         }
     }
@@ -58,7 +58,12 @@ public class AudioPlayer {
      * Randomly selects a file and plays it in the background.
      */
     private void startPlayback() {
-        File[] mp3Files = directory.listFiles((dir, name) -> name.toLowerCase().endsWith(".mp3"));
+        File[] mp3Files;
+        if(directory.isDirectory()) {
+            mp3Files = directory.listFiles((dir, name) -> name.toLowerCase().endsWith(".mp3"));
+        } else {
+            mp3Files = new File[]{directory};
+        }
         if (mp3Files == null || mp3Files.length == 0) {
             System.err.println("[AudioPlayer] No MP3 files found in " + directory.getAbsolutePath());
             return;
