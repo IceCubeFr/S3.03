@@ -90,7 +90,7 @@ public class ModeLibreTest {
     void testLabyrintheGenereCorrectement() throws Exception {
         CountDownLatch latch = new CountDownLatch(1);
         Platform.runLater(() -> {
-            modeLibre.creerLabyrinthe(10, 8, 0.4);
+            modeLibre.creerLabyrinthe();
             latch.countDown();
         });
         latch.await();

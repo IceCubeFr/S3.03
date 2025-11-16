@@ -24,14 +24,11 @@ public class ModeProgress implements GameMode {
     /** Liste des observateurs du mode progression. */
     private ArrayList<ModeProgressObserver> observateurs = new ArrayList<>();
     
-    /** Le labyrinthe courant du mode. */
-    protected Labyrinthe labyrinthe;
+    private Labyrinthe labyrinthe;
 
-    /** La vue du labyrinthe (classique ou restreinte). */
-    protected LabyrintheObserver labyView;
+    private LabyrintheObserver labyView;
 
-    /** Le contrôleur associé au labyrinthe. */
-    protected LabyrintheControleur labyControleur;
+    private LabyrintheControleur labyControleur;
 
 
     /**
@@ -125,15 +122,15 @@ public class ModeProgress implements GameMode {
      */
     public void creerLabyrinthe(int h, int w, double p, int e, int challenge, boolean restreintView){
         RandomGen rg = new RandomGen();
-        labyrinthe = rg.generate(p, h, w, true, this, e, challenge, new ArrayList<LabyrintheObserver>());
+        setLabyrinthe(rg.generate(p, h, w, true, this, e, challenge, new ArrayList<LabyrintheObserver>()));
         if(restreintView){
-            labyView = new LabyRestreintView();
+            setLabyView(new LabyRestreintView());
         }else{
-            labyView = new LabyView();
+            setLabyView(new LabyView());
         }
-        labyrinthe.add(labyView);
-        labyControleur = new LabyrintheControleur(labyrinthe,labyView);
-        labyView.updateDeplacement(labyrinthe);
+        getLabyrinthe().add(getLabyView());
+        setLabyControleur(new LabyrintheControleur(getLabyrinthe(), getLabyView()));
+        getLabyView().updateDeplacement(getLabyrinthe());
     }
 
 
@@ -203,7 +200,7 @@ public class ModeProgress implements GameMode {
 
     @Override
     public void finExec(int score, int etape, int challenge) {
-        this.labyView.close();
+        this.getLabyView().close();
         if(this.utilisateur.getEtapes().get(etape).getScore(challenge) > score || this.utilisateur.getEtapes().get(etape).getScore(challenge) < 0) {
             this.utilisateur.setChallengeScore(etape, challenge, score);
         }
@@ -213,5 +210,32 @@ public class ModeProgress implements GameMode {
         ModeProgressView mpv = new ModeProgressView();
         mp.add(mpv);
         ModeProgressControleur mpc = new ModeProgressControleur(mp,mpv);
+    }
+
+    /** Le contrôleur associé au labyrinthe. */
+    public LabyrintheControleur getLabyControleur() {
+        return labyControleur;
+    }
+
+    public void setLabyControleur(LabyrintheControleur labyControleur) {
+        this.labyControleur = labyControleur;
+    }
+
+    /** La vue du labyrinthe (classique ou restreinte). */
+    public LabyrintheObserver getLabyView() {
+        return labyView;
+    }
+
+    public void setLabyView(LabyrintheObserver labyView) {
+        this.labyView = labyView;
+    }
+
+    /** Le labyrinthe courant du mode. */
+    public Labyrinthe getLabyrinthe() {
+        return labyrinthe;
+    }
+
+    public void setLabyrinthe(Labyrinthe labyrinthe) {
+        this.labyrinthe = labyrinthe;
     }
 }

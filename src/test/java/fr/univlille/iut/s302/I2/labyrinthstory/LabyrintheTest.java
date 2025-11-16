@@ -1,120 +1,175 @@
 package fr.univlille.iut.s302.I2.labyrinthstory;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.util.concurrent.atomic.AtomicBoolean;
-
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
-import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyView;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Cellule;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.Utilisateur;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.UneFile;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-/**
- * Tests unitaires pour la classe Labyrinthe.
- */
-public class LabyrintheTest {
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
 
-    private Labyrinthe labyrinthe;
-    private Utilisateur utilisateur = new Utilisateur("TestUser");
+import static org.junit.jupiter.api.Assertions.*;
+
+class LabyrintheTest {
+
+    private Labyrinthe laby;
+    private FakeObserver observer;
+
+
+    static class FakeObserver implements LabyrintheObserver {
+
+        boolean labyUpdated = false;
+        boolean moveUpdated = false;
+        boolean paintCalled = false;
+        boolean closed = false;
+        LabyrintheControleur controller = null;
+
+        @Override
+        public void updateLabyrinthe(Labyrinthe labyrinthe) throws FileNotFoundException {
+            labyUpdated = true;
+        }
+
+        @Override
+        public void updateDeplacement(Labyrinthe labyrinthe) {
+            moveUpdated = true;
+        }
+
+
+        @Override
+        public void setControleur(LabyrintheControleur controleur) {
+            this.controller = controleur;
+        }
+
+        @Override
+        public void paintLaby() {
+            paintCalled = true;
+        }
+
+        @Override
+        public void close() {
+            closed = true;
+        }
+    }
 
     @BeforeEach
     void setUp() {
-        labyrinthe = new Labyrinthe(5, 5, true, new ModeLibre(), 0, 0);
+        observer = new FakeObserver();
+        ArrayList<LabyrintheObserver> obs = new ArrayList<>();
+        obs.add(observer);
+
+        laby = new Labyrinthe(10, 10, false, (score, e, c) -> {}, -1, 0, obs);
     }
 
     @Test
-    void testInitialisationLabyrinthe() {
-        assertEquals(5, labyrinthe.getHeight());
-        assertEquals(5, labyrinthe.getWidth());
-        assertTrue(labyrinthe.isCanSeeAll());
-        assertEquals(0, labyrinthe.getPosX());
-        assertEquals(0, labyrinthe.getPosY());
+    void testConstructor() {
+        assertEquals(10, laby.getHeight());
+        assertEquals(10, laby.getWidth());
+        assertFalse(laby.isCanSeeAll());
+        assertEquals(0, laby.getPosX());
+        assertEquals(0, laby.getPosY());
     }
 
 
     @Test
     void testSetTestLabyrinthe() {
-        labyrinthe.setTestLabyrinthe();
+        laby.setTestLabyrinthe();
 
-        Cellule[][] cells = labyrinthe.getCells();
-        assertNotNull(cells);
-        assertTrue(cells[3][3].isMur());
-        assertTrue(cells[3][4].isMur());
-        assertFalse(cells[0][0].isMur());
+        assertNotNull(laby.getCellule(0, 0));
+        assertTrue(observer.labyUpdated);
+
+        // murs forcés
+        assertTrue(laby.getCellule(3, 3).isMur());
+        assertTrue(laby.getCellule(3, 4).isMur());
     }
 
     @Test
-    void testMoveDansUneCelluleLibre() {
-        labyrinthe.setTestLabyrinthe();
+    void testGetCellule() {
+        laby.setTestLabyrinthe();
+        assertNotNull(laby.getCellule(1, 1));
+        assertNull(laby.getCellule(-1, 3));
+        assertNull(laby.getCellule(3, 15));
+    }
 
-        AtomicBoolean moved = new AtomicBoolean(false);
-        LabyrintheObserver obs = new LabyView() {
-            @Override
-            public void updateLabyrinthe(Labyrinthe l) {}
-            @Override
-            public void updateDeplacement(Labyrinthe l) {
-                moved.set(true);
-            }
-            @Override
-            public void setControleur(LabyrintheControleur controleur) {
-                throw new UnsupportedOperationException("Unimplemented method 'setControleur'");
-            }
-        };
-        labyrinthe.add(obs);
 
-        labyrinthe.move(1, 1);
-        assertEquals(1, labyrinthe.getPosX());
-        assertEquals(1, labyrinthe.getPosY());
-        assertTrue(moved.get(), "Observer should be notified of movement");
+    @Test
+    void testMoveLegal() {
+        laby.setTestLabyrinthe();
 
-        // Déplacement sur un mur : ne bouge pas
-        labyrinthe.move(3, 3);
-        assertEquals(1, labyrinthe.getPosX());
-        assertEquals(1, labyrinthe.getPosY());
+        assertTrue(laby.isMoveLegal(0, 1));
+        assertTrue(laby.isMoveLegal(1, 0));
+        assertFalse(laby.isMoveLegal(2, 2));
     }
 
     @Test
-    void testMoveHorsLimite() {
-        labyrinthe.setTestLabyrinthe();
-        labyrinthe.move(-1, 0);
-        assertEquals(0, labyrinthe.getPosX());
-        assertEquals(0, labyrinthe.getPosY());
+    void testMoveUpdatesObserver() {
+        laby.setTestLabyrinthe();
+
+        laby.move(0, 1); // déplacement légal
+        assertEquals(0, laby.getPosX());
+        assertEquals(1, laby.getPosY());
+        assertTrue(observer.moveUpdated);
     }
 
     @Test
-    void testEntreeEtSortie() {
-        labyrinthe.entreeSortie();
+    void testMoveRefusedOnWall() {
+        laby.setTestLabyrinthe();
+        laby.move(3, 3); // mur
 
-        assertNotNull(labyrinthe.getEntree());
-        assertNotNull(labyrinthe.getSortie());
+        // position ne bouge pas
+        assertEquals(0, laby.getPosX());
+        assertEquals(0, laby.getPosY());
+    }
 
-        Cellule entree = labyrinthe.getEntree();
-        Cellule sortie = labyrinthe.getSortie();
+    // ============================
+    //   TEST entrée et sortie
+    // ============================
+    @Test
+    void testEntreeSortie() {
+        laby.setTestLabyrinthe();
+        laby.entreeSortie();
 
-        assertFalse(entree.isMur());
-        assertFalse(sortie.isMur());
+        assertNotNull(laby.getEntree());
+        assertNotNull(laby.getSortie());
+        assertEquals(2, laby.getPosX());
+        assertEquals(0, laby.getPosY());
+    }
+
+    // ============================
+    //   TEST observers notify()
+    // ============================
+    @Test
+    void testNotifyLabyrinthe() {
+        laby.setTestLabyrinthe();
+        assertTrue(observer.labyUpdated);
     }
 
     @Test
-    void testIsCellNotAWall() {
-        labyrinthe.setTestLabyrinthe();
-        assertTrue(labyrinthe.isCellNotAWall(0, 0));
-        assertFalse(labyrinthe.isCellNotAWall(3, 3));
+    void testNotifyDeplacement() {
+        laby.setTestLabyrinthe();
+        laby.move(0, 1);
+        assertTrue(observer.moveUpdated);
+    }
+
+    // ============================
+    //   TEST Chemin + Setters/Getters
+    // ============================
+
+
+    @Test
+    void testSetPourcentage() {
+        laby.setPourcentage(42);
+        assertEquals(42, laby.getPourcentage());
     }
 
     @Test
-    void testGetCelluleLimites() {
-        assertNull(labyrinthe.getCellule(-1, 0));
-        assertNull(labyrinthe.getCellule(0, 10));
+    void testSetMinMaxChemin() {
+        laby.setMinChemin(10);
+        laby.setMaxChemin(40);
+
+        assertEquals(10, laby.getMinChemin());
+        assertEquals(40, laby.getMaxChemin());
     }
 }
