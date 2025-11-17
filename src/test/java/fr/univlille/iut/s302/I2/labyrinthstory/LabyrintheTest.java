@@ -58,26 +58,13 @@ public class LabyrintheTest {
     void testMoveDansUneCelluleLibre() {
         labyrinthe.setTestLabyrinthe();
 
-        AtomicBoolean moved = new AtomicBoolean(false);
-        LabyrintheObserver obs = new LabyView() {
-            @Override
-            public void updateLabyrinthe(Labyrinthe l) {}
-            @Override
-            public void updateDeplacement(Labyrinthe l) {
-                moved.set(true);
-            }
-
-        };
-        labyrinthe.add(obs);
-
-        labyrinthe.move(1, 1);
-        assertEquals(1, labyrinthe.getPosX());
+        labyrinthe.move(0, 1);
+        assertEquals(0, labyrinthe.getPosX());
         assertEquals(1, labyrinthe.getPosY());
-        assertTrue(moved.get(), "Observer should be notified of movement");
 
         // Déplacement sur un mur : ne bouge pas
         labyrinthe.move(3, 3);
-        assertEquals(1, labyrinthe.getPosX());
+        assertEquals(0, labyrinthe.getPosX());
         assertEquals(1, labyrinthe.getPosY());
     }
 

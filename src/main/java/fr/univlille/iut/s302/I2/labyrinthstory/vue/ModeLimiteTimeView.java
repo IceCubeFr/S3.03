@@ -17,9 +17,9 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-public class ModeLimiteTimeView extends Stage implements LabyrintheObserver {
+public class ModeLimiteTimeView extends Stage{
 
-    private LabyrintheControleur controleur;
+    private ModeLimiteTimeControleur controleur;
     private BorderPane conteneurPrincipal;
     private GridPane dessin;
     private Rectangle[][] labyrinth;
@@ -98,7 +98,7 @@ public class ModeLimiteTimeView extends Stage implements LabyrintheObserver {
     private void startTimer() {
         if (timeline != null) timeline.stop();
 
-        timer = controleur.getModele().getTempsRestant();
+        int timer = controleur.getModele().getTempsRestant();
         updateTimer(timer);
 
         timeline = new Timeline(
@@ -122,12 +122,12 @@ public class ModeLimiteTimeView extends Stage implements LabyrintheObserver {
     // -----------------------------
     // LabyrintheObserver
     // -----------------------------
-    @Override
+
     public void updateLabyrinthe(Labyrinthe l) {
         paintLaby();
     }
 
-    @Override
+
     public void updateDeplacement(Labyrinthe l) {
         // Repaint joueur et ancienne position
         int xVar = l.getPosX() - posX;
@@ -152,13 +152,11 @@ public class ModeLimiteTimeView extends Stage implements LabyrintheObserver {
         }
     }
 
-
-    @Override
-    public void setControleur(LabyrintheControleur c) {
-        this.controleur = c;
+    public void setControleur(ModeLimiteTimeControleur c) {
+        this.controleur =  c;
     }
 
-    @Override
+
     public void paintLaby() {
         Labyrinthe l = controleur.getModele().getLabyrinthe();
         labyrinth = new Rectangle[l.getHeight()][l.getWidth()];
