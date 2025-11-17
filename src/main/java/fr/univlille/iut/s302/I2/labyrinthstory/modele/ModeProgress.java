@@ -127,6 +127,8 @@ public class ModeProgress implements GameMode {
         setLabyrinthe(rg.generate(p, h, w, true, this, e, challenge, new ArrayList<LabyrintheObserver>()));
         if(restreintView){
             setLabyView(new LabyRestreintView());
+        }else if(e == 4) {
+            setLabyView(new LabyLimiteView());
         }else{
             setLabyView(new LabyView());
         }
