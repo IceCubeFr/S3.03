@@ -2,8 +2,11 @@ package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
 import com.sun.javafx.sg.prism.MediaFrameTracker;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ChoisirUtilisateurControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.MenuControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLibreControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.AudioPlayer;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.GameMode;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeProgress;
 import javafx.geometry.Insets;
@@ -20,12 +23,15 @@ import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaView;
 import javafx.stage.Stage;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class MenuView extends Stage {
-    public static final String LIBRE_IMAGE_PATH = "file:src/main/resources/img/plan_de_travail.png";
-    public static final String PROGRESS_IMAGE_PASS = "file:src/main/resources/img/foret.png";
+    private MenuControleur controleur;
     public static final String HOME_PATH = "file:src/main/resources/img/home.png";
-    public static final String SOUND_PATH = "file:src/main/resources/sound/";
     protected BorderPane conteneurPrincipal;
+
+    public void setControleur(MenuControleur controleur){this.controleur=controleur;}
 
     private void setButtonStyle(Button b, String path) {
         try {
@@ -65,6 +71,7 @@ public class MenuView extends Stage {
         homeBox.setOnMouseClicked(e -> {
             stg.close();
             MenuView mv = new MenuView();
+            mv.showMenu();
         });
         homeBox.setAlignment(Pos.CENTER);
         homeBox.setPadding(new Insets(10));
@@ -79,9 +86,11 @@ public class MenuView extends Stage {
         return header;
     }
 
-
-
     public MenuView() {
+
+    }
+
+    public void showMenu() {
         conteneurPrincipal = new BorderPane();
         HBox header = getHeader(this);
         if(!AudioPlayer.isAudioPlaying()) {
@@ -92,7 +101,7 @@ public class MenuView extends Stage {
         HBox.setHgrow(content, Priority.ALWAYS);
         VBox.setVgrow(content, Priority.ALWAYS);
         Button libreButton = new Button("Mode libre");
-        setButtonStyle(libreButton, LIBRE_IMAGE_PATH);
+        setButtonStyle(libreButton, ModeLibre.LIBRE_IMAGE_PATH);
         libreButton.setOnAction(e -> {
             ModeLibre ml = new ModeLibre();
             ModeLibreView mlv = new ModeLibreView();
@@ -100,7 +109,7 @@ public class MenuView extends Stage {
             this.close();
         });
         Button progressButton = new Button("Mode progression");
-        setButtonStyle(progressButton, PROGRESS_IMAGE_PASS);
+        setButtonStyle(progressButton, ModeProgress.PROGRESS_IMAGE_PASS);
         HBox.setHgrow(progressButton, Priority.ALWAYS);
         VBox.setVgrow(progressButton, Priority.ALWAYS);
         progressButton.setOnAction(e -> {

@@ -9,6 +9,7 @@ public class App extends Application {
 
     public void start(Stage primaryStage) {
         MenuView mv = new MenuView();
+        mv.showMenu();
     }
 
     public static void main(String[] args){

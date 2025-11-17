@@ -28,6 +28,8 @@ public class ModeProgress implements GameMode {
 
     private LabyrintheObserver labyView;
 
+    public static final String PROGRESS_IMAGE_PASS = "file:src/main/resources/img/foret.png";
+
     private LabyrintheControleur labyControleur;
 
 
@@ -210,6 +212,11 @@ public class ModeProgress implements GameMode {
         ModeProgressView mpv = new ModeProgressView();
         mp.add(mpv);
         ModeProgressControleur mpc = new ModeProgressControleur(mp,mpv);
+    }
+
+    @Override
+    public String getPicturePath() {
+        return PROGRESS_IMAGE_PASS;
     }
 
     /** Le contrôleur associé au labyrinthe. */

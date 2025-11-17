@@ -97,13 +97,13 @@ public class ModeLibreView extends Stage {
                 lg = new LabyParfait();
             }
             controleur.creerLabyrinth(spinnerWidth.getValue(),spinnerHeight.getValue(),sliderPourcentage.getValue(), lg);
-            this.close();
+            launchLevel();
         });
 
         form.setAlignment(Pos.CENTER);
         form.setPadding(new Insets(100));
         conteneurPrincipal.setCenter(content);
-        this.setScene(new Scene(conteneurPrincipal,600,500));
+        this.setScene(new Scene(conteneurPrincipal,600,600));
         this.setResizable(false);
         this.setTitle("Mode Libre");
         this.show();
@@ -163,12 +163,11 @@ public class ModeLibreView extends Stage {
         });
     }
 
-    @Override
-    public void close() {
-        super.close();
+    private void launchLevel() {
+        this.close();
         AudioPlayer.stopAllSounds();
-        AudioPlayer audio = new AudioPlayer("src/main/resources/sound/Free");
-        audio.playLoop();
+        AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Progress");
+        menu.playLoop();
     }
 
     public void setControleur(ModeLibreControleur controleur){this.controleur=controleur;}

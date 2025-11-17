@@ -1,14 +1,18 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLibreControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyView;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeLibreView;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeProgressView;
 
 import java.util.ArrayList;
 
 public class ModeLibre implements GameMode {
+    public static final String LIBRE_IMAGE_PATH = "file:src/main/resources/img/plan_de_travail.png";
+
     protected Labyrinthe labyrinthe;
     protected LabyView labyView;
     protected LabyrintheControleur labyControleur;
@@ -75,4 +79,11 @@ public class ModeLibre implements GameMode {
         labyControleur.setModele(this.labyrinthe);
         labyControleur.paintLaby();
     }
+
+    @Override
+    public String getPicturePath() {
+        return LIBRE_IMAGE_PATH;
+    }
+
+
 }
