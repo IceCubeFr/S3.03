@@ -1,13 +1,10 @@
 package fr.univlille.iut.s302.I2.labyrinthstory;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.concurrent.CountDownLatch;
 
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;

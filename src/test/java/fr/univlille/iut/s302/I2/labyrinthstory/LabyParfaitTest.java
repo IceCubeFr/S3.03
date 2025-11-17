@@ -2,7 +2,6 @@ package fr.univlille.iut.s302.I2.labyrinthstory;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.*;
 
-import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;

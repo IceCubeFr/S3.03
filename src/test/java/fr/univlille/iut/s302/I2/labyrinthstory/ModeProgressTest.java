@@ -3,8 +3,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeProgress;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Utilisateur;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 
 import static org.junit.jupiter.api.Assertions.*;
