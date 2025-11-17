@@ -7,15 +7,18 @@ import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -33,6 +36,7 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
     private int posX;
     private int posY;
     private Timeline timeline;
+    private Label timeText;
 
     public static final String WALL_PATH = "src/main/resources/img/buisson.png";
 
@@ -40,26 +44,41 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
         AudioPlayer transition = new AudioPlayer("src/main/resources/sound/Effects/bubble-transition.mp3");
         transition.play();
         timer = 0;
-        Label timeText = new Label("Temps: 0s");
-        timeText.setPadding(new Insets(30));
-        timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
-            timer++;
-            timeText.setText("Temps: " + timer + "s");
-        }));
-        timeline.setCycleCount(Timeline.INDEFINITE);
-        timeline.play();
+
         HBox header = MenuView.getHeader(this);
         this.conteneurPrincipal.setTop(header);
 
-        HBox content = new HBox();
         dessin = new GridPane();
 
-        content.getChildren().addAll(dessin, timeText);
+        VBox content = new VBox();
+        content.setAlignment(Pos.TOP_CENTER);
+        Label title = new Label("Labyrinthe");
+        title.setFont(new Font(32));
+        title.setPadding(new Insets(10));
+        HBox level = new HBox();
+        Label desc = new Label("Objectif: Atteindre la case violette.\nPour vous déplacer, cliquez sur la case que vous souhaitez ou sur :\nZ ou Flèche haut : Vers le haut\nQ ou Flèche gauche ; Vers la gauche\nS ou Flèche bas : Vers le bas\nD ou Flèche droite : Vers la droite");
+        desc.setPadding(new Insets(30));
+        timeText = new Label("Temps: 0s");
+        timeline = new Timeline(
+                new KeyFrame(Duration.seconds(1), event -> {
+                    timer++;
+                    timeText.setText("Temps: " + timer + "s");
+                })
+        );
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
+        level.getChildren().addAll(dessin);
+        dessin.setAlignment(Pos.TOP_CENTER);
+        level.setAlignment(Pos.TOP_CENTER);
+        content.getChildren().addAll(title, desc, timeText, level);
+        content.setPadding(new Insets(30, 0, 0, 50));
+
 
         this.conteneurPrincipal.setCenter(content);
 
         this.setScene(new Scene(conteneurPrincipal,600,400));
         this.setResizable(false);
+        this.setFullScreen(true);
         this.setTitle("Labyrinthe");
         this.show();
         this.getScene().setOnKeyPressed(e -> {

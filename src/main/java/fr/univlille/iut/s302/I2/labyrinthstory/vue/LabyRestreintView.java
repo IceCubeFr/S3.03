@@ -14,9 +14,11 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -36,26 +38,38 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
     private int posX;
     private int posY;
     private Timeline timeline;
+    private Label timeText;
 
     public LabyRestreintView(){
         timer = 0;
-        Label timeText = new Label("Temps: 0s");
-        timeText.setPadding(new Insets(30));
-        timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
-            timer++;
-            timeText.setText("Temps: " + timer + "s");
-        }));
-        timeline.setCycleCount(Timeline.INDEFINITE);
-        timeline.play();
         HBox header = MenuView.getHeader(this);
         this.conteneurPrincipal.setTop(header);
 
-        HBox content = new HBox();
-        content.setAlignment(Pos.TOP_CENTER);
         map = new GridPane();
         dessin = new GridPane();
 
-        content.getChildren().addAll(map,dessin, timeText);
+        VBox content = new VBox();
+        content.setAlignment(Pos.TOP_CENTER);
+        Label title = new Label("Labyrinthe");
+        title.setFont(new Font(32));
+        title.setPadding(new Insets(10));
+        HBox level = new HBox();
+        Label desc = new Label("Objectif: Atteindre la case violette.\nPour vous déplacer, cliquez sur la case que vous souhaitez ou sur :\nZ ou Flèche haut : Vers le haut\nQ ou Flèche gauche ; Vers la gauche\nS ou Flèche bas : Vers le bas\nD ou Flèche droite : Vers la droite");
+        desc.setPadding(new Insets(30));
+        timeText = new Label("Temps: 0s");
+        timeline = new Timeline(
+                new KeyFrame(Duration.seconds(1), event -> {
+                    timer++;
+                    timeText.setText("Temps: " + timer + "s");
+                })
+        );
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
+        level.getChildren().addAll(map,dessin);
+        dessin.setAlignment(Pos.TOP_CENTER);
+        level.setAlignment(Pos.TOP_CENTER);
+        content.getChildren().addAll(title, desc, timeText, level);
+        content.setPadding(new Insets(30, 0, 0, 50));
 
         this.conteneurPrincipal.setCenter(content);
 
