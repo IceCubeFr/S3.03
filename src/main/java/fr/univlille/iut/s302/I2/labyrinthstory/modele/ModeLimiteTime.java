@@ -12,40 +12,55 @@ public class ModeLimiteTime implements GameMode {
     private LabyView labyView;
     private LabyrintheControleur labyControleur;
 
-    private int h;
-    private int w;
-    private double p;
+    private int h = 15;
+    private int w = 10;
 
+    // Labyrinthe parfait → p ignorée mais conservée pour compatibilité
+    private final double p = 0.0;
+
+    // Difficulté (STRATEGY)
+    public DifficultyStrategy difficulty;
+
+    // Temps
     private int tempsLimite;
     private int tempsRestant;
     private boolean tempsEcoule = false;
 
     public ModeLimiteTime() {
-        this.h = 15;
-        this.w = 10;
-        this.p = 0.5;
-        this.tempsLimite = 60;
+        setDifficulty(DifficultyStrategies.FACILE());
+    }
+
+    public void setDifficulty(DifficultyStrategy difficulty) {
+        this.difficulty = difficulty;
+        this.tempsLimite = difficulty.getTempsLimite();
+        this.tempsRestant = tempsLimite;
     }
 
     public void creerLabyrinthe() {
-        creerLabyrinthe(h, w, p, new RandomGen(), tempsLimite);
+        creerLabyrinthe(h, w, new RandomGen());
     }
 
-    public void creerLabyrinthe(int h, int w, double p, LabyGen generator, int tempsLimite){
+    public void creerLabyrinthe(int h, int w, LabyGen generator) {
         this.h = h;
         this.w = w;
-        this.p = p;
-        this.tempsLimite = tempsLimite;
         this.tempsRestant = tempsLimite;
 
-        this.labyrinthe = generator.generate(this.p, this.h, this.w, true, this, -1, 0, new ArrayList<LabyrintheObserver>());
+        this.labyrinthe = generator.generate(
+                this.p,
+                this.h,
+                this.w,
+                true,
+                this,
+                -1,
+                0,
+                new ArrayList<LabyrintheObserver>()
+        );
 
         labyView = new LabyView();
         labyrinthe.add(labyView);
 
         labyControleur = new LabyrintheControleur(labyrinthe, labyView);
     }
-
 
     @Override
     public void finExec(int score, int etape, int challenge) {
@@ -55,13 +70,25 @@ public class ModeLimiteTime implements GameMode {
             System.out.println("Le temps est écoulé !");
         } else {
             tempsEcoule = false;
-            System.out.println("Labyrinthe fini avant la fin du temps !");
+            System.out.println("Labyrinthe terminé avant la fin du temps !");
         }
 
         RandomGen rg = new RandomGen();
-        this.labyrinthe = rg.generate(this.p, this.h, this.w, true, this, -1, 0, this.labyrinthe.getObservateurs());
+
+        this.labyrinthe = rg.generate(
+                this.p,
+                this.h,
+                this.w,
+                true,
+                this,
+                -1,
+                0,
+                this.labyrinthe.getObservateurs()
+        );
+
         labyControleur.setModele(this.labyrinthe);
         labyControleur.paintLaby();
+
         this.tempsRestant = tempsLimite;
     }
 
@@ -70,32 +97,14 @@ public class ModeLimiteTime implements GameMode {
             tempsRestant--;
         }
         if (tempsRestant == 0) {
-            finExec(0,0,0);
+            finExec(0, 0, 0);
         }
     }
+    public int getTempsRestant()   { return tempsRestant; }
+    public int getTempsLimite()    { return tempsLimite; }
+    public boolean isTempsEcoule() { return tempsEcoule; }
 
-
-    public int getTempsRestant() {
-        return tempsRestant;
-    }
-
-    public int getTempsLimite() {
-        return tempsLimite;
-    }
-
-    public boolean isTempsEcoule() {
-        return tempsEcoule;
-    }
-
-    public Labyrinthe getLabyrinthe() {
-        return labyrinthe;
-    }
-
-    public LabyView getLabyView() {
-        return labyView;
-    }
-
-    public LabyrintheControleur getLabyControleur() {
-        return labyControleur;
-    }
+    public Labyrinthe getLabyrinthe()         { return labyrinthe; }
+    public LabyView getLabyView()             { return labyView; }
+    public LabyrintheControleur getLabyControleur() { return labyControleur; }
 }
