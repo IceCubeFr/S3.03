@@ -94,7 +94,7 @@ public class ModeLimiteTime implements GameMode {
 
     @Override
     public String getPicturePath() {
-        return "Limited Time";
+        return "file:src/main/resources/img/LimitTime.png";
     }
 
     @Override

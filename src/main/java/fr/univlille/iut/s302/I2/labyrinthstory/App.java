@@ -15,6 +15,7 @@ public class App extends Application {
         MenuView.INSTANCE.setControleur(mc);
         ModeLibre ml = new ModeLibre();
         ModeProgress mp = new ModeProgress();
+        ModeLimiteTime lt = new ModeLimiteTime();
         menu.addGameMode(ml, () -> {
             ModeLibreView mlv = new ModeLibreView();
             ModeLibreControleur mlc = new ModeLibreControleur(ml, mlv);
@@ -24,6 +25,11 @@ public class App extends Application {
             ChoisirUtilisateurView cuv = new ChoisirUtilisateurView();
             ChoisirUtilisateurControleur cuc = new ChoisirUtilisateurControleur(mp, cuv);
             cuv.setControleur(cuc);
+        });
+        menu.addGameMode(lt,() ->{
+            ModeLimiteTimeView ltv = new ModeLimiteTimeView();
+            ModeLimiteTimeControleur ltc = new ModeLimiteTimeControleur(lt,ltv);
+            ltv.setControleur(ltc);
         });
         MenuView.INSTANCE.showMenu();
     }
