@@ -110,8 +110,7 @@ public class MenuView extends Stage {
             Button button = new Button(gm.getName());
             setButtonStyle(button,gm.getPicturePath());
             button.setOnAction(e -> {
-                controleur.select(gm);
-                this.close();
+                if(controleur.select(gm)) {this.close();}
             });
             line.getChildren().add(button);
             items++;

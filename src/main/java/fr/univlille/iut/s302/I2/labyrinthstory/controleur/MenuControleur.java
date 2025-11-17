@@ -15,8 +15,8 @@ public class MenuControleur {
         this.vue = vue;
     }
 
-    public void select(GameMode gm) {
-        modele.select(gm);
+    public boolean select(GameMode gm) {
+        return modele.select(gm);
     }
 
     public Set<GameMode> getAllGameModes() {
