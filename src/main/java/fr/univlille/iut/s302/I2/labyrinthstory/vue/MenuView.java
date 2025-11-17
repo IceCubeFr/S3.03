@@ -25,6 +25,7 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -101,9 +102,9 @@ public class MenuView extends Stage {
         HBox line = new HBox();
         HBox.setHgrow(line, Priority.ALWAYS);
         int items = 0;
-        GameMode[] gamemodes = this.controleur.getAllGameModes().toArray(new GameMode[0]);
-        while(items < Math.min(gamemodes.length, MAX_GAMEMODES)) {
-            GameMode gm = gamemodes[items];
+        List<GameMode> gamemodes = this.controleur.getAllGameModes();
+        while(items < Math.min(gamemodes.size(), MAX_GAMEMODES)) {
+            GameMode gm = gamemodes.get(items);
             Button button = new Button(gm.getName());
             setButtonStyle(button,gm.getPicturePath());
             button.setOnAction(e -> {

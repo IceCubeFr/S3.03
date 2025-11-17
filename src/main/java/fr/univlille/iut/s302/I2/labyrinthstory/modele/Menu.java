@@ -1,13 +1,13 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public class Menu {
     private final Map<GameMode, Runnable> gamemodes;
+    private final List<GameMode> gm;
 
     public Menu() {
+        gm = new ArrayList<>();
         gamemodes = new HashMap<>();
     }
 
@@ -18,6 +18,9 @@ public class Menu {
      */
     public void addGameMode(GameMode gm, Runnable action) {
         gamemodes.put(gm, action);
+        if(!this.gm.contains(gm)) {
+            this.gm.add(gm);
+        }
     }
 
     /**
@@ -36,9 +39,9 @@ public class Menu {
 
     /**
      * Récupère tous les modes de jeux enregistrés au lancement du jeu
-     * @return Set des modes de jeux
+     * @return Liste des modes de jeux
      */
-    public Set<GameMode> getAllGameModes() {
-        return gamemodes.keySet();
+    public List<GameMode> getAllGameModes() {
+        return this.gm;
     }
 }

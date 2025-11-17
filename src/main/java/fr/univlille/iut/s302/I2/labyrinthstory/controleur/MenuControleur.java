@@ -3,6 +3,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.controleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.*;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.*;
 
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -36,7 +37,7 @@ public class MenuControleur {
      * Récupère tous les modes de jeux enregistrés au lancement du jeu
      * @return Set des modes de jeux
      */
-    public Set<GameMode> getAllGameModes() {
+    public List<GameMode> getAllGameModes() {
         return modele.getAllGameModes();
     }
 }
