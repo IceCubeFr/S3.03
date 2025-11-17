@@ -33,6 +33,8 @@ public class MenuView extends Stage {
     public static final String HOME_PATH = "file:src/main/resources/img/home.png";
     protected BorderPane conteneurPrincipal;
     private final static int BUTTON_SIZE = 400;
+    private final static int MAX_GAMEMODES = 6;
+    public final static MenuView INSTANCE = new MenuView();
 
     public void setControleur(MenuControleur controleur){this.controleur=controleur;}
 
@@ -72,8 +74,7 @@ public class MenuView extends Stage {
         ImageView home = new ImageView(new Image(HOME_PATH, 20, 20, true, true));
         homeBox.setOnMouseClicked(e -> {
             stg.close();
-            MenuView mv = new MenuView();
-            mv.showMenu();
+            INSTANCE.showMenu();
         });
         homeBox.setAlignment(Pos.CENTER);
         homeBox.setPadding(new Insets(10));
@@ -86,10 +87,6 @@ public class MenuView extends Stage {
         title.setPadding(new Insets(10));
         header.getChildren().addAll(homeBox, leftSpace, title,  rightSpace);
         return header;
-    }
-
-    public MenuView() {
-
     }
 
     public void showMenu() {
@@ -105,7 +102,7 @@ public class MenuView extends Stage {
         HBox.setHgrow(line, Priority.ALWAYS);
         int items = 0;
         GameMode[] gamemodes = this.controleur.getAllGameModes().toArray(new GameMode[0]);
-        while(items < gamemodes.length) {
+        while(items < Math.min(gamemodes.length, MAX_GAMEMODES)) {
             GameMode gm = gamemodes[items];
             Button button = new Button(gm.getName());
             setButtonStyle(button,gm.getPicturePath());

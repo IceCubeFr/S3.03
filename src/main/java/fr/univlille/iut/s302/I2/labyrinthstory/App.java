@@ -10,10 +10,9 @@ import javafx.application.Application;
 public class App extends Application {
 
     public void start(Stage primaryStage) {
-        MenuView mv = new MenuView();
         Menu menu = new Menu();
-        MenuControleur mc = new MenuControleur(menu, mv);
-        mv.setControleur(mc);
+        MenuControleur mc = new MenuControleur(menu, MenuView.INSTANCE);
+        MenuView.INSTANCE.setControleur(mc);
         ModeLibre ml = new ModeLibre();
         ModeProgress mp = new ModeProgress();
         menu.addGameMode(ml, () -> {
@@ -22,11 +21,11 @@ public class App extends Application {
             mlv.setControleur(mlc);
         });
         menu.addGameMode(mp, () -> {
-            ModeProgressView mpv = new ModeProgressView();
-            ModeProgressControleur mpc = new ModeProgressControleur(mp, mpv);
-            mpv.setControleur(mpc);
+            ChoisirUtilisateurView cuv = new ChoisirUtilisateurView();
+            ChoisirUtilisateurControleur cuc = new ChoisirUtilisateurControleur(mp, cuv);
+            cuv.setControleur(cuc);
         });
-        mv.showMenu();
+        MenuView.INSTANCE.showMenu();
     }
 
     public static void main(String[] args){
