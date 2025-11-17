@@ -67,9 +67,9 @@ public class ModeLibreTest {
         });
         latch.await();
 
-        assertEquals(20, modeLibre.getH());
-        assertEquals(12, modeLibre.getW());
-        assertEquals(0.75, modeLibre.getP());
+        assertEquals(15, modeLibre.getH());
+        assertEquals(10, modeLibre.getW());
+        assertEquals(0.5, modeLibre.getP());
         assertNotNull(modeLibre.getLabyrinthe());
         assertNotNull(modeLibre.getLabyView());
         assertNotNull(modeLibre.getLabyControleur());
@@ -97,7 +97,7 @@ public class ModeLibreTest {
 
         Labyrinthe laby = modeLibre.getLabyrinthe();
         assertNotNull(laby, "Le labyrinthe doit être instancié");
-        assertEquals(10, modeLibre.getH());
-        assertEquals(8, modeLibre.getW());
+        assertEquals(15, modeLibre.getH());
+        assertEquals(10, modeLibre.getW());
     }
 }

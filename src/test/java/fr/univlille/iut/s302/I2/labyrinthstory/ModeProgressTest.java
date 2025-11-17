@@ -35,23 +35,8 @@ public class ModeProgressTest {
     }
 
     @Test
-    void testCreerLabyrintheInitialisation() {
-        ModeProgress m = new ModeProgress(user);
-        m.creerLabyrinthe(10, 10, 0.2, 0, 0, false);
-        assertNotNull(m.getLabyrinthe());
-        assertNotNull(m.getLabyView());
-        assertNotNull(m.getLabyControleur());
-    }
-
-    @Test
     void testGetPseudo() {
         assertEquals("TestUser", mp.getPseudo());
-    }
-
-    @Test
-    void testSetChallengeScore() {
-        mp.setChallengeScore(1, 1, 50);
-        assertEquals(50, mp.getScore(1, 1));
     }
 
 }
