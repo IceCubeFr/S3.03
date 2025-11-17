@@ -21,15 +21,18 @@ import javafx.scene.layout.*;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaView;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 public class MenuView extends Stage {
     private MenuControleur controleur;
     public static final String HOME_PATH = "file:src/main/resources/img/home.png";
     protected BorderPane conteneurPrincipal;
+    private final static int BUTTON_SIZE = 400;
 
     public void setControleur(MenuControleur controleur){this.controleur=controleur;}
 
@@ -46,20 +49,19 @@ public class MenuView extends Stage {
                     )
             );
             b.setBackground(new Background(bgImage));
-            ColorAdjust hoverEffect = new ColorAdjust();
-            hoverEffect.setBrightness(-0.3);
-            b.setEffect(hoverEffect);
-            b.setOnMouseEntered(e -> {b.setEffect(null);});
-            b.setOnMouseExited(e -> {b.setEffect(hoverEffect);});
-            b.setStyle(b.getStyle() + "-fx-text-fill: white; -fx-font-size: 20px;");
-            b.setPadding(new Insets(400, 10, 10, 10));
-            b.setMinWidth(400);
-            HBox.setHgrow(b, Priority.ALWAYS);
-            VBox.setVgrow(b, Priority.ALWAYS);
         } catch(Exception e) {
-            b.setStyle("-fx-background-color: red;");
+            b.setBackground(new Background(new BackgroundFill(Color.ALICEBLUE,  CornerRadii.EMPTY, Insets.EMPTY)));
         }
-
+        ColorAdjust hoverEffect = new ColorAdjust();
+        hoverEffect.setBrightness(-0.3);
+        b.setEffect(hoverEffect);
+        b.setOnMouseEntered(e -> {b.setEffect(null);});
+        b.setOnMouseExited(e -> {b.setEffect(hoverEffect);});
+        b.setStyle(b.getStyle() + "-fx-text-fill: white; -fx-font-size: 20px;");
+        b.setPadding(new Insets(BUTTON_SIZE, 10, 10, 10));
+        b.setMinWidth(BUTTON_SIZE);
+        HBox.setHgrow(b, Priority.ALWAYS);
+        VBox.setVgrow(b, Priority.ALWAYS);
     }
 
     public static HBox getHeader(Stage stg) {
@@ -97,33 +99,39 @@ public class MenuView extends Stage {
             AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Menu");
             menu.playLoop();
         }
-        HBox content = new HBox();
-        HBox.setHgrow(content, Priority.ALWAYS);
-        VBox.setVgrow(content, Priority.ALWAYS);
-        Button libreButton = new Button("Mode libre");
-        setButtonStyle(libreButton, ModeLibre.LIBRE_IMAGE_PATH);
-        libreButton.setOnAction(e -> {
-            ModeLibre ml = new ModeLibre();
-            ModeLibreView mlv = new ModeLibreView();
-            ModeLibreControleur mlc = new ModeLibreControleur(ml,mlv);
-            this.close();
-        });
-        Button progressButton = new Button("Mode progression");
-        setButtonStyle(progressButton, ModeProgress.PROGRESS_IMAGE_PASS);
-        HBox.setHgrow(progressButton, Priority.ALWAYS);
-        VBox.setVgrow(progressButton, Priority.ALWAYS);
-        progressButton.setOnAction(e -> {
-            ModeProgress mp = new ModeProgress();
-            ChoisirUtilisateurView cuv = new ChoisirUtilisateurView();
-            ChoisirUtilisateurControleur cuc = new ChoisirUtilisateurControleur(mp,cuv);
-            this.close();
-        });
-
-        content.getChildren().addAll(libreButton,progressButton);
-
+        VBox mainBox = new VBox();
+        VBox.setVgrow(mainBox, Priority.ALWAYS);
+        HBox line = new HBox();
+        HBox.setHgrow(line, Priority.ALWAYS);
+        int items = 0;
+        GameMode[] gamemodes = this.controleur.getAllGameModes().toArray(new GameMode[0]);
+        while(items < gamemodes.length) {
+            GameMode gm = gamemodes[items];
+            Button button = new Button(gm.getName());
+            setButtonStyle(button,gm.getPicturePath());
+            button.setOnAction(e -> {
+                controleur.select(gm);
+                this.close();
+            });
+            line.getChildren().add(button);
+            items++;
+            if(items % 3 == 0) {
+                mainBox.getChildren().add(line);
+                line = new HBox();
+                HBox.setHgrow(line, Priority.ALWAYS);
+            }
+        }
         conteneurPrincipal.setTop(header);
-        conteneurPrincipal.setCenter(content);
+        conteneurPrincipal.setCenter(mainBox);
         Scene sc = new Scene(conteneurPrincipal);
+        if(!line.getChildren().isEmpty()) {
+            int lastItems = line.getChildren().size();
+            for(int i = 0; i < lastItems; i++) {
+                Button b = (Button)(line.getChildren().get(i));
+                b.setMinWidth(3 * BUTTON_SIZE / lastItems);
+            }
+            mainBox.getChildren().add(line);
+        }
         this.setScene(sc);
         this.setResizable(false);
         this.setTitle("Menu");

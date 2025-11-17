@@ -15,4 +15,10 @@ public interface GameMode {
      * @return Chemin vers l'image illustrant le mode de jeu
      */
     public String getPicturePath();
+
+    /**
+     * Renvoie le nom du mode de jeu qui sera affiché dans le menu principal
+     * @return Nom du mode de jeu
+     */
+    public String getName();
 }

@@ -70,6 +70,11 @@ public class ModeLimiteTime implements GameMode {
         return "Limited Time";
     }
 
+    @Override
+    public String getName() {
+        return "Limited Time";
+    }
+
     public void tick() {
         if (tempsRestant > 0) {
             tempsRestant--;

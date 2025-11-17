@@ -15,11 +15,11 @@ public class MenuControleur {
         this.vue = vue;
     }
 
-    public void select(String name) {
-        modele.select(name);
+    public void select(GameMode gm) {
+        modele.select(gm);
     }
 
-    public Set<String> getAllGameModes() {
+    public Set<GameMode> getAllGameModes() {
         return modele.getAllGameModes();
     }
 }

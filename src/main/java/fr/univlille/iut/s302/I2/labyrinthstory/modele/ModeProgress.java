@@ -219,6 +219,11 @@ public class ModeProgress implements GameMode {
         return PROGRESS_IMAGE_PASS;
     }
 
+    @Override
+    public String getName() {
+        return "Mode Progress";
+    }
+
     /** Le contrôleur associé au labyrinthe. */
     public LabyrintheControleur getLabyControleur() {
         return labyControleur;

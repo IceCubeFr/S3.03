@@ -85,5 +85,10 @@ public class ModeLibre implements GameMode {
         return LIBRE_IMAGE_PATH;
     }
 
+    @Override
+    public String getName() {
+        return "Mode Libre";
+    }
+
 
 }
