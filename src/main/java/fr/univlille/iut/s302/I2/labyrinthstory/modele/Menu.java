@@ -5,12 +5,17 @@ import java.util.Map;
 import java.util.Set;
 
 public class Menu {
-    private Map<GameMode, Runnable> gamemodes;
+    private final Map<GameMode, Runnable> gamemodes;
 
     public Menu() {
         gamemodes = new HashMap<>();
     }
 
+    /**
+     * Ajouter un mode de jeu et l'action qui devra être effectuée s'il est sélectionné
+     * @param gm Mode de jeu
+     * @param action Actions à effectuer
+     */
     public void addGameMode(GameMode gm, Runnable action) {
         gamemodes.put(gm, action);
     }
