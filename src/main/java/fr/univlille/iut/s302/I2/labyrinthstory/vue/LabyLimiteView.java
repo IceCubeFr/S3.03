@@ -31,7 +31,7 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
     private Rectangle[][] labyrinth;
     private GridPane dessin;
     private final static int TAILLE_PIXEL= 20;
-    private final static int DISTANCE_VISION = 2;
+    private final int DISTANCE_VISION;
     private int timer;
     private int posX;
     private int posY;
@@ -40,7 +40,8 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
 
     public static final String WALL_PATH = "src/main/resources/img/buisson.png";
 
-    public LabyLimiteView(){
+    public LabyLimiteView(int distanceVision){
+        DISTANCE_VISION = distanceVision;
         AudioPlayer transition = new AudioPlayer("src/main/resources/sound/Effects/bubble-transition.mp3");
         transition.play();
         timer = 0;
@@ -144,7 +145,7 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
         for(int i = 0; i < controleur.getHeight(); i++){
             dessin.add(new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.BLACK),i+1,0);
             for(int j = 0; j < controleur.getWidth(); j++){
-                labyrinth[i][j] = new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.WHITE);
+                labyrinth[i][j] = new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.GREY);
                 dessin.add(labyrinth[i][j],i+1,j+1);
             }
             dessin.add(new Rectangle(TAILLE_PIXEL, TAILLE_PIXEL, Color.BLACK),i+1,labyrinth[0].length+1);

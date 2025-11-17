@@ -128,7 +128,7 @@ public class ModeProgress implements GameMode {
         if(restreintView){
             setLabyView(new LabyRestreintView());
         }else if(e == 4) {
-            setLabyView(new LabyLimiteView());
+            setLabyView(new LabyLimiteView(3-challenge));
         }else{
             setLabyView(new LabyView());
         }
