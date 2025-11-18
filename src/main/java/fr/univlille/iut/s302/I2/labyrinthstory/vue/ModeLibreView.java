@@ -97,6 +97,7 @@ public class ModeLibreView extends Stage {
                 lg = new LabyParfait();
             }
             controleur.creerLabyrinth(spinnerWidth.getValue(),spinnerHeight.getValue(),sliderPourcentage.getValue(), lg);
+            controleur.show();
             launchLevel();
         });
 
