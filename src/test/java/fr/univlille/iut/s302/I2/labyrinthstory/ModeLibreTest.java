@@ -17,21 +17,6 @@ public class ModeLibreTest {
 
     private ModeLibre modeLibre;
 
-    /**
-     * Initialise la plateforme JavaFX avant tous les tests.
-     * L'utilisation de JFXPanel permet de démarrer JavaFX même sans interface graphique.
-     */
-    @BeforeAll
-    static void initToolkit() throws InterruptedException {
-        // Force l'initialisation JavaFX
-        new JFXPanel();
-
-        // S'assure que le thread FX est prêt avant d'exécuter les tests
-        CountDownLatch latch = new CountDownLatch(1);
-        Platform.runLater(latch::countDown);
-        latch.await();
-    }
-
     @BeforeEach
     void setUp() {
         modeLibre = new ModeLibre();
