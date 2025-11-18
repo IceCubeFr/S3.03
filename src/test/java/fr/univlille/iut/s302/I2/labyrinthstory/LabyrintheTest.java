@@ -1,9 +1,6 @@
 package fr.univlille.iut.s302.I2.labyrinthstory;
 
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.Cellule;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.Utilisateur;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.*;
 import org.junit.jupiter.api.*;
 
 import java.util.ArrayList;
@@ -65,20 +62,6 @@ public class LabyrintheTest {
         labyrinthe.move(-1, 0);
         assertEquals(0, labyrinthe.getPosX());
         assertEquals(0, labyrinthe.getPosY());
-    }
-
-    @Test
-    void testEntreeEtSortie() {
-        labyrinthe.entreeSortie();
-
-        assertNotNull(labyrinthe.getEntree());
-        assertNotNull(labyrinthe.getSortie());
-
-        Cellule entree = labyrinthe.getEntree();
-        Cellule sortie = labyrinthe.getSortie();
-
-        assertFalse(entree.isMur());
-        assertFalse(sortie.isMur());
     }
 
     @Test

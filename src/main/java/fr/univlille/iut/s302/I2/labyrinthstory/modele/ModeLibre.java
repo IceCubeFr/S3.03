@@ -29,11 +29,13 @@ public class ModeLibre implements GameMode {
         this.w = w;
         this.p = p;
         this.labyrinthe = generator.generate(this.p, this.h, this.w, true, this, -1, 0, new ArrayList<LabyrintheObserver>());
+    }
+
+    public void show() {
         labyView = new LabyView();
         labyrinthe.add(labyView);
         labyControleur = new LabyrintheControleur(labyrinthe,labyView);
     }
-
 
     public int getH() {
         return h;

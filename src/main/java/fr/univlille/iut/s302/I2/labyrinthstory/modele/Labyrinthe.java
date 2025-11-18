@@ -151,29 +151,8 @@ public class Labyrinthe {
 
     public UneFile<Cellule> getChemin() {return this.chemin;}
 
-
     public boolean isCellNotAWall(int x, int y) {
         return this.labyrinthe[x][y] == null || (this.labyrinthe[x][y] != null && !this.labyrinthe[x][y].isMur());
-    }
-
-    public void entreeSortie(){
-        this.entree = new Cellule(2, 0, false);
-        this.posX = 2;
-        this.posY = 0;
-        this.labyrinthe[2][0] = entree;
-        Random mur = new Random();
-        Random sortie = new Random();
-        int sort;
-        int alea = mur.nextInt(2);
-        if(alea == 0){
-            sort = sortie.nextInt(this.height);
-            this.sortie = new Cellule(sort, this.width-1, false);
-            this.labyrinthe[sort][this.width-1] = this.sortie;
-        } else {
-            sort = sortie.nextInt(this.width);
-            this.sortie = new Cellule(this.height-1, sort, false);
-            this.labyrinthe[this.height-1][sort] = this.sortie;
-        }
     }
 
     public void finExec(int score){

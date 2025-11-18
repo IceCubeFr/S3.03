@@ -6,8 +6,7 @@ import java.util.concurrent.CountDownLatch;
 
 import org.junit.jupiter.api.*;
 
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.*;
 import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
 
@@ -39,37 +38,21 @@ public class ModeLibreTest {
     }
 
     @Test
-    void test_creation_par_defaut() throws Exception {
-        CountDownLatch latch = new CountDownLatch(1);
-        Platform.runLater(() -> {
-            modeLibre.creerLabyrinthe();
-            latch.countDown();
-        });
-        latch.await();
-
+    void test_creation_par_defaut() {
+        modeLibre.creerLabyrinthe();
         assertEquals(15, modeLibre.getH());
         assertEquals(10, modeLibre.getW());
         assertEquals(0.5, modeLibre.getP());
         assertNotNull(modeLibre.getLabyrinthe(), "Le labyrinthe ne doit pas être null");
-        assertNotNull(modeLibre.getLabyView(), "La vue ne doit pas être null");
-        assertNotNull(modeLibre.getLabyControleur(), "Le contrôleur ne doit pas être null");
     }
 
     @Test
-    void testCreationAvecParametres() throws Exception {
-        CountDownLatch latch = new CountDownLatch(1);
-        Platform.runLater(() -> {
-            modeLibre.creerLabyrinthe();
-            latch.countDown();
-        });
-        latch.await();
-
+    void testCreationAvecParametres() {
+        modeLibre.creerLabyrinthe();
         assertEquals(15, modeLibre.getH());
         assertEquals(10, modeLibre.getW());
         assertEquals(0.5, modeLibre.getP());
         assertNotNull(modeLibre.getLabyrinthe());
-        assertNotNull(modeLibre.getLabyView());
-        assertNotNull(modeLibre.getLabyControleur());
     }
 
     @Test
@@ -84,13 +67,8 @@ public class ModeLibreTest {
     }
 
     @Test
-    void testLabyrintheGenereCorrectement() throws Exception {
-        CountDownLatch latch = new CountDownLatch(1);
-        Platform.runLater(() -> {
-            modeLibre.creerLabyrinthe();
-            latch.countDown();
-        });
-        latch.await();
+    void testLabyrintheGenereCorrectement() {
+        modeLibre.creerLabyrinthe();
 
         Labyrinthe laby = modeLibre.getLabyrinthe();
         assertNotNull(laby, "Le labyrinthe doit être instancié");

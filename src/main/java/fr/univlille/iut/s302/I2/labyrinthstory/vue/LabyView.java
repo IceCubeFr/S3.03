@@ -137,6 +137,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     }
 
     public void endLevel() {
+        AudioPlayer.stopAllSounds();
         controleur.finExec(timer);
     }
 
@@ -183,11 +184,5 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         if(this.controleur.getSortie().equals(new Cellule(posX, posY, false))) {
             endLevel();
         }
-    }
-
-    @Override
-    public void close() {
-        super.close();
-        AudioPlayer.stopAllSounds();
     }
 }

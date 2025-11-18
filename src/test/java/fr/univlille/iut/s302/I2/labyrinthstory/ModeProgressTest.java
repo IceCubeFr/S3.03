@@ -1,8 +1,7 @@
 package fr.univlille.iut.s302.I2.labyrinthstory;
 
 
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeProgress;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.Utilisateur;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.*;
 import org.junit.jupiter.api.*;
 
 
