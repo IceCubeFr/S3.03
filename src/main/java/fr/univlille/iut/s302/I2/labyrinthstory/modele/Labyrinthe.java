@@ -3,6 +3,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.ModeProgressView;
+import javafx.scene.input.KeyCode;
 
 import java.io.*;
 import java.util.*;
@@ -22,6 +23,11 @@ public class Labyrinthe {
     private Cellule sortie;
     private ArrayList<LabyrintheObserver> observateurs;
 
+    public static KeyCode top = KeyCode.Z;
+    public static KeyCode bottom = KeyCode.S;
+    public static KeyCode left = KeyCode.Q;
+    public static KeyCode right = KeyCode.D;
+
     private GameMode gm;
     private int etape;
     private int challenge;
@@ -30,6 +36,12 @@ public class Labyrinthe {
     public static final int MAX_WIDTH = 70;
 
     public Labyrinthe(int height, int width, boolean canSeeAll, GameMode gm, int etape, int challenge, ArrayList<LabyrintheObserver> observateurs){
+        Settings settings = Settings.getInstance();
+        Map<Bind, KeyCode> binds = settings.getKeys();
+        top = binds.get(Bind.UP);
+        bottom = binds.get(Bind.DOWN);
+        left = binds.get(Bind.LEFT);
+        right = binds.get(Bind.RIGHT);
         this.posX = 0;
         this.posY = 0;
         this.height = height;

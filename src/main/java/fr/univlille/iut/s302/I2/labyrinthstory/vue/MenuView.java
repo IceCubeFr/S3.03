@@ -32,6 +32,7 @@ import java.util.Set;
 public class MenuView extends Stage {
     private MenuControleur controleur;
     public static final String HOME_PATH = "file:src/main/resources/img/home.png";
+    public static final String SETTING_PATH = "file:src/main/resources/img/settings.png";
     protected BorderPane conteneurPrincipal;
     private final static int BUTTON_SIZE = 400;
     private final static int MAX_GAMEMODES = 6;
@@ -80,13 +81,21 @@ public class MenuView extends Stage {
         homeBox.setAlignment(Pos.CENTER);
         homeBox.setPadding(new Insets(10));
         homeBox.getChildren().add(home);
+        HBox settingsBox = new HBox();
+        ImageView settings = new ImageView(new Image(SETTING_PATH, 20, 20, true, true));
+        settingsBox.setOnMouseClicked(e -> {
+            SettingsView settingsView = new SettingsView();
+        });
+        settingsBox.setAlignment(Pos.CENTER);
+        settingsBox.setPadding(new Insets(10));
+        settingsBox.getChildren().add(settings);
         Region leftSpace = new Region();
         HBox.setHgrow(leftSpace, Priority.ALWAYS);
         Region rightSpace = new Region();
         HBox.setHgrow(rightSpace, Priority.ALWAYS);
         Label title = new Label("Une histoire de Labyrinthes");
         title.setPadding(new Insets(10));
-        header.getChildren().addAll(homeBox, leftSpace, title,  rightSpace);
+        header.getChildren().addAll(homeBox, leftSpace, title,  rightSpace, settingsBox);
         return header;
     }
 

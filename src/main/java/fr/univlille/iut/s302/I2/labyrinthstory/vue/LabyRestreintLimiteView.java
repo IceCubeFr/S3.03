@@ -11,6 +11,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -24,6 +25,8 @@ import javafx.util.Duration;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+
+import static javafx.scene.input.KeyCode.*;
 
 public class LabyRestreintLimiteView extends Stage implements LabyrintheObserver{
     private BorderPane conteneurPrincipal = new BorderPane();
@@ -56,7 +59,7 @@ public class LabyRestreintLimiteView extends Stage implements LabyrintheObserver
         title.setFont(new Font(32));
         title.setPadding(new Insets(10));
         HBox level = new HBox();
-        Label desc = new Label("Objectif: Atteindre la case violette.\nPour vous déplacer, cliquez sur la case que vous souhaitez ou sur :\nZ ou Flèche haut : Vers le haut\nQ ou Flèche gauche ; Vers la gauche\nS ou Flèche bas : Vers le bas\nD ou Flèche droite : Vers la droite");
+        Label desc = new Label("Objectif: Atteindre la case violette.\nPour vous déplacer, cliquez sur la case que vous souhaitez ou sur :\n" + Labyrinthe.top + " ou Flèche haut : Vers le haut\n" + Labyrinthe.left + " ou Flèche gauche ; Vers la gauche\n" + Labyrinthe.bottom + " ou Flèche bas : Vers le bas\n" + Labyrinthe.right + " ou Flèche droite : Vers la droite");
         desc.setPadding(new Insets(30));
         timeText = new Label("Temps: 0s");
         timeline = new Timeline(
@@ -81,21 +84,15 @@ public class LabyRestreintLimiteView extends Stage implements LabyrintheObserver
         this.setTitle("Labyrinthe");
         this.show();
         this.getScene().setOnKeyPressed(e -> {
-            switch(e.getCode()) {
-                case Z, UP:
-                    controleur.deplacerUtilisateur(controleur.getx(), controleur.gety() - 1);
-                    break;
-                case D, RIGHT:
-                    controleur.deplacerUtilisateur(controleur.getx()+1, controleur.gety());
-                    break;
-                case S, DOWN:
-                    controleur.deplacerUtilisateur(controleur.getx(), controleur.gety() + 1);
-                    break;
-                case Q, LEFT:
-                    controleur.deplacerUtilisateur(controleur.getx() - 1, controleur.gety());
-                    break;
-                default:
-                    break;
+            KeyCode code = e.getCode();
+            if(code == UP || code == Labyrinthe.top) {
+                controleur.deplacerUtilisateur(controleur.getx(), controleur.gety() - 1);
+            } else if(code == DOWN || code == Labyrinthe.bottom) {
+                controleur.deplacerUtilisateur(controleur.getx(), controleur.gety() + 1);
+            } else if(code == LEFT || code == Labyrinthe.left) {
+                controleur.deplacerUtilisateur(controleur.getx() - 1, controleur.gety());
+            } else if(code == RIGHT || code == Labyrinthe.right) {
+                controleur.deplacerUtilisateur(controleur.getx()+1, controleur.gety());
             }
         });
     }

@@ -2,35 +2,30 @@ package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
 import javafx.scene.input.KeyCode;
 
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
+import java.io.*;
 import java.util.HashMap;
 import java.util.Map;
 
 import static javafx.scene.input.KeyCode.*;
 
-public class Settings {
-    private KeyCode right;
-    private KeyCode left;
-    private KeyCode up;
-    private KeyCode down;
+public class Settings implements Serializable {
+    private Map<Bind, KeyCode> binds;
 
     public Settings() {
-        this.right = D;
-        this.left = Q;
-        this.up = Z;
-        this.down = S;
+        this.binds = new HashMap<>();
+        this.binds.put(Bind.UP, Z);
+        this.binds.put(Bind.DOWN, S);
+        this.binds.put(Bind.LEFT, Q);
+        this.binds.put(Bind.RIGHT, D);
     }
 
-    public Map<String, KeyCode> getKeys() {
-        Map<String, KeyCode> keys = new HashMap<>();
-        keys.put("Droite", right);
-        keys.put("Gauche", left);
-        keys.put("Haut", up);
-        keys.put("Bas", down);
-        return keys;
+    public Map<Bind, KeyCode> getKeys() {
+        return this.binds;
+    }
+
+    public void setBind(Bind bind, KeyCode code) {
+        this.binds.put(bind, code);
+        this.saveSettings();
     }
 
     public static Settings getInstance() {
