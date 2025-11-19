@@ -18,16 +18,6 @@ public class ModeLimiteTimeControleur {
         return modele;
     }
 
-    public void creerLabyrinthe() {
-        modele.creerLabyrinthe();
-        vue.paintLaby();
-    }
-
-    public void creerLabyrinthe(int h, int w, LabyGen generator) {
-        modele.creerLabyrinthe(h, w, generator);
-        vue.paintLaby();
-    }
-
     public void appliquerDifficulte(DifficultyStrategy strategy) {
         modele.setDifficulty(strategy);
     }
