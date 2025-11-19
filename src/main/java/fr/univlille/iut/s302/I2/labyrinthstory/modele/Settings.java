@@ -47,7 +47,6 @@ public class Settings implements Serializable {
     }
 
     public static Settings getInstance() {
-        System.out.println(observers);
         try {
             FileInputStream in = new FileInputStream("data/settings/default.settings");
             ObjectInputStream oin = new ObjectInputStream(in);

@@ -1,7 +1,9 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.MenuControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLibreControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.*;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.Menu;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -104,6 +106,9 @@ public class ModeLibreView extends Stage {
         form.setAlignment(Pos.CENTER);
         form.setPadding(new Insets(100));
         conteneurPrincipal.setCenter(content);
+        this.setOnCloseRequest(e -> {
+            MenuView.INSTANCE.showMenu();
+        });
         this.setScene(new Scene(conteneurPrincipal,600,600));
         this.setResizable(false);
         this.setTitle("Mode Libre");

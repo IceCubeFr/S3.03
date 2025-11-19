@@ -80,6 +80,9 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
         content.getChildren().addAll(title, desc, timeText, level);
         content.setPadding(new Insets(30, 0, 0, 50));
 
+        this.setOnCloseRequest(e -> {
+            MenuView.INSTANCE.showMenu();
+        });
 
         this.conteneurPrincipal.setCenter(content);
 
@@ -87,18 +90,6 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
         this.setFullScreen(true);
         this.setTitle("Labyrinthe");
         this.show();
-        this.getScene().setOnKeyPressed(e -> {
-            KeyCode code = e.getCode();
-            if(code == UP || code == Labyrinthe.top) {
-                controleur.deplacerUtilisateur(controleur.getx(), controleur.gety() - 1);
-            } else if(code == DOWN || code == Labyrinthe.bottom) {
-                controleur.deplacerUtilisateur(controleur.getx(), controleur.gety() + 1);
-            } else if(code == LEFT || code == Labyrinthe.left) {
-                controleur.deplacerUtilisateur(controleur.getx() - 1, controleur.gety());
-            } else if(code == RIGHT || code == Labyrinthe.right) {
-                controleur.deplacerUtilisateur(controleur.getx()+1, controleur.gety());
-            }
-        });
     }
 
     private void setBinds() {

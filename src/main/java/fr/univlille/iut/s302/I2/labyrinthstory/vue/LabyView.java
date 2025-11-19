@@ -84,6 +84,11 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         dessin.setOnMouseClicked(e -> {
             controleur.deplacerUtilisateur((int)(e.getX()/TAILLE_PIXEL - 1), (int)(e.getY()/TAILLE_PIXEL - 1));
         });
+
+        this.setOnCloseRequest(e -> {
+            MenuView.INSTANCE.showMenu();
+        });
+
         this.setFullScreen(false);
         this.setTitle("Labyrinth");
         setBinds();

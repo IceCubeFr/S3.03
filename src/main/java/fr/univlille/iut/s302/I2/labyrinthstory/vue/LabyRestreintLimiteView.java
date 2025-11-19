@@ -80,6 +80,10 @@ public class LabyRestreintLimiteView extends Stage implements LabyrintheObserver
 
         this.conteneurPrincipal.setCenter(content);
 
+        this.setOnCloseRequest(e -> {
+            MenuView.INSTANCE.showMenu();
+        });
+
         this.setResizable(false);
         this.setFullScreen(true);
         this.setTitle("Labyrinthe");

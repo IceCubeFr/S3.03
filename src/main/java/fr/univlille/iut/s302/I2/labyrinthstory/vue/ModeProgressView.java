@@ -115,6 +115,10 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         content.getChildren().addAll(pseudoLabel, etapesHbox,challengeVbox);
         conteneurPrincipal.setCenter(content);
 
+        this.setOnCloseRequest(e -> {
+            MenuView.INSTANCE.showMenu();
+        });
+
         this.setScene(new Scene(conteneurPrincipal,800,400));
         this.setTitle("Mode Progress");
         this.setResizable(false);

@@ -170,6 +170,7 @@ public class Labyrinthe implements SettingsObserver {
 
     public void finExec(int score){
         gm.finExec(score, this.etape, this.challenge);
+        Settings.removeObserver(this);
     }
 
     public void setLabyrinthe(Cellule[][] labyrinthe) {

@@ -65,6 +65,10 @@ public class CreerUtilisateurView extends Stage {
             }
         });
 
+        this.setOnCloseRequest(e -> {
+            MenuView.INSTANCE.showMenu();
+        });
+
         content.getChildren().addAll(pseudoHbox,buttonCreerUtilisateur, error);
         conteneurPrincipal.setCenter(content);
         this.setScene(new Scene(conteneurPrincipal,500,250));

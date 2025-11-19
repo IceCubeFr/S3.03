@@ -28,14 +28,15 @@ public class SettingsView extends Stage {
         sect1.setFont(new Font(20));
         root.getChildren().addAll(title, sect1);
         Map<Bind, KeyCode> keys = settings.getKeys();
-        for(Map.Entry<Bind, KeyCode> entry : keys.entrySet()){
+        Bind[] touches = Bind.values();
+        for(Bind entry : touches){
             HBox hBox = new HBox();
             hBox.setSpacing(10);
             hBox.setAlignment(Pos.CENTER);
-            Label bind  = new Label(entry.getKey() + " : " +  entry.getValue());
+            Label bind  = new Label(entry + " : " +  keys.get(entry));
             Button button = new Button("Modifier");
             button.setOnAction(e -> {
-                setNewEntry(entry.getKey(), entry.getValue());
+                setNewEntry(entry, keys.get(entry));
                 this.close();
             });
             ModeLibreView.setButtonStyle(button);
