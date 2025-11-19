@@ -41,9 +41,12 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
     private int posY;
     private Timeline timeline;
     private Label timeText;
+    private Label desc = new Label();
 
 
     public LabyRestreintView(){
+        this.setScene(new Scene(conteneurPrincipal));
+        setBinds();
         timer = 0;
         HBox header = MenuView.getHeader(this);
         this.conteneurPrincipal.setTop(header);
@@ -57,7 +60,6 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
         title.setFont(new Font(32));
         title.setPadding(new Insets(10));
         HBox level = new HBox();
-        Label desc = new Label("Objectif: Atteindre la case violette.\nPour vous déplacer, cliquez sur la case que vous souhaitez ou sur :\n" + Labyrinthe.top + " ou Flèche haut : Vers le haut\n" + Labyrinthe.left + " ou Flèche gauche ; Vers la gauche\n" + Labyrinthe.bottom + " ou Flèche bas : Vers le bas\n" + Labyrinthe.right + " ou Flèche droite : Vers la droite");
         desc.setPadding(new Insets(30));
         timeText = new Label("Temps: 0s");
         timeline = new Timeline(
@@ -76,11 +78,14 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
 
         this.conteneurPrincipal.setCenter(content);
 
-        this.setScene(new Scene(conteneurPrincipal));
         this.setResizable(true);
         this.setFullScreen(true);
         this.setTitle("Labyrinthe");
         this.show();
+    }
+
+    private void setBinds() {
+        this.desc.setText("Objectif: Atteindre la case violette.\nPour vous déplacer, cliquez sur la case que vous souhaitez ou sur :\n" + Labyrinthe.top + " ou Flèche haut : Vers le haut\n" + Labyrinthe.left + " ou Flèche gauche ; Vers la gauche\n" + Labyrinthe.bottom + " ou Flèche bas : Vers le bas\n" + Labyrinthe.right + " ou Flèche droite : Vers la droite");
         this.getScene().setOnKeyPressed(e -> {
             KeyCode code = e.getCode();
             if(code == UP || code == Labyrinthe.top) {
@@ -99,6 +104,11 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
     public void setControleur(LabyrintheControleur controleur) {
         this.controleur = controleur;
         paintLaby();
+    }
+
+    @Override
+    public void updateBinds() {
+        setBinds();
     }
 
     public void paintWall(int x, int y, int taillePixel) {

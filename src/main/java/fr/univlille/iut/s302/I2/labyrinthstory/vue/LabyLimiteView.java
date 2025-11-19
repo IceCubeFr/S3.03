@@ -41,10 +41,13 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
     private int posY;
     private Timeline timeline;
     private Label timeText;
+    private Label desc = new Label();
 
     public static final String WALL_PATH = "src/main/resources/img/buisson.png";
 
     public LabyLimiteView(int distanceVision){
+        this.setScene(new Scene(conteneurPrincipal,600,400));
+        setBinds();
         DISTANCE_VISION = distanceVision;
         AudioPlayer transition = new AudioPlayer("src/main/resources/sound/Effects/bubble-transition.mp3");
         transition.play();
@@ -61,7 +64,6 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
         title.setFont(new Font(32));
         title.setPadding(new Insets(10));
         HBox level = new HBox();
-        Label desc = new Label("Objectif: Atteindre la case violette.\nPour vous déplacer, cliquez sur la case que vous souhaitez ou sur :\n" + Labyrinthe.top + " ou Flèche haut : Vers le haut\n" + Labyrinthe.left + " ou Flèche gauche ; Vers la gauche\n" + Labyrinthe.bottom + " ou Flèche bas : Vers le bas\n" + Labyrinthe.right + " ou Flèche droite : Vers la droite");
         desc.setPadding(new Insets(30));
         timeText = new Label("Temps: 0s");
         timeline = new Timeline(
@@ -81,11 +83,26 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
 
         this.conteneurPrincipal.setCenter(content);
 
-        this.setScene(new Scene(conteneurPrincipal,600,400));
         this.setResizable(false);
         this.setFullScreen(true);
         this.setTitle("Labyrinthe");
         this.show();
+        this.getScene().setOnKeyPressed(e -> {
+            KeyCode code = e.getCode();
+            if(code == UP || code == Labyrinthe.top) {
+                controleur.deplacerUtilisateur(controleur.getx(), controleur.gety() - 1);
+            } else if(code == DOWN || code == Labyrinthe.bottom) {
+                controleur.deplacerUtilisateur(controleur.getx(), controleur.gety() + 1);
+            } else if(code == LEFT || code == Labyrinthe.left) {
+                controleur.deplacerUtilisateur(controleur.getx() - 1, controleur.gety());
+            } else if(code == RIGHT || code == Labyrinthe.right) {
+                controleur.deplacerUtilisateur(controleur.getx()+1, controleur.gety());
+            }
+        });
+    }
+
+    private void setBinds() {
+        this.desc.setText("Objectif: Atteindre la case violette.\nPour vous déplacer, cliquez sur la case que vous souhaitez ou sur :\n" + Labyrinthe.top + " ou Flèche haut : Vers le haut\n" + Labyrinthe.left + " ou Flèche gauche ; Vers la gauche\n" + Labyrinthe.bottom + " ou Flèche bas : Vers le bas\n" + Labyrinthe.right + " ou Flèche droite : Vers la droite");
         this.getScene().setOnKeyPressed(e -> {
             KeyCode code = e.getCode();
             if(code == UP || code == Labyrinthe.top) {
@@ -130,6 +147,11 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
     public void setControleur(LabyrintheControleur controleur) {
         this.controleur = controleur;
         paintLaby();
+    }
+
+    @Override
+    public void updateBinds() {
+        setBinds();
     }
 
     @Override

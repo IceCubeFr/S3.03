@@ -3,6 +3,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.AudioPlayer;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.Bind;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Cellule;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.Labyrinthe;
 import javafx.animation.KeyFrame;
@@ -25,6 +26,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.io.FileInputStream;
+import java.util.Map;
 import java.util.Random;
 
 import static javafx.scene.input.KeyCode.*;
@@ -42,10 +44,14 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     private int posX;
     private int posY;
     public static final String WALL_PATH = "src/main/resources/img/buisson.png";
+    private Label desc = new Label();
 
     public LabyView() {
-        timer = 0;
         conteneurPrincipal = new BorderPane();
+        Scene sc = new Scene(conteneurPrincipal,0,0);
+        this.setScene(sc);
+        setBinds();
+        timer = 0;
         AudioPlayer transition = new AudioPlayer("src/main/resources/sound/Effects/bubble-transition.mp3");
         transition.play();
 
@@ -58,7 +64,6 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         title.setFont(new Font(32));
         title.setPadding(new Insets(10));
         HBox level = new HBox();
-        Label desc = new Label("Objectif: Atteindre la case violette.\nPour vous déplacer, cliquez sur la case que vous souhaitez ou sur :\n" + Labyrinthe.top + " ou Flèche haut : Vers le haut\n" + Labyrinthe.left + " ou Flèche gauche ; Vers la gauche\n" + Labyrinthe.bottom + " ou Flèche bas : Vers le bas\n" + Labyrinthe.right + " ou Flèche droite : Vers la droite");
         desc.setPadding(new Insets(30));
         timeText = new Label("Temps: 0s");
         timeline = new Timeline(
@@ -79,10 +84,15 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         dessin.setOnMouseClicked(e -> {
             controleur.deplacerUtilisateur((int)(e.getX()/TAILLE_PIXEL - 1), (int)(e.getY()/TAILLE_PIXEL - 1));
         });
-        this.setScene(new Scene(conteneurPrincipal,0,0));
         this.setFullScreen(false);
         this.setTitle("Labyrinth");
+        setBinds();
         this.show();
+        this.setFullScreen(true);
+    }
+
+    private void setBinds() {
+        this.desc.setText("Objectif: Atteindre la case violette.\nPour vous déplacer, cliquez sur la case que vous souhaitez ou sur :\n" + Labyrinthe.top + " ou Flèche haut : Vers le haut\n" + Labyrinthe.left + " ou Flèche gauche ; Vers la gauche\n" + Labyrinthe.bottom + " ou Flèche bas : Vers le bas\n" + Labyrinthe.right + " ou Flèche droite : Vers la droite");
         this.getScene().setOnKeyPressed(e -> {
             KeyCode code = e.getCode();
             if(code == UP || code == Labyrinthe.top) {
@@ -95,17 +105,16 @@ public class LabyView extends Stage implements  LabyrintheObserver {
                 controleur.deplacerUtilisateur(controleur.getx()+1, controleur.gety());
             }
         });
-        this.setFullScreen(true);
-    }
-
-    public void playScreamer() {
-        AudioPlayer transition = new AudioPlayer("src/main/resources/sound/Effects/fahhhhhhhhhhhhhh.mp3");
-        transition.play();
     }
 
     public void setControleur(LabyrintheControleur controleur){
         this.controleur=controleur;
         paintLaby();
+    }
+
+    @Override
+    public void updateBinds() {
+        setBinds();
     }
 
     public void paintWall(int x, int y) {

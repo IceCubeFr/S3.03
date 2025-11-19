@@ -8,7 +8,7 @@ import javafx.scene.input.KeyCode;
 import java.io.*;
 import java.util.*;
 
-public class Labyrinthe {
+public class Labyrinthe implements SettingsObserver {
     private Cellule[][] labyrinthe;
     private int height;
     private int width;
@@ -36,6 +36,7 @@ public class Labyrinthe {
     public static final int MAX_WIDTH = 70;
 
     public Labyrinthe(int height, int width, boolean canSeeAll, GameMode gm, int etape, int challenge, ArrayList<LabyrintheObserver> observateurs){
+        Settings.addObserver(this);
         Settings settings = Settings.getInstance();
         Map<Bind, KeyCode> binds = settings.getKeys();
         top = binds.get(Bind.UP);
@@ -192,5 +193,20 @@ public class Labyrinthe {
 
     public void setSortie(Cellule cellule) {
         this.sortie = cellule;
+    }
+
+    @Override
+    public void updateBinds(Map<Bind, KeyCode> binds) {
+        top = binds.get(Bind.UP);
+        bottom = binds.get(Bind.DOWN);
+        left = binds.get(Bind.LEFT);
+        right = binds.get(Bind.RIGHT);
+        updateObserverBinds();
+    }
+
+    public void updateObserverBinds() {
+        for(LabyrintheObserver d: observateurs){
+            d.updateBinds();
+        }
     }
 }
