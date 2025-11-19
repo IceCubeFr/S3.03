@@ -33,11 +33,13 @@ public class LabyParfait implements LabyGen{
 
     @Override
     public Labyrinthe generate(double pourcentage, int height, int width, boolean canSeeAll, GameMode gm, int etape, int challenge, ArrayList<LabyrintheObserver> obs) {
-        Labyrinthe laby = new Labyrinthe(height, width, canSeeAll, gm, etape, challenge, new ArrayList<>());
+        Labyrinthe laby = new Labyrinthe(height, width, canSeeAll, gm, etape, challenge, obs);
         laby.setPourcentage((int)(pourcentage*100));
         int limite = (int)((pourcentage * (width*height)));
         this.init(laby);
         parcours(laby, limite);
+        laby.notifyObserversLabyrinthe();
+        laby.notifyObserversDeplacement();
         return laby;
     }
 

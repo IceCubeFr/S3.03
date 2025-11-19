@@ -16,6 +16,7 @@ public class ModeLibre implements GameMode {
     protected Labyrinthe labyrinthe;
     protected LabyView labyView;
     protected LabyrintheControleur labyControleur;
+    private LabyGen generator;
     private int h;
     private int w;
     private double p;
@@ -28,6 +29,7 @@ public class ModeLibre implements GameMode {
         this.h = h;
         this.w = w;
         this.p = p;
+        this.generator = generator;
         this.labyrinthe = generator.generate(this.p, this.h, this.w, true, this, -1, 0, new ArrayList<LabyrintheObserver>());
     }
 
@@ -76,9 +78,9 @@ public class ModeLibre implements GameMode {
 
     @Override
     public void finExec(int score, int etape, int challenge) {
-        RandomGen rg = new RandomGen();
-        this.labyrinthe = rg.generate(this.p, this.h, this.w, true, this, -1, 0, this.labyrinthe.getObservateurs());
+        this.labyrinthe = this.generator.generate(this.p, this.h, this.w, true, this, -1, 0, this.labyrinthe.getObservateurs());
         labyControleur.setModele(this.labyrinthe);
+        labyControleur.setPos(this.labyrinthe.getEntree());
         labyControleur.paintLaby();
     }
 

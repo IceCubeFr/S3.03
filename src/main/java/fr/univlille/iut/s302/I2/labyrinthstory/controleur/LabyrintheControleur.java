@@ -47,4 +47,9 @@ public class LabyrintheControleur {
     public void finExec(int score){
         this.modele.finExec(score);
     }
+
+    public void setPos(Cellule entree) {
+        modele.setPosX(entree.getX());
+        modele.setPosY(entree.getY());
+    }
 }

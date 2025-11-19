@@ -69,12 +69,19 @@ public class MenuView extends Stage {
     }
 
     public static HBox getHeader(Stage stg) {
+        return getHeader(stg, false);
+    }
+
+    public static HBox getHeader(Stage stg, boolean stopMusic) {
         HBox header = new HBox();
         HBox.setHgrow(header, Priority.ALWAYS);
         header.setStyle("-fx-background-color: lightgray;");
         HBox homeBox = new HBox();
         ImageView home = new ImageView(new Image(HOME_PATH, 20, 20, true, true));
         homeBox.setOnMouseClicked(e -> {
+            if(stopMusic){
+                AudioPlayer.stopAllSounds();
+            }
             stg.close();
             INSTANCE.showMenu();
         });

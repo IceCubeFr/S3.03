@@ -48,7 +48,7 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
         this.setScene(new Scene(conteneurPrincipal));
         setBinds();
         timer = 0;
-        HBox header = MenuView.getHeader(this);
+        HBox header = MenuView.getHeader(this, true);
         this.conteneurPrincipal.setTop(header);
 
         map = new GridPane();

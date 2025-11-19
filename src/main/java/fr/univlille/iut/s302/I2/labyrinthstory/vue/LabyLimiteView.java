@@ -53,7 +53,7 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
         transition.play();
         timer = 0;
 
-        HBox header = MenuView.getHeader(this);
+        HBox header = MenuView.getHeader(this, true);
         this.conteneurPrincipal.setTop(header);
 
         dessin = new GridPane();

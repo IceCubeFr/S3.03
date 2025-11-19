@@ -55,7 +55,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         AudioPlayer transition = new AudioPlayer("src/main/resources/sound/Effects/bubble-transition.mp3");
         transition.play();
 
-        HBox header = MenuView.getHeader(this);
+        HBox header = MenuView.getHeader(this, true);
         conteneurPrincipal.setTop(header);
 
         VBox content = new VBox();
@@ -146,7 +146,6 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     }
 
     public void endLevel() {
-        AudioPlayer.stopAllSounds();
         controleur.finExec(timer);
     }
 
@@ -184,6 +183,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
 
     @Override
     public void updateDeplacement(Labyrinthe l) {
+        System.out.println("Je suis là");
         int xVariation = l.getPosX() - posX;
         int yVariation = l.getPosY() - posY;
         posX = l.getPosX();

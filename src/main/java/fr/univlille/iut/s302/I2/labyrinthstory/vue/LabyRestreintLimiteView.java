@@ -50,7 +50,7 @@ public class LabyRestreintLimiteView extends Stage implements LabyrintheObserver
         setBinds();
         DISTANCE_VISION = distanceVision;
         timer = 0;
-        HBox header = MenuView.getHeader(this);
+        HBox header = MenuView.getHeader(this, true);
         this.conteneurPrincipal.setTop(header);
 
         map = new GridPane();

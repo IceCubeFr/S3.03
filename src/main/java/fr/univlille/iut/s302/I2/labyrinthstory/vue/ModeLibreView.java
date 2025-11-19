@@ -24,7 +24,11 @@ public class ModeLibreView extends Stage {
     private boolean isGenRadom;
 
     public ModeLibreView() {
+        this.isGenRadom = true;
+        showMenu();
+    }
 
+    public void showMenu() {
         conteneurPrincipal = new BorderPane();
         HBox header = MenuView.getHeader(this);
         conteneurPrincipal.setTop(header);
@@ -42,30 +46,32 @@ public class ModeLibreView extends Stage {
         HBox height = new HBox();
         height.setAlignment(Pos.CENTER);
         height.setPadding(new Insets(10));
-        Label heightText = new Label("Hauteur : ");
+        Label heightText = new Label(isGenRadom ? "Hauteur : " : "Côté : ");
         Spinner<Integer> spinnerHeight = new Spinner<>();
         configSpinner(spinnerHeight, 10, 10, Labyrinthe.MAX_HEIGHT);
         height.getChildren().addAll(heightText, spinnerHeight);
 
         HBox width = new HBox();
-        width.setAlignment(Pos.CENTER);
-        width.setPadding(new Insets(10));
-        Label widthText = new Label("Largeur : ");
         Spinner<Integer> spinnerWidth = new Spinner<>();
-        spinnerWidth.setEditable(true);
-        configSpinner(spinnerWidth, 10, 10, Labyrinthe.MAX_WIDTH);
-        width.getChildren().addAll(widthText, spinnerWidth);
-
         HBox walls = new HBox();
-        walls.setAlignment(Pos.CENTER);
-        walls.setPadding(new Insets(10));
-        Label wallsText = new Label("Murs (%) : ");
         Slider sliderPourcentage = new Slider(0.0,1.0,0.5);
-        Label indication = new Label("50 %");
-        sliderPourcentage.valueProperty().addListener((observable, oldValue, newValue) -> {
-            indication.setText(String.format("%.0f", sliderPourcentage.getValue() * 100) + " %");
-        });
-        walls.getChildren().addAll(wallsText,  sliderPourcentage, indication);
+
+        if(isGenRadom) {
+            width.setAlignment(Pos.CENTER);
+            width.setPadding(new Insets(10));
+            Label widthText = new Label("Largeur : ");
+            spinnerWidth.setEditable(true);
+            configSpinner(spinnerWidth, 10, 10, Labyrinthe.MAX_WIDTH);
+            width.getChildren().addAll(widthText, spinnerWidth);
+            walls.setAlignment(Pos.CENTER);
+            walls.setPadding(new Insets(10));
+            Label wallsText = new Label("Murs (%) : ");
+            Label indication = new Label("50 %");
+            sliderPourcentage.valueProperty().addListener((observable, oldValue, newValue) -> {
+                indication.setText(String.format("%.0f", sliderPourcentage.getValue() * 100) + " %");
+            });
+            walls.getChildren().addAll(wallsText,  sliderPourcentage, indication);
+        }
 
         VBox generation = new VBox();
         generation.setAlignment(Pos.CENTER);
@@ -77,10 +83,9 @@ public class ModeLibreView extends Stage {
         genButtons.setPadding(new Insets(10));
         genButtons.setSpacing(10);
         Button random = new Button("Aléatoire");
-        Button perfect = new Button("Perfect");
-        this.isGenRadom = true;
-        ModeProgressView.setSelectedButtonStyle(random);
-        ModeProgressView.setUnselectedButtonStyle(perfect);
+        Button perfect = new Button("Parfait");
+        ModeProgressView.setSelectedButtonStyle(isGenRadom ? random : perfect);
+        ModeProgressView.setUnselectedButtonStyle(isGenRadom ? perfect : random);
         updateGenButtons(random, perfect);
         genButtons.getChildren().addAll(random, perfect);
         generation.getChildren().addAll(genLabel, genButtons);
@@ -88,17 +93,15 @@ public class ModeLibreView extends Stage {
         Button buttonCreerLaby = new Button("Creer labyrinthe");
         setButtonStyle(buttonCreerLaby);
         buttonCreerLaby.setPadding(new Insets(20));
-        form.getChildren().addAll(title, desc, height, width,  walls, generation, buttonCreerLaby);
+        form.getChildren().addAll(title, desc, generation, height, width,  walls, buttonCreerLaby);
         content.getChildren().add(form);
 
         buttonCreerLaby.setOnAction(e -> {
-            LabyGen lg;
             if(this.isGenRadom){
-                lg = new RandomGen();
+                controleur.creerLabyrinth(spinnerWidth.getValue(), spinnerHeight.getValue(), sliderPourcentage.getValue(), new RandomGen());
             } else {
-                lg = new LabyParfait();
+                controleur.creerLabyrinth(spinnerHeight.getValue(), spinnerHeight.getValue(), 0.5, new LabyParfait());
             }
-            controleur.creerLabyrinth(spinnerWidth.getValue(),spinnerHeight.getValue(),sliderPourcentage.getValue(), lg);
             controleur.show();
             launchLevel();
         });
@@ -120,17 +123,19 @@ public class ModeLibreView extends Stage {
             this.isGenRadom = true;
             ModeProgressView.setSelectedButtonStyle(rand);
             ModeProgressView.setUnselectedButtonStyle(perf);
+            showMenu();
         });
         perf.setOnAction(e -> {
             this.isGenRadom = false;
             ModeProgressView.setSelectedButtonStyle(perf);
             ModeProgressView.setUnselectedButtonStyle(rand);
+            showMenu();
         });
     }
 
     public void configSpinner(Spinner<Integer> sp, int start, int min, int max) {
         SpinnerValueFactory.IntegerSpinnerValueFactory valueFactory =
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(min, max, start);
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(min, max, start, isGenRadom ? 1 : 2);
         sp.setValueFactory(valueFactory);
         sp.getEditor().textProperty().addListener((obs, oldText, newText) -> {
             try {
@@ -172,7 +177,7 @@ public class ModeLibreView extends Stage {
     private void launchLevel() {
         this.close();
         AudioPlayer.stopAllSounds();
-        AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Progress");
+        AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Free");
         menu.playLoop();
     }
 
