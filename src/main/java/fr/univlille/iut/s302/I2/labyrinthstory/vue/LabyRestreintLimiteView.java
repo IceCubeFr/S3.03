@@ -81,6 +81,7 @@ public class LabyRestreintLimiteView extends Stage implements LabyrintheObserver
         this.conteneurPrincipal.setCenter(content);
 
         this.setOnCloseRequest(e -> {
+            AudioPlayer.stopAllSounds();
             MenuView.INSTANCE.showMenu();
         });
 
@@ -209,15 +210,9 @@ public class LabyRestreintLimiteView extends Stage implements LabyrintheObserver
         }
         dessin.add(new Rectangle(TAILLE_PIXEL,TAILLE_PIXEL,Color.BLUE),DISTANCE_VISION,DISTANCE_VISION);
         if(l.getSortie().equals(new Cellule(posX, posY, false))) {
+            AudioPlayer.stopAllSounds();
             this.controleur.finExec(timer);
             this.close();
         }
-    }
-
-    @Override
-    public void close() {
-        super.close();
-        AudioPlayer.stopAllSounds();
-        System.out.println("j'ai tout stoppé hihi");
     }
 }

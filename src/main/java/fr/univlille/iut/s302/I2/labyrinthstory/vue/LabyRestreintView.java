@@ -79,6 +79,7 @@ public class LabyRestreintView extends Stage implements  LabyrintheObserver {
         this.conteneurPrincipal.setCenter(content);
 
         this.setOnCloseRequest(e -> {
+            AudioPlayer.stopAllSounds();
             MenuView.INSTANCE.showMenu();
         });
 

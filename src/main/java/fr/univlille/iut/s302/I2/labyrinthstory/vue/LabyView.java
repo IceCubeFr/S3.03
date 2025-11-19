@@ -86,6 +86,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         });
 
         this.setOnCloseRequest(e -> {
+            AudioPlayer.stopAllSounds();
             MenuView.INSTANCE.showMenu();
         });
 

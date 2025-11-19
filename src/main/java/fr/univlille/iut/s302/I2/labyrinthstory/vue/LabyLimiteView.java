@@ -81,6 +81,7 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
         content.setPadding(new Insets(30, 0, 0, 50));
 
         this.setOnCloseRequest(e -> {
+            AudioPlayer.stopAllSounds();
             MenuView.INSTANCE.showMenu();
         });
 
