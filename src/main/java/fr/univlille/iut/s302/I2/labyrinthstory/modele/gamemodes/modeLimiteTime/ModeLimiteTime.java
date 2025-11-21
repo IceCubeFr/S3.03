@@ -24,19 +24,19 @@ public class ModeLimiteTime implements GameMode {
     private final double p = 0.5;
 
     // Difficulté (STRATEGY)
-    public DifficultyStrategy difficulty;
+    public Difficulty difficulty;
 
     // Temps
     private int tempsLimite;
     private boolean tempsEcoule = false;
 
     public ModeLimiteTime() {
-        setDifficulty(DifficultyStrategies.FACILE());
+        setDifficulty(Difficulty.FACILE);
     }
 
-    public void setDifficulty(DifficultyStrategy difficulty) {
+    public void setDifficulty(Difficulty difficulty) {
         this.difficulty = difficulty;
-        this.tempsLimite = difficulty.getTempsLimite();
+        this.tempsLimite = difficulty.getTemps();
     }
 
     public void creerLabyrinthe() {

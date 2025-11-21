@@ -1,6 +1,6 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.controleur.gamemodes.modeLimiteTime;
 
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.gamemodes.modeLimiteTime.DifficultyStrategy;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.gamemodes.modeLimiteTime.Difficulty;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.gamemodes.modeLimiteTime.ModeLimiteTime;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.gamemodes.modeLimiteTime.ModeLimiteTimeView;
 
@@ -19,7 +19,7 @@ public class ModeLimiteTimeControleur {
         return modele;
     }
 
-    public void appliquerDifficulte(DifficultyStrategy strategy) {
+    public void appliquerDifficulte(Difficulty strategy) {
         modele.setDifficulty(strategy);
     }
 

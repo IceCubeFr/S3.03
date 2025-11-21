@@ -2,7 +2,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.vue.gamemodes.modeLimiteTime;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.gamemodes.modeLimiteTime.ModeLimiteTimeControleur;
 
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.gamemodes.modeLimiteTime.DifficultyStrategies;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.gamemodes.modeLimiteTime.Difficulty;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.MenuView;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.gamemodes.modeLibre.ModeLibreView;
 import javafx.geometry.Pos;
@@ -67,9 +67,9 @@ public class ModeLimiteTimeView extends Stage{
             // Appliquer la difficulté choisie
             String choix = difficulteCombo.getValue();
             switch (choix) {
-                case "Facile" -> controleur.appliquerDifficulte(DifficultyStrategies.FACILE());
-                case "Moyen" -> controleur.appliquerDifficulte(DifficultyStrategies.MOYEN());
-                case "Difficile" -> controleur.appliquerDifficulte(DifficultyStrategies.DIFFICILE());
+                case "Facile" -> controleur.appliquerDifficulte(Difficulty.FACILE);
+                case "Moyen" -> controleur.appliquerDifficulte(Difficulty.MOYEN);
+                case "Difficile" -> controleur.appliquerDifficulte(Difficulty.DIFFICILE);
             }
             controleur.creerLabyrinthe();
             this.close();
