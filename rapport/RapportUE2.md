@@ -27,7 +27,7 @@ Mathéo a, lui aussi beaucoup travaillé pendant le jalon 1 principalement et un
 Sulivan s'était occupé des tests, de la documentation et de plusieurs fonctions bonus avec Florian. \
 Sacha s'est occupé des différents rapports, a créé les différents algorithmes de génération de labyrinthe (aléatoire et parfait) et a implémenté une pile et une file.
 
-\newpage
+---
 
 ## Structures de données pour les labyrinthes
 
@@ -83,7 +83,7 @@ Et un classe File faites maison appelée UneFile qui a 13 méthodes sans compter
 - contains(E obj) : qui renvoie un boolean si un objet est dans la file
 - getElt(int idx) : qui renvoie l'élément à l'indice idx de la file
 
-Parmis les méthodes utilisées pour la génération aléatoire de il y a :
+Parmis les méthodes utilisées pour la génération aléatoire il y a :
 
 ##### boolean isCellNotAWall(int x, int y, Labyrinthe l)
 >Retourner si la cellule (x, y) de l est nulle ou si la cellule (x, y) du labyrinthe n'est pas nulle 
@@ -197,6 +197,7 @@ La méthode entreeSortie initialise une entré fixe et une sortie aléatoire
 Pour le Labyrinthe aléatoire on initialise dans un labyrinthe vide, une entrée fixe et un sortie aléatoire avec la méthode entreeSortie. \
 Puis, avec la méthode cheminAlea on crée un chemin aléatoire entre l'entrée et la sortie, puis dans generate, on place des murs au hasard en respectant une limite imposée par le pourcentage.
 Et on retourne le labyrinthe avec les murs placés dans le labyrinthe.
+---
 
 \newpage
 
@@ -221,4 +222,129 @@ Et un Pile faites maison appelée uneFile qui contient 8 méthodes sans compter 
 - getSommet() : Une méthode qui retourne l'indice du sommet
 - getMAX() : Une méthode qui retourne la taille maximale de la pile
 
+Parmis les méthodes de la génération de labyrinthes parfaits il y a :
+
+##### Cellule getMur(Cellule cell1, Cellule cell2, Labyrinthe laby)
+> x <- cell1.x \
+> y <- cell1.y \
+> si cell1.x != cell2.x alors \
+> &nbsp; &nbsp; &nbsp; &nbsp; si cell1.x < cell2.x alors \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; x <- x + 1 \
+> &nbsp; &nbsp; &nbsp; &nbsp; sinon \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; x <- x - 1 \
+> &nbsp; &nbsp; &nbsp; &nbsp; fin si \
+> sinon \
+> &nbsp; &nbsp; &nbsp; &nbsp; si cell1.y < cell2.y alors \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; y <- y + 1 \
+> &nbsp; &nbsp; &nbsp; &nbsp; sinon \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; y <- y -1 \
+> &nbsp; &nbsp; &nbsp; &nbsp; fin si \
+> fin si \
+> retourner cellule (x, y) de laby \
+
+Retourne une cellule mur située entre deux cellules non murs dans quadrillage.
+
+##### void ArrayList<Cellule> listeVoisins(Cellule cellule, Labyrinthe laby, ArrayList<Cellule> parcouru)
+> ArrayList<Cellule> voisins = nouvelle ArrayList<>() \
+> int[][] directions <- {{0,2},{2,0},{-2,0},{0,-2}} \
+> pour i allant de 0 à longueur de directions \
+> &nbsp; &nbsp; &nbsp; &nbsp; si (laby.cellule((x + directions[i][0]), (y + directions[i][1] != null et parcouru ne contient pas laby.cellule((x + directions[i][0]), (y + directions[i][1])) alors \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; si !estBordure(laby, laby.cellule((x + directions[i][0]), (y + directions[i][1]))) alors \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ajouter à voisins laby.cellule((x + directions[i][0]), (y + directions[i][1])) \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; fin si \
+> &nbsp; &nbsp; &nbsp; &nbsp; fin si \
+> retourner voisins \
+
+Retourne les voisins disponibles non visitées d'un labyrinthe laby
+
+##### estBordure(Labyrinthe laby, Cellule cell)
+> si cell n'est pas laby.sortie alors \
+> &nbsp; &nbsp; &nbsp; &nbsp; si (cell.x < 0 ou cell.y < 0 ou cell.x > laby.height -1 ou cell.y > laby.width -1) alors \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; retourner vraie \
+> &nbsp; &nbsp; &nbsp; &nbsp; fin si \
+> fin si \
+> retourner faux \
+
+Retourne un boolean si une cellule est une bordure du labyrinthe ou non
+
+##### void parcours(Labyrinthe)
+>Cellule cell <- laby.entree \
+> ArrayList<Cellule> voisins \
+> UnePile<Cellule> chemin <- nouvelle UnePile<>(laby.height * laby.width) \
+> ArrayList<Cellule> parcouru <- nouvelle new ArrayList<>() \
+> empiler sur chemin cell \
+> ajouter à parcouru cell \
+> tant que(chemin n'est pas vide et cell n'est pas la sortie) \
+> &nbsp; &nbsp; &nbsp; &nbsp; cell <- chemin.peek \
+> &nbsp; &nbsp; &nbsp; &nbsp; voisins <- listeVoisins(cell, laby, parcouru) \
+> &nbsp; &nbsp; &nbsp; &nbsp; si voisins est vide alors \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; cell <- chemin.remove() \
+> &nbsp; &nbsp; &nbsp; &nbsp; sinon \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; cell <- voisin aléatoire dans voisins \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; getMur(cell, chemin.peek(), laby).setMur(faux) \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; empiler sur chemin cell \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ajouter à parcouru cell \
+> &nbsp; &nbsp; &nbsp; &nbsp; fin si
+> fin tant que
+
+Enlève les murs en parcourant en profondeur le labyrinthe laby.
+
+##### Labyrinthe generate(double pourcentage, int height, int width, boolean canSeeAll, GameMode gm, int etape, int challenge, ArrayList<LabyrintheObserver> obs)
+> Labyrinthe laby <- nouveau labyrinthe(height, width, canSeeAll, gm, etape, challenge, obs) \
+> laby.pourcentage <- poucentage * 100 \
+> limite <- pourcentage * (width * height) \
+> this.init(laby) \
+> parcours(laby, limite) \
+> laby.notifyObserversLabyrinthe() \
+> laby.notifyObserversDeplacement() \
+> retourner laby \
+
+On fait un quadrillage de murs dans le labyrinthepour créer des murs dans le labyrinthe, puis on initialise une entrée et un sortie fixe dans initialise. \
+Ensuite on parcours le labyrinthe en profondeur et quand on tombe sur un mur entre deux cellules non murs du labyrinthe on l'enlève. \
+Et enfin on enlève l'un des murs de manière aléatoire qui bloque la sortie .\
+
+\newpage
+
+---
+
+### Efficacité 
+
+Nous allons maintenant voir le temps pris lors de la génération d'un labyrinthe aléatoire de taille et de pourcentage de murs différents
+
+| Taille\Pourcentage | 20%   | 30%   | 50%   |
+|--------------------|-------|-------|-------|
+| 10                 | 3 ms  | 0 ms  | 1 ms  |
+| 20                 | 1 ms  | 1 ms  | 1 ms  |
+| 40                 | 7 ms  | 6 ms  | 1 ms  |
+| 50                 | 13 ms | 3 ms  | 2 ms  |
+| 80                 | 26 ms | 10 ms | 17 ms |
+| 100                | 35 ms | 22 ms | 34 ms |
+
+On peut remarquer que sur des petites valeurs, la génération est plutôt rapide, mais
+dès qu'on s'approche de nombres plus grands vers les centaines, la génération est bien plus lente.
+Malgré tout, l'algorithme reste assez rapide.
+
+
+Ensuite nous allons voir pour un Labyrinthe parfait 
+
+| Taille  | --    |
+|---------|-------|
+| 10      | 3 ms  |
+| 20      | 1 ms  |
+| 40      | 7 ms  |
+| 50      | 10 ms |
+| 80      | 27 ms |
+| 100     | 56 ms |
+
+On peut voir que pour l'algorithme de génération labyrinthe parfait, le temps augmente bien plus vite
+que celui aléatoire mais, que les temps de générations sont quand même assez proche et donc qu'ils sont autant efficace l'un que l'autre.
+
+
+### Complément et Bilan
+Pour améliorer l'efficacité du code, nous avons implémenté une limite à nos chemins, pour qu'ils soient rapides ainsi que des piles et des files. \
+Nous avons regardés plusieurs algorithmes notamment, l'exploration exhaustive pour le labyrinthe parfait dont nous nous sommes grandement inspirés
+pour créer le nôtre. \
+Hélas, au cours de cette SAE, on a rencontré plusieurs difficultés dans la génération de l'algorithme parfait, on n'avait pas mur entre nos cellules,
+et il fallut créer un quadrillage nous-même, mais on a pu en faire un qui marche. \
+Pour nous améliorer il faudrait à l'avenir mieux se renseigner, mieux communiquer, la communication est arriver assez tardivement et ne pas hésiter à  demander de l'aide. \
 
