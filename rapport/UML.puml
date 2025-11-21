@@ -7,7 +7,7 @@ package labyrinthstory{
     public static void main(String[] args)
   }
 
-  package "modele" as M{
+  package "modele"{
     class "Cellule" as CL{
       - x : int
       - y : int
@@ -15,6 +15,7 @@ package labyrinthstory{
       + Cellule(x : int, y :  int, Mur : boolean)
       + equals(o : Object) : boolean
       + hashCode() : int
+      + toArray() : int[]
     }
 
     enum "Difficulty" as D{
@@ -22,6 +23,7 @@ package labyrinthstory{
       MEDIUM{0.3},
       HARD{0.5}
       + pourcentage : double
+      + Difficulty(pourcentage : double)
     }
 
     class "Challenge" as C{
@@ -32,6 +34,8 @@ package labyrinthstory{
     class "Etape" as E{
       - numEtape : int
       + Etape(numEtape : int)
+      + getScore(challenge : int) : int
+      + setChallengeScore(challenge : int, score : int)
     }
 
     class "InvalidUsernameException" as I{
@@ -48,34 +52,50 @@ package labyrinthstory{
       - pourcentage : int
       - minChemin : int
       - maxChemin : int
+      - entree : Cellule
+      - sortie : Cellule
+      - observateurs : ArrayList<LabyrintheObserver>
+      - {static} top : KeyCode
+      - {static} bottom : KeyCode
+      - {static} left : KeyCode
+      - {static} right : KeyCode
       - etape : int
       - challenge : int
+      - {static} MAX_HEIGHT : int
+      - {static} MAX_WIDTH : int
       + Labyrinthe(height : int, width : int, canSeeAll : boolean, user : Utilisateur, etape : int, challenge : int)
       + add(o : LabyrintheObserver) : void
       + remove( o : LabyrintheObserver) : void
       + getCellule(h : int, w : int) : Cellule
+      + isCanSeeAll() : boolean
+      + isMoveLegal() : boolean
       + move(x : int, y : int) : void
+      + setTestLabyrinthe() : void
       # notifyObserversLabyrinthe() : void
       # notifyObserversDeplacement() : void
-      + cheminAlea() : void
-      + entreeSortie() : void
-      + isCellNotWall(x : int, y : int) : boolean
-      + getNbCellFree() : int
-      + genererLabyrinthe(pourcentage : int) : void
-      + saveUtilisateur() : void
-      + isLibre() : boolean
+      + isCellNotAWall(x : int, y : int) : boolean
       + finExec(int score) : void
+      + updateBinds(binds : Map<Bind, KeyCode>) : void
+      + updateObserverBinds() : void
     }
 
     class "ModeLibre" as ML{
+        # labyView : LabyView
+        # labyControleur : LabyrintheControleur
         - h : int
         - w : int
         - p : double
         + creerLabyrinthe() : void
-        + creerLabyrinthe(h : int, w: int, p : double) : void
+        + creerLabyrinthe(h : int, w: int, p : double, generator : LabyGen) : void
+
     }
 
     class "ModeProgress" as MP{
+        - observateurs : ArrayList<ModeProgressObserver>
+        - labyView : LabyrintheObserver
+        - {static} PROGRESS_IMAGE_PASS : String
+        - LabyrintheControleur : labyControleur
+        - time : int
         + ModeProgress()
         + ModeProgress(u : Utilisateur)
         + add(o : ModeProgressObserver) : void
@@ -83,7 +103,7 @@ package labyrinthstory{
         + chargerUtilisateur(uti : String) : void
         + creerUtilisateur(nom : String) : void
         + saveUtilisateur() : void
-        + creerLabyrinthe(l : int, w : int, p : double, challenge : int) : void
+        + creerLabyrinthe(l : int, w : int, p : double, e : int, challenge : int, restreintView : boolean) : void
         + chargerLabyrinthe(laby : String) : void
         + getPseudo() : String
         + getEtapes() : ArrayList<Etape>
@@ -115,198 +135,156 @@ package labyrinthstory{
         - nom : String
         - score : int
         - etapeMax : int
+        - {static} cpt : int
+        - {static} AUTHORIZED_CHARS : String
         - checkChars(username : String) : boolean
         + Utilisateur(nom : String)
+        + getScore() : int
         + setChallengeScore(etape : int, challenge : int, score : int) : void
     }
-  }
 
-  package controleur{
-    class "ChargerUtilisateurControleur" as CUC{
-        + ChargerUtilisateurControleur(mode : ModeProgress, vue : ChargerUtilisateurView)
-        + chargerUtilisateur(pseudo : String)
+    class "AudioPlayer" as AP{
+        - directory : File
+        - isPlaying : boolean
+        - loop : boolean
+        - playThread : Thread
+        - player : Player
+        + AudioPlayer(folderPath : String)
+        + {static} stopAllSounds() : void
+        + {static} isAudioPlaying() : boolean
+        + play() : void
+        + playLoop() : void
+        - startPlayback() : void
+        + stop(removeFromList : boolean) : void
+        + stop() : void
+        + isPlaying() : boolean
     }
 
-    class "ChoisirUtilisateurControleur" as CHC{
-        + ChoisirUtilisateurControleur(mode : ModeProgress, vue : ChoisirUtilisateurView)
+    enum "Bind" as B{
+        UP,
+        DOWN,
+        LEFT,
+        RIGHT
     }
 
-    class "CreerUtilisateurControleur" as CRC{
-        + CreerUtilisateurControleur(modele : ModeProgress, vue : CreerUtilisateurView)
-        + creerUtilisateur(nom : String) : void
-        + saveUtilisateur() : void
+    class "DifficultyStrategies" as DSS{
+        - DifficultyStrategies()
+        + FACILE() : DifficultyStrategy
+        + MOYEN() : DifficultyStrategy
+        + DIFFICILE() : DifficultyStrategy
     }
 
-    class "LabyrintheControleur" as LC{
-        + LabyrintheControleur(modele : Labyrinthe, vue : LabyrintheObserver)
-        + genererLabyrinthe(pourcentage : int) : void
-        + getHeight() : int
-        + getWidth() : int
-        + getx() : int
-        + gety() : int
-        + isLibre() : boolean
-        + finExec(score :int) : void
+    class "DifficultyImpl" as DI{
+        - temps : int
+        + DifficultyImpl(temps : int)
     }
 
-    class "ModeLibreControleur" as MLC{
-        - modele : ModeLibre
-        - vue : ModeLibreView
-        + ModeLibreControleur(modele : ModeLibre, vue : ModeLibreView)
+    interface "DifficultyStrategy" as DS{
+        + getTempsLimite() : int
+    }
+
+    interface "GameMode" as GM{
+        + finExec(score : int, etape : int, challenge : int) : void
+        + getPicturePath() : String
+        + getName() : String
+        + tick(time : int) : void
+    }
+
+    interface "LabyGen" as LG{
+        + generate(pourcentage : double, height : int, width : int, canSeeAll : boolean, gm : GameMode, etape : int, challenge : int, obs : ArrayList<LabyrintheObserver>) : Labyrinthe
+    }
+
+    class "LabyParfait" as LP{
+        + init(laby : Labyrinthe) : void
+        + parcours(laby : Labyrinthe, limite : int) : void
+        + estBordure(laby : Labyrinthe, cell : Cellule) : boolean
+        + listeVoisins(laby : Labyrinthe, cell : Cellule, parcouru : ArrayList<Cellule>) : ArrayList<Cellule>
+        + getMur(cell1 : Cellule, cell2 : Cellule, laby : Labyrinthe) : Cellule
+    }
+
+    class "Menu" as M{
+        - gamemodes : Map<GameMode, Runnable>
+        + Menu()
+        + addGameMode(gm : GameMode, action : Runnable) : void
+        + select(gm : GameMode) : boolean
+        + getAllGameModes() : List<GameMode>
+    }
+
+    class "ModeLimiteTime" as MLT{
+        # labyView : LabyView
+        # labyControleur : LabyrintheControleur
+        - h : int
+        - w : int
+        - p : double
+        - tempsLimite : int
+        - tempsRestant : int
+        - tempsEcoule : boolean
+        + ModeLimiteTime()
         + creerLabyrinthe() : void
-        + creerLabyrinthe(h : int, w : int, p : double) : void
-        + setValues(l : int, w : int, p : double) : void
+        + creerLabyrinthe(h : int, w : int, generator : LabyGen) : void
     }
 
-    class "ModeProgressControleur" as MPC{
-        - modele : ModeProgress
-        - vue : ModeProgressView
-        + ModeProgressControleur(modele : ModeProgress, vue : ModeProgressView)
-        + creerLabyrinthe(l : int, w : int, p : double) : void
-        + chargerLabyrinthe(laby : String) : void
-    }
-  }
-
-  package vue{
-    class "ChargerUtilisateurView" as CUV{
-        - controleur : ChargerUtilisateurControleur
-        - conteneurPrincipal : BorderPane
-        - utilisateurComboBox : ComboBox<String>
-        + ChargerUtilisateurView()
+    class "RandomGen" as RG{
+        + isCellNotAWall(x : int, y : int, l : Labyrinthe) : boolean
+        + getNbCellFree(l : Labyrinthe) : int
+        + entreeSortie(laby : Labyrinthe) : void
+        + cheminAlea(l : Labyrinthe, entree : Cellule) : void
     }
 
-    class "ChoisirUtilisateurView" as HUV{
-        - controleur : ChoisirUtilisateurControleur
-        - conteneurPrincipal : BorderPane
-        + ChoisirUtilisateurView()
+    class "Settings" as S{
+        - binds : Map<Bind, KeyCode>
+        - {static} observers : ArrayList<SettingsObserver>
+        + Settings()
+        + addObserver(observer : SettingsObserver)
+        + removeObserver(observer : SettingsObserver)
+        + updateBinds(binds : Map<Bind, KeyCode>)
+        + getKeys() : Map<Bind, KeyCode>
+        + setBind(bind : Bind, code : KeyCode)
+        + {static} getInstance() : Settings
+        + saveSettings() : void
     }
 
-    class "CreerUtilisateurView" as RUV{
-        - modele : CreerUtilisateurControleur
-        - conteneurPrincipal : BorderPane
-
+    interface SettingsObserver{
+        + updateBinds(binds : Map<Bind, KeyCode>)
     }
 
-    class "LabyRestreintView" as LRV{
-        - conteneurPrincipal : BorderPane
-        - controleur : LabyrintheControleur
-        - Labyrinth : Rectangle[][]
-        - dessin : GridPane
-        - map : GridPane
-        - {static} TAILLE_PIXEL : int
-        - {static} TAILLE_PIXEL_MAP : int
-        - {static} DISTANCE_VISION : int
-        - timer : int
-        - posX : int
-        - posY : int
-        - timeline : Timeline
-        + LabyRestreintView()
-        + paintWall(x : int, y : int, taillePixel : int) : void
-        + paintMap() : void
+    class "UnePile<E>" as P{
+        - sommet : int
+        - MAX : int
+        - contenu : E[]
+        + UneFile(MAX : int)
+        + isFull() : boolean
+        + push(elt : E) : void
+        + isEmpty() : boolean
+        + remove() : E
+        + peek() : E
     }
 
-    interface "LabyrintheObserver" as LO{
-        + updateLabyrinthe(l : Labyrinthe) : void
-        + updateDeplacement(l : Labyrinthe) : void
-        + setControleur(controleur : LabyrintheControleur) : void
-    }
 
-    class "LabyView" as LV{
-        - conteneurPrincipal : BorderPane
-        - controleur : LabyrintheControleur
-        - Labyrinth : Rectangle[][]
-        - dessin : GridPane
-        - {static} TAILLE_PIXEL : int
-        - timer : int
-        - posX : int
-        - posY : int
-        - timeline : Timeline
-        - {static} WALL_PATH : String
-        + LabyView()
-        + paintWall(x : int, y ; int) : void
-        + getCellColor(i : int, j: int) : Color
-        + endLevel() : void
-        + paintLaby() : void
-    }
 
-    class "MenuView" as MV{
-        + {static} LIBRE_IMAGE_PATH : String
-        + {static} PROGRESS_IMAGE_PASS : String
-        + {static} HOME_PATH : String
-        - setButtonStyle(b : Button, path : String) : void
-        + {static} getHeader(stg : Stage) : HBox
-        + MenuView()
-    }
-
-    class "ModeLibreView" as MLV{
-        # controleur : ModeLibreControleur
-        # conteneurPrincipal : BorderPane
-        + ModeLibreView()
-        + {static} setButtonStyle(b : Node) : void
-    }
-
-    interface "ModeProgressObserver" as MPO{
-        + update(mp : ModeProgress) : void
-    }
-
-    class "ModeProgressView" as MPV{
-        - controleur : ModeProgressControleur
-        - conteneurPrincipal : BorderPane
-        - buttons : List<Button>
-        - pseudoLabel : Label
-        - etapesHbox : HBox
-        - challengeVbox : VBox
-        - facileLabel : Label
-        - moyenLabel : Label
-        - difficileLabel : Label
-        - etapeSelected : int
-        + setSelectedButtonStyle(b : Button) : void
-        + setUnselectedButtonStyle(b : Button) : void
-        + setDifficultyStyle(diff : HBox) : void
-        + ModeProgressView()
-        + void initEtapeButtons(mp : ModeProgress) : void
-        - void configureLabels(etape : int, mp :ModeProgress)
-        - updateButtonStyles(selected : Button) : void
-    }
   }
 }
 
 C --> "1" D : - diff
 E --> "0..*" C: - challenges
 L --> "1" U : - user
-ML --> "1" L : - labyrinthe
+ML --> "1" L : # labyrinthe
 L --> "1" CL : - entree
 L --> "1" CL : - sortie
 L --> "1..*" CL : - chemin
-LRV ..> LO
-LV ..> LO
-MPV ..> MPO
-L --> "..*" LO : - observateurs
-ML --> "1" LV : # labyView
-ML --> "1" LC : # labyControleur
 MP --> "1" U : - utilisateur
-MP --> "..*" MPO : - observateurs
-MP --> "1" L : # labyrinthe
-MP --> "1" LO : # labyView
-MP --> "1" LC : # labyControleur
+MP --> "1" L : - labyrinthe
 U --> "..*" E : - etapes
-CUC --> "1" MP : - modele
-CUC --> "1" CUV : - vue
-CHC --> "1" MP : - modele
-CHC --> "1" HUV : - vue
-CRC --> "1" MP : - modele
-CRC --> "1" RUV : - vue
-LC --> "1" L : - modele
-LC --> "1" LO : -vue
-MLC --> "1" ML : - modele
-MLC --> "1" MLV : - vue
-MPC --> "1"MP : - modele
-MPC --> "1" MPV : - vue
-CUV --> "1" CUC : - controleur
-RUV --> "1" CRC : - modele
-HUV --> "1" CHC : - controleur
-LRV --> "1" LC : - controleur
-LV --> "1" LC : - controleur
-MLV --> "1" MLC : # controleur
-MPV --> "1" MPC : - controleur
+DSS --> "1" DI : - DifficultyImpl
+DI ..> DS
+LP ..> LG
+L --> "1" GM : - gm
+AP --> "0..*" AP : - players
+M --> "0..*" GM : - gm
+ML ..> GM
+ML --> LG : - generator
+MLT -->"1" L : - labyrinthe
+MLT -->"1" DS : difficulty
+MP ..> GM
 
 @enduml
