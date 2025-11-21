@@ -35,7 +35,9 @@ public class MenuView extends Stage {
     private MenuControleur controleur;
     public static final String HOME_PATH = "file:src/main/resources/img/home.png";
     public static final String SETTING_PATH = "file:src/main/resources/img/settings.png";
+
     protected BorderPane conteneurPrincipal;
+    protected static VBox mainBox;
     private final static int BUTTON_SIZE = 350;
     private final static int MAX_GAMEMODES = 6;
     private final static String ACCENT_COLOR = "#033544";
@@ -113,9 +115,11 @@ public class MenuView extends Stage {
         homeBox.setOnMouseClicked(e -> {
             if(stopMusic){
                 AudioPlayer.stopAllSounds();
-                INSTANCE.showMenu();
             }
-            stg.close();
+            if(!INSTANCE.isShowing()) {
+                stg.close();
+            }
+            INSTANCE.conteneurPrincipal.setCenter(mainBox);
         });
         homeBox.setAlignment(Pos.CENTER);
         homeBox.setPadding(new Insets(10));
@@ -145,7 +149,7 @@ public class MenuView extends Stage {
             AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Menu");
             menu.playLoop();
         }
-        VBox mainBox = new VBox();
+        mainBox = new VBox();
         Label title = new Label("Une histoire de Labyrinthes");
         title.setPadding(new Insets(10));
         title.setFont(new Font(32));

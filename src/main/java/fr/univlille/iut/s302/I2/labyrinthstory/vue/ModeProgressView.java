@@ -16,9 +16,8 @@ import javafx.scene.layout.HBox;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ModeProgressView extends Stage implements ModeProgressObserver{
+public class ModeProgressView extends BorderPane implements ModeProgressObserver{
     private ModeProgressControleur controleur;
-    private BorderPane conteneurPrincipal = new BorderPane();
     private List<Button> buttons = new ArrayList<>();
     private Label pseudoLabel;
     private HBox etapesHbox;
@@ -53,9 +52,6 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
             AudioPlayer player =  new AudioPlayer("src/main/resources/sound/Menu");
             player.playLoop();
         }
-
-        HBox header = MenuView.getHeader(this);
-        this.conteneurPrincipal.setTop(header);
 
         this.etapeSelected = 0;
         pseudoLabel = new Label("Bienvenue N/A !");
@@ -113,12 +109,8 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         challengeVbox.getChildren().addAll(facileHbox,moyenHbox,difficileHbox);
 
         content.getChildren().addAll(pseudoLabel, etapesHbox,challengeVbox);
-        conteneurPrincipal.setCenter(content);
-
-        this.setScene(new Scene(conteneurPrincipal,800,400));
-        this.setTitle("Mode Progress");
-        this.setResizable(false);
-        this.show();
+        this.setCenter(content);
+        MenuView.INSTANCE.conteneurPrincipal.setCenter(this);
     }
 
     public void setControleur(ModeProgressControleur controleur){this.controleur=controleur;}
@@ -166,7 +158,6 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
     }
 
     private void launchLevel() {
-        this.close();
         MenuView.INSTANCE.close();
         AudioPlayer.stopAllSounds();
         AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Progress");

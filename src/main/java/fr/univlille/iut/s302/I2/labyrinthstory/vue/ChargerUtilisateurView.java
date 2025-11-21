@@ -13,14 +13,11 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import java.io.File;
 
-public class ChargerUtilisateurView extends Stage {
+public class ChargerUtilisateurView extends BorderPane {
     private ChargerUtilisateurControleur controleur;
-    private BorderPane conteneurPrincipal = new BorderPane();
     private ComboBox<String> utilisateurComboBox;
 
     public ChargerUtilisateurView(){
-        HBox header = MenuView.getHeader(this);
-        conteneurPrincipal.setTop(header);
         VBox content = new VBox();
         content.setSpacing(20);
         content.setPadding(new Insets(20));
@@ -48,15 +45,11 @@ public class ChargerUtilisateurView extends Stage {
             ModeProgressView mpv = new ModeProgressView();
             ModeProgressControleur mpc = new ModeProgressControleur(controleur.getModele(), mpv);
             controleur.getModele().add(mpv);
-            this.close();
         });
 
         content.getChildren().addAll(utilisateurComboBox,chargerUtilisateur);
-        conteneurPrincipal.setCenter(content);
-        this.setScene(new Scene(conteneurPrincipal,300,300));
-        this.setResizable(false);
-        this.setTitle("Charger utilisateur");
-        this.show();
+        this.setCenter(content);
+        MenuView.INSTANCE.conteneurPrincipal.setCenter(this);
     }
 
     public void setControleur(ChargerUtilisateurControleur controleur){this.controleur=controleur;}

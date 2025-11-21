@@ -16,13 +16,10 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-public class CreerUtilisateurView extends Stage {
+public class CreerUtilisateurView extends BorderPane {
     private CreerUtilisateurControleur controleur;
-    private BorderPane conteneurPrincipal = new BorderPane();
 
     public CreerUtilisateurView(){
-        HBox header = MenuView.getHeader(this);
-        this.conteneurPrincipal.setTop(header);
         VBox content = new VBox();
         content.setAlignment(Pos.CENTER);
         content.setSpacing(10);
@@ -47,7 +44,6 @@ public class CreerUtilisateurView extends Stage {
                 ModeProgressView mpv = new ModeProgressView();
                 ModeProgressControleur mpc = new ModeProgressControleur(controleur.getModele(), mpv);
                 controleur.getModele().add(mpv);
-                this.close();
             } catch (InvalidUsernameException ex) {
                 error.setText(ex.getMessage());
             }
@@ -59,18 +55,14 @@ public class CreerUtilisateurView extends Stage {
                 ModeProgressView mpv = new ModeProgressView();
                 ModeProgressControleur mpc = new ModeProgressControleur(controleur.getModele(), mpv);
                 controleur.getModele().add(mpv);
-                this.close();
             } catch (InvalidUsernameException ex) {
                 error.setText(ex.getMessage());
             }
         });
 
         content.getChildren().addAll(pseudoHbox,buttonCreerUtilisateur, error);
-        conteneurPrincipal.setCenter(content);
-        this.setScene(new Scene(conteneurPrincipal,500,250));
-        this.setResizable(false);
-        this.setTitle("Creer utilisateur");
-        this.show();
+        this.setCenter(content);
+        MenuView.INSTANCE.conteneurPrincipal.setCenter(this);
     }
 
     public void setControleur(CreerUtilisateurControleur controleur){this.controleur=controleur;}
