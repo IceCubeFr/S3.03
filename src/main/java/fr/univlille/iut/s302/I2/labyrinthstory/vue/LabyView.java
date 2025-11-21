@@ -39,6 +39,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     protected GridPane dessin = new GridPane();
     private final static int TAILLE_PIXEL = 20;
     private int timer;
+    private int startTime = 0;
     private Timeline timeline;
     private Label timeText;
     private int posX;
@@ -51,6 +52,7 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     }
 
     public LabyView(boolean isTimeLimited, int startTime) {
+        this.startTime = startTime;
         conteneurPrincipal = new BorderPane();
         Scene sc = new Scene(conteneurPrincipal,0,0);
         this.setScene(sc);
@@ -134,6 +136,10 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         paintLaby();
     }
 
+    public void resetTimer() {
+        this.timer = this.startTime;
+    }
+
     @Override
     public void updateBinds() {
         setBinds();
@@ -190,6 +196,8 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         posX = controleur.getx();
         posY = controleur.gety();
         labyrinth[posX][posY].setFill(Color.BLUE);
+        resetTimer();
+        timeText.setText("Temps: " + timer + "s");
     }
 
     @Override
