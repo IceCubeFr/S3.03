@@ -39,10 +39,6 @@ public class ChoisirUtilisateurView extends Stage {
             this.close();
         });
 
-        this.setOnCloseRequest(e -> {
-            MenuView.INSTANCE.showMenu();
-        });
-
         content.getChildren().addAll(buttonNouvelUtilisateur,buttonChargerUtilisateur);
         conteneurPrincipal.setCenter(content);
         this.setScene(new Scene(conteneurPrincipal,500,200));

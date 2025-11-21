@@ -84,8 +84,6 @@ public class LabyRestreintLimiteView extends Stage implements LabyrintheObserver
             AudioPlayer.stopAllSounds();
             MenuView.INSTANCE.showMenu();
         });
-
-        this.setResizable(false);
         this.setFullScreen(true);
         this.setTitle("Labyrinthe");
         this.show();

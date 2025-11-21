@@ -90,6 +90,10 @@ public class LabyView extends Stage implements  LabyrintheObserver {
             MenuView.INSTANCE.showMenu();
         });
 
+        this.setOnHidden(e -> {
+            AudioPlayer.stopAllSounds();
+        });
+
         this.setFullScreen(false);
         this.setTitle("Labyrinth");
         setBinds();

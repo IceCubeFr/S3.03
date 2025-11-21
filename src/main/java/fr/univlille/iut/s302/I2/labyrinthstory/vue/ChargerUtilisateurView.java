@@ -51,10 +51,6 @@ public class ChargerUtilisateurView extends Stage {
             this.close();
         });
 
-        this.setOnCloseRequest(e -> {
-            MenuView.INSTANCE.showMenu();
-        });
-
         content.getChildren().addAll(utilisateurComboBox,chargerUtilisateur);
         conteneurPrincipal.setCenter(content);
         this.setScene(new Scene(conteneurPrincipal,300,300));

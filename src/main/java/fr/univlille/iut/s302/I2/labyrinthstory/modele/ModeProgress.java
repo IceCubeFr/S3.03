@@ -206,6 +206,7 @@ public class ModeProgress implements GameMode {
 
     @Override
     public void finExec(int score, int etape, int challenge) {
+        MenuView.INSTANCE.showMenu();
         this.getLabyView().close();
         if(this.utilisateur.getEtapes().get(etape).getScore(challenge) > score || this.utilisateur.getEtapes().get(etape).getScore(challenge) < 0) {
             this.utilisateur.setChallengeScore(etape, challenge, score);

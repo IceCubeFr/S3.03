@@ -115,10 +115,6 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
         content.getChildren().addAll(pseudoLabel, etapesHbox,challengeVbox);
         conteneurPrincipal.setCenter(content);
 
-        this.setOnCloseRequest(e -> {
-            MenuView.INSTANCE.showMenu();
-        });
-
         this.setScene(new Scene(conteneurPrincipal,800,400));
         this.setTitle("Mode Progress");
         this.setResizable(false);
@@ -170,7 +166,8 @@ public class ModeProgressView extends Stage implements ModeProgressObserver{
     }
 
     private void launchLevel() {
-        super.close();
+        this.close();
+        MenuView.INSTANCE.close();
         AudioPlayer.stopAllSounds();
         AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Progress");
         menu.playLoop();

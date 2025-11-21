@@ -102,6 +102,7 @@ public class ModeLibreView extends Stage {
             } else {
                 controleur.creerLabyrinth(spinnerHeight.getValue(), spinnerHeight.getValue(), 0.5, new LabyParfait());
             }
+            MenuView.INSTANCE.close();
             controleur.show();
             launchLevel();
         });
@@ -109,9 +110,6 @@ public class ModeLibreView extends Stage {
         form.setAlignment(Pos.CENTER);
         form.setPadding(new Insets(100));
         conteneurPrincipal.setCenter(content);
-        this.setOnCloseRequest(e -> {
-            MenuView.INSTANCE.showMenu();
-        });
         this.setScene(new Scene(conteneurPrincipal,600,600));
         this.setResizable(false);
         this.setTitle("Mode Libre");

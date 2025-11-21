@@ -31,6 +31,12 @@ public class App extends Application {
             ModeLimiteTimeControleur ltc = new ModeLimiteTimeControleur(lt,ltv);
             ltv.setControleur(ltc);
         });
+        ModeLibre ml2 = new ModeLibre();
+        menu.addGameMode(ml2, () -> {
+            ModeLibreView mlv = new ModeLibreView();
+            ModeLibreControleur mlc = new ModeLibreControleur(ml2, mlv);
+            mlv.setControleur(mlc);
+        });
         MenuView.INSTANCE.showMenu();
     }
 

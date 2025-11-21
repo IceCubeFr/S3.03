@@ -17,11 +17,13 @@ import javafx.scene.control.Label;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.image.PixelReader;
 import javafx.scene.layout.*;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaView;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 import java.util.HashMap;
@@ -34,15 +36,47 @@ public class MenuView extends Stage {
     public static final String HOME_PATH = "file:src/main/resources/img/home.png";
     public static final String SETTING_PATH = "file:src/main/resources/img/settings.png";
     protected BorderPane conteneurPrincipal;
-    private final static int BUTTON_SIZE = 400;
+    private final static int BUTTON_SIZE = 350;
     private final static int MAX_GAMEMODES = 6;
+    private final static String ACCENT_COLOR = "#033544";
     public final static MenuView INSTANCE = new MenuView();
+
+    // Récupérer les Couleurs pour faire varier la couleur du texte
+    public String textColorForBackground(Color c) {
+        double brightness = (c.getRed() * 0.299 +
+                c.getGreen() * 0.587 +
+                c.getBlue() * 0.114);
+
+        return (brightness > 0.5) ? "black" : "white";
+    }
+    public Color averageColor(Image img) {
+        PixelReader pr = img.getPixelReader();
+        double r = 0, g = 0, b = 0;
+        int w = (int) img.getWidth();
+        int h = (int) img.getHeight();
+        int total = w * h;
+
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                Color c = pr.getColor(x, y);
+                r += c.getRed();
+                g += c.getGreen();
+                b += c.getBlue();
+            }
+        }
+
+        return new Color(r / total, g / total, b / total, 1.0);
+    }
+    // ---------------------------------------------------------------------------
 
     public void setControleur(MenuControleur controleur){this.controleur=controleur;}
 
     private void setButtonStyle(Button b, String path) {
+        String textColor = "white";
         try {
             Image img = new Image(path);
+            Color avg = averageColor(img);
+            textColor = textColorForBackground(avg);
             BackgroundImage bgImage = new BackgroundImage(
                     img,
                     BackgroundRepeat.NO_REPEAT,
@@ -61,11 +95,9 @@ public class MenuView extends Stage {
         b.setEffect(hoverEffect);
         b.setOnMouseEntered(e -> {b.setEffect(null);});
         b.setOnMouseExited(e -> {b.setEffect(hoverEffect);});
-        b.setStyle(b.getStyle() + "-fx-text-fill: white; -fx-font-size: 20px;");
+        b.setStyle(b.getStyle() + "-fx-text-fill: " + textColor + "; -fx-font-size: 20px;");
         b.setPadding(new Insets(BUTTON_SIZE, 10, 10, 10));
         b.setMinWidth(BUTTON_SIZE);
-        HBox.setHgrow(b, Priority.ALWAYS);
-        VBox.setVgrow(b, Priority.ALWAYS);
     }
 
     public static HBox getHeader(Stage stg) {
@@ -81,9 +113,9 @@ public class MenuView extends Stage {
         homeBox.setOnMouseClicked(e -> {
             if(stopMusic){
                 AudioPlayer.stopAllSounds();
+                INSTANCE.showMenu();
             }
             stg.close();
-            INSTANCE.showMenu();
         });
         homeBox.setAlignment(Pos.CENTER);
         homeBox.setPadding(new Insets(10));
@@ -114,8 +146,19 @@ public class MenuView extends Stage {
             menu.playLoop();
         }
         VBox mainBox = new VBox();
+        Label title = new Label("Une histoire de Labyrinthes");
+        title.setPadding(new Insets(10));
+        title.setFont(new Font(32));
+        Label desc = new Label("Choisissez votre mode de jeu :");
+        desc.setFont(new Font(24));
+        desc.setPadding(new Insets(10));
+        mainBox.getChildren().addAll(title, desc);
         VBox.setVgrow(mainBox, Priority.ALWAYS);
         HBox line = new HBox();
+        line.setAlignment(Pos.CENTER);
+        line.setStyle("-fx-border-width: 20px; -fx-border-style: solid; -fx-border-color: " + ACCENT_COLOR + ";");
+        line.setMinWidth(BUTTON_SIZE);
+        line.setMaxWidth(BUTTON_SIZE*3+40); // *3 = 3 boutons, + 40 = border size
         HBox.setHgrow(line, Priority.ALWAYS);
         int items = 0;
         List<GameMode> gamemodes = this.controleur.getAllGameModes();
@@ -124,17 +167,22 @@ public class MenuView extends Stage {
             Button button = new Button(gm.getName());
             setButtonStyle(button,gm.getPicturePath());
             button.setOnAction(e -> {
-                if(controleur.select(gm)) {this.close();}
+                controleur.select(gm);
             });
             line.getChildren().add(button);
             items++;
             if(items % 3 == 0) {
                 mainBox.getChildren().add(line);
                 line = new HBox();
+                line.setAlignment(Pos.CENTER);
+                line.setStyle("-fx-border-width: 20px; -fx-border-style: solid; -fx-border-color: " + ACCENT_COLOR + ";");
+                line.setMinWidth(BUTTON_SIZE);
+                line.setMaxWidth(BUTTON_SIZE*3+40);
                 HBox.setHgrow(line, Priority.ALWAYS);
             }
         }
         conteneurPrincipal.setTop(header);
+        mainBox.setAlignment(Pos.CENTER);
         conteneurPrincipal.setCenter(mainBox);
         Scene sc = new Scene(conteneurPrincipal);
         if(!line.getChildren().isEmpty()) {
@@ -146,7 +194,7 @@ public class MenuView extends Stage {
             mainBox.getChildren().add(line);
         }
         this.setScene(sc);
-        this.setResizable(false);
+        this.setFullScreen(true);
         this.setTitle("Menu");
         this.show();
     }

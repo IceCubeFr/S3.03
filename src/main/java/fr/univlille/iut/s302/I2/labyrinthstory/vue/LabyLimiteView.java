@@ -86,8 +86,6 @@ public class LabyLimiteView extends Stage implements LabyrintheObserver {
         });
 
         this.conteneurPrincipal.setCenter(content);
-
-        this.setResizable(false);
         this.setFullScreen(true);
         this.setTitle("Labyrinthe");
         this.show();
