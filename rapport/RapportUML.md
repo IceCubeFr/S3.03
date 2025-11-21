@@ -19,7 +19,7 @@ ModeProgress gère la progression de l’utilisateur, notamment le chargement et
 
 La classe Utilisateur représente le profil du joueur avec ses informations personnelles et sa progression (nom, score, etapeMax).
 Elle est associée à la classe Etape par une relation de type 0..*, ce qui signifie qu’un utilisateur peut avoir plusieurs étapes liées à sa progression.
-
+S
 Chaque étape du mode progressif est identifiée par un numéro (numEtape).
 Elle contient trois challenges. Cette classe permet de regrouper les défis selon leur niveau.
 

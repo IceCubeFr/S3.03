@@ -9,12 +9,15 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class ChoisirUtilisateurView extends BorderPane {
     private ChoisirUtilisateurControleur controleur;
+    private Font font;
 
     public ChoisirUtilisateurView(){
+        font = new Font(20);
         HBox content = new HBox();
         content.setAlignment(Pos.CENTER);
         content.setSpacing(30);
@@ -25,6 +28,8 @@ public class ChoisirUtilisateurView extends BorderPane {
             CreerUtilisateurView cuv = new CreerUtilisateurView();
             CreerUtilisateurControleur cuc = new CreerUtilisateurControleur(controleur.getModele(), cuv);
         });
+        buttonNouvelUtilisateur.setFont(font);
+        buttonNouvelUtilisateur.setPrefWidth(300);
 
         Button buttonChargerUtilisateur = new Button("Charger utilisateur");
         ModeLibreView.setButtonStyle(buttonChargerUtilisateur);
@@ -33,6 +38,8 @@ public class ChoisirUtilisateurView extends BorderPane {
             ChargerUtilisateurView cuv = new ChargerUtilisateurView();
             ChargerUtilisateurControleur cuc = new ChargerUtilisateurControleur(controleur.getModele(), cuv);
         });
+        buttonChargerUtilisateur.setFont(font);
+        buttonChargerUtilisateur.setPrefWidth(300);
 
         content.getChildren().addAll(buttonNouvelUtilisateur,buttonChargerUtilisateur);
         this.setCenter(content);

@@ -10,14 +10,17 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import java.io.File;
 
 public class ChargerUtilisateurView extends BorderPane {
     private ChargerUtilisateurControleur controleur;
     private ComboBox<String> utilisateurComboBox;
+    private Font font;
 
     public ChargerUtilisateurView(){
+        font = new Font(20);
         VBox content = new VBox();
         content.setSpacing(20);
         content.setPadding(new Insets(20));
@@ -39,6 +42,7 @@ public class ChargerUtilisateurView extends BorderPane {
         for(int i=0;i<fichiers.length;i++){
             utilisateurComboBox.getItems().add(fichiers[i].replace(".laby",""));
         }
+        utilisateurComboBox.setPrefWidth(300);
 
         chargerUtilisateur.setOnAction(e -> {
             controleur.chargerUtilisateur(utilisateurComboBox.getValue());
@@ -46,6 +50,9 @@ public class ChargerUtilisateurView extends BorderPane {
             ModeProgressControleur mpc = new ModeProgressControleur(controleur.getModele(), mpv);
             controleur.getModele().add(mpv);
         });
+        chargerUtilisateur.setFont(font);
+        chargerUtilisateur.setPrefWidth(300);
+        chargerUtilisateur.setPrefHeight(50);
 
         content.getChildren().addAll(utilisateurComboBox,chargerUtilisateur);
         this.setCenter(content);
