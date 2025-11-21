@@ -27,18 +27,198 @@ Mathéo a, lui aussi beaucoup travaillé pendant le jalon 1 principalement et un
 Sulivan s'était occupé des tests, de la documentation et de plusieurs fonctions bonus avec Florian. \
 Sacha s'est occupé des différents rapports, a créé les différents algorithmes de génération de labyrinthe (aléatoire et parfait) et a implémenté une pile et une file.
 
+\newpage
+
 ## Structures de données pour les labyrinthes
 
 Pour le labyrinthe, on l'a représenté par un tableau à double dimension composé de Cellule. \
 Les Cellules sont définis par leurs coordonnées (x et y des entiers) et par un boolean Mur (pour savoir si elles sont ou non des murs). \
 Pour les labyrinthes aléatoires, on a utilisé une file appelée chemin qui crée un chemin entre une entrée fixe et une sortie aléatoire, ensuite, on choisit au hasard des murs dans le labyrinthe qui ne sont pas dans le chemin.
 Pour les labyrinthes parfaits, on utilise une pile aussi appelée chemin, qui va parcourir un labyrinthe en profondeur et enlever les murs entre deux cellules non murs jusqu'à atteindre la sortie. \
+Le labyrinthe à plusieurs attributs :
+- labyrinthe : un tableau à deux dimensions de Celulle
+- height : un entier représentant la longueur du labyrinthe
+- width : un entier représentant la largeur du labyrinthe
+- canSeeAll : un boolean pour savoir si le joueur a une vue restreinte
+- posX : un entier pour la coordonnée x d'un joueur sur la vertical
+- posY : un entier pour la coordonnée Y d'un joueur sur l'horizontal
+- minChemin : la taille minimale d'un chemin de l'entrée à la sortie d'un labyrinthe
+- maxChemin : la taille maximale d'un chemin de l'entrée à la sortie d'un labyrinthe
+- chemin : une file de cellule de l'entrée à la sortie
+- entree : la cellule qui sert d'entrée
+- sortie : la cellule qui sert de sortie
+- observateurs : une ArrayList des observateurs de Labyrinthe
+- top, bottom, left, right : des KeyCode pour qu'un joueur puisse se déplacer avec le clavier
+- gm : le mode de jeu du joueur
+- etape : un entier de l'étape choisit par le joueur
+- challenge : un entier qui détermine le challenge choisit par le joueur
+- MAX_HEIGHT : un entier final pour la longueur maximale d'un labyrinthe
+- MAX_WIDTH : un entier final pour la largeur maximale d'un labyrinthe
+
+\newpage
 
 ## Algorithme de génération
 
+#### Labyrinthes aléatoires
 
+Pour la génération de labyrinthes aléatoires on utilise 5 méthodes :
+- cheminAlea(Labyrinthe l, Cellule entree)
+- entreeSortie(Labyrinthe laby)
+- getNbCellFree(Labyrinthe l)
+- isCellNotAWall(int x, int y, Labyrinthe l)
+- generate(double pourcentage, int height, int width, boolean canSeeAll, GameMode gm, int etape, int challenge, ArrayList<LabyrintheObserver> obs)
 
+Et un classe File faites maison appelée UneFile qui a 13 méthodes sans compter le constructeur :
+- int next(int idx) : une méthode qui renvoit le prochain indice de la file
+- isEmpty() : pour savoir si la file est vide
+- isFull () : pour savoir si la file est pleine
+- add(E elt) : qui ajoute un élément dans la liste
+- remove() : qui retire le premier élément dans la file et le renvoie
+- sommet() : qui renvoie le dernier élément dans la file
+- getSize() : qui retourne la taille
+- getContenu : qui retourne un tableau d'éléments
+- getMAX() : qui renvoie la taille maximale de la file
+- getQueue() : qui renvoie l'indice de la queue (prochain retrait)
+- getTete() : qui renvoie l'indice de la tête (prochain ajout)
+- contains(E obj) : qui renvoie un boolean si un objet est dans la file
+- getElt(int idx) : qui renvoie l'élément à l'indice idx de la file
 
+Parmis les méthodes utilisées pour la génération aléatoire de il y a :
+
+##### boolean isCellNotAWall(int x, int y, Labyrinthe l)
+>Retourner si la cellule (x, y) de l est nulle ou si la cellule (x, y) du labyrinthe n'est pas nulle 
+> ou si la cellule (x, y) de l est un mur
+
+La méthode isCellNotAWall renvoie si la cellule aux coordnonnées x et y du labyrinthe l est un mur ou non
+
+##### int getNbCellFree(Labyrinthe l)
+>Soit un entier free <- 0 \
+> Pour i allant de 0 à longueur de l
+>  &nbsp; &nbsp; &nbsp; &nbsp; Pour j allant de 0 à largeur de l
+>  &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Si la cellule (i, j) de l est nulle ou si la cellule (i, j) est Mur et chemin de l contient cellule(i, j) \
+>  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; free <- free + 1 \
+> Retourner free \
+
+La méthode getNbCellFree renvoie le nombre de cases libres
+
+##### void cheminAlea(Labyrinthe l, Cellule entree)
+>créer une file chemin de taille max = labyrinthe.maxchemin \
+>labyrinthe.chemin <- chemin \
+>ajouter entree à chemin \
+>c <- entree \
+>labyrinthecells <- labyrinthe.grilledecellules \
+>tant que c != sortie ou taille(chemin) < labyrinthe.maxchemin \
+> &nbsp; &nbsp; &nbsp; &nbsp; alea <- nombre aléatoire entre 0 et 3 \
+> &nbsp; &nbsp; &nbsp; &nbsp; si alea = 0 et c.x < labyrinthe.hauteur - 1 alors \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; nouvelle cellule c <- (c.x + 1, c.y) \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; mettre c dans labyrinthecells \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ajouter c à chemin \
+> &nbsp; &nbsp; &nbsp; &nbsp; sinon si alea = 1 et c.y < labyrinthe.largeur - 1 alors \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; nouvelle cellule c <- (c.x, c.y + 1) \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; mettre c dans labyrinthecells \
+>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ajouter c à chemin \
+>&nbsp; &nbsp; &nbsp; &nbsp; sinon si alea = 2 et c.x > 0 alors \
+>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; nouvelle cellule c <- (c.x - 1, c.y) \
+>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; mettre c dans labyrinthecells \
+>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ajouter c à chemin \
+>&nbsp; &nbsp; &nbsp; &nbsp; sinon si alea = 3 et c.y > 0 alors \
+>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; nouvelle cellule c <- (c.x, c.y - 1) \
+>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; mettre c dans labyrinthecells \
+>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ajouter c à chemin \
+>&nbsp; &nbsp; &nbsp; &nbsp; fin si \
+>&nbsp; &nbsp; &nbsp; &nbsp; si c = labyrinthe.sortie et taille(chemin) < labyrinthe.minchemin alors \
+>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; retirer le dernier élément de chemin \
+>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; c <- dernier élément restant dans chemin \
+>&nbsp; &nbsp; &nbsp; &nbsp; fin si \
+>fin tant que \
+>si taille(chemin) = labyrinthe.maxchemin alors \
+>&nbsp; &nbsp; &nbsp; &nbsp; labyrinthe.sortie <- dernier élément de chemin \
+> fin si \
+
+la méthode chemin aléa crée un chemin aléatoire en l'entrée et la sortie
+
+##### void entreeSortie(Labyrinthe laby)
+> labyrinthecells <- laby.getlabyrinthe() \
+> laby.entree <- nouvelle cellule(2, 0, faux) \
+> laby.posx <- 2 \
+> laby.posy <- 0 \
+> laby.labyrinthe[2][0] <- laby.entree \
+> alea <- nombre aléatoire entre 0 et 1 \
+> si alea = 0 alors \
+> &nbsp; &nbsp; &nbsp; &nbsp; sort <- nombre aléatoire entre 0 et laby.hauteur - 1 \
+> &nbsp; &nbsp; &nbsp; &nbsp; laby.sortie <- nouvelle cellule(sort, laby.largeur - 1, faux) \
+> &nbsp; &nbsp; &nbsp; &nbsp; laby.labyrinthe[sort][laby.largeur - 1] <- laby.sortie \
+> sinon \
+> &nbsp; &nbsp; &nbsp; &nbsp; sort <- nombre aléatoire entre 0 et laby.largeur - 1 \
+> &nbsp; &nbsp; &nbsp; &nbsp; laby.sortie <- nouvelle cellule(laby.hauteur - 1, sort, faux) \
+> &nbsp; &nbsp; &nbsp; &nbsp; labyrinthecells[laby.hauteur - 1][sort] <- laby.sortie \
+> fin si \
+
+La méthode entreeSortie initialise une entré fixe et une sortie aléatoire
+
+##### Labyrinthe generate(double pourcentage, int height, int width, boolean canSeeAll, GameMode gm, int etape, int challenge, ArrayList<LabyrintheObserver> obs)
+>laby <- nouveau labyrinthe(height, width, canSeeAll, gm, etape, challenge, obs) \
+>laby.labyrinthe <- tableau de cellules[height][width] \
+> entreeSortie(laby) \
+> cheminAlea(laby, laby.entree) \
+> laby.pourcentage <- entier(pourcentage * 100) \
+> limite <- min( entier(pourcentage * (width * height)), nb_cellules_libres(laby) ) \
+> nbwalls <- 0 \
+> chemin <- laby.chemin \
+> x <- 0 \
+> y <- 0 \
+> tant que nbwalls < limite \
+> &nbsp; &nbsp; &nbsp; &nbsp; si cellule (x, y) n’est pas dans chemin alors \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; si tirage_aleatoire(0,1) = 1 et cellule_peut_etre_mur(x, y, laby) alors \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; laby.labyrinthe[x][y] <- nouvelle cellule(x, y, mur = vrai) \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; nbwalls <- nbwalls + 1 \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; fin si \
+> &nbsp; &nbsp; &nbsp; &nbsp; fin si \
+> &nbsp; &nbsp; &nbsp; &nbsp; y <- y + 1 \
+> &nbsp; &nbsp; &nbsp; &nbsp; si y = width alors _
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; y <- 0 \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; x <- x + 1 \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; si x = height alors \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; x <- 0 \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; fin si \
+> &nbsp; &nbsp; &nbsp; &nbsp; fin si \
+> fin tant que \
+> pour h allant de 0 à height - 1 \
+> &nbsp; &nbsp; &nbsp; &nbsp; pour l allant de 0 à width - 1 \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; si laby.labyrinthe[h][l] = null alors \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;laby.labyrinthe[h][l] <- nouvelle cellule(h, l, mur = faux) \
+> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; fin si \
+> &nbsp; &nbsp; &nbsp; &nbsp; fin pour \
+> fin pour \
+> notifyObserversLabyrinthe(laby) \
+> notifyObservateursDeplacement(laby) \
+> retourner laby \
+
+Pour le Labyrinthe aléatoire on initialise dans un labyrinthe vide, une entrée fixe et un sortie aléatoire avec la méthode entreeSortie. \
+Puis, avec la méthode cheminAlea on crée un chemin aléatoire entre l'entrée et la sortie, puis dans generate, on place des murs au hasard en respectant une limite imposée par le pourcentage.
+Et on retourne le labyrinthe avec les murs placés dans le labyrinthe.
 
 \newpage
+
+#### Labyrinthes parfait
+
+Pour la génération de labyrinthes parfaits, on utilise 6 méthodes :
+- init(Labyrinthe laby)
+- generate(double pourcentage, int height, int width, boolean canSeeAll, GameMode gm, int etape, int challenge, ArrayList<LabyrintheObserver> obs)
+- parcours(Labyrinthe laby, int limite)
+- estBordure(Labyrinthe laby, Cellule cell)
+- listeVoisins(Cellule cellule, Labyrinthe laby, ArrayList<Cellule> parcouru)
+- getMur(Cellule cell1, Cellule cell2, Labyrinthe laby)
+
+Et un Pile faites maison appelée uneFile qui contient 8 méthodes sans compter le constructeur:
+
+- isFull() : Une méthode qui retourne un boolean si la pile est pleine ou non
+- push(E elt) : Une méthode qui rajoute un élément dans la pile
+- isEmpty() : Une méthode qui retourne un boolean si la pile est vide ou non
+- remove() : Une méthode qui supprime et retourne le dernier élément de la pile
+- peek(): Une méthode qui retourne le dernier élément de la pile
+- getContenu : Une méthode qui retourne le tableau d'éléments de la pile
+- getSommet() : Une méthode qui retourne l'indice du sommet
+- getMAX() : Une méthode qui retourne la taille maximale de la pile
+
 
