@@ -1,5 +1,7 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -8,48 +10,45 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
-import static java.lang.Thread.sleep;
+import javafx.util.Duration;
 
 public class WinOrLooseView extends Stage {
 
     private final BorderPane conteneurPrincipal;
-    public WinOrLooseView(boolean isWin, int timeRemaining){
+    public WinOrLooseView(boolean isLoose, int timeRemaining){
         conteneurPrincipal = new BorderPane();
-        HBox header = MenuView.getHeader(this);
-        conteneurPrincipal.setTop(header);
 
         VBox content = new VBox();
         content.setAlignment(Pos.TOP_CENTER);
         content.setSpacing(20);
-        content.setPadding(new Insets(20));
+        content.setPadding(MenuView.BIGGER_PADDING);
 
         Label title;
-        if(isWin){
-            title=new Label("Victoire !");
-        }else{
+        if(isLoose){
             title=new Label("Défaite...");
+        }else{
+            title=new Label("Victoire !");
         }
-        title.setFont(new Font(20));
+        title.setFont(MenuView.TITLE_FONT);
 
         HBox containWinLoose = new HBox();
         containWinLoose.setAlignment(Pos.CENTER);
         containWinLoose.setSpacing(20);
-        Label winLoose =new Label(isWin ? "tu as gagné.e avec " + timeRemaining + " restants !!!" : "tu as perdu ... réesaye !") ;
+        Label winLoose =new Label(isLoose ?   "tu as perdu ... réesaye !" : "tu as gagné.e avec " + timeRemaining + " secondes restants !!!") ;
 
-        containWinLoose.getChildren().add(winLoose);
-        try {
-            sleep(3000);
-        }catch (Exception e ){
-            e = new Exception();
-            System.out.println(e.getMessage());
-        }
-        this.setScene(new Scene(conteneurPrincipal));
-        this.setFullScreen(true);
-        this.setResizable(false);
+        containWinLoose.getChildren().addAll(winLoose);
+        content.getChildren().addAll(title, containWinLoose);
+        content.setAlignment(Pos.CENTER);
+        conteneurPrincipal.setCenter(content);
+
+        this.setScene(new Scene(conteneurPrincipal, 600, 500));
         this.setTitle("MAIS NAN");
         this.show();
-
-        this.close();
+        Timeline temps = new Timeline(new KeyFrame(Duration.seconds(3), event -> {
+            this.close();
+        }));
+        temps.setCycleCount(1);
+        temps.play();
     }
 
 }

@@ -37,24 +37,30 @@ public class ModeLimiteTimeView extends Stage{
         VBox content = new VBox();
         content.setAlignment(Pos.TOP_CENTER);
         content.setSpacing(15);
-        content.setPadding(new Insets(20));
+        content.setPadding(MenuView.BIGGER_PADDING);
 
         Label title = new Label("Mode Limite de Temps");
-        title.setFont(new Font(20));
+        title.setFont(MenuView.TITLE_FONT);
 
 
         // Difficulté
-        HBox diffBox = new HBox();
+        VBox diffBox = new VBox();
         diffBox.setAlignment(Pos.CENTER);
         diffBox.setSpacing(10);
-        Label diffLabel = new Label("Difficulté : ");
+        Label diffLabel = new Label("Difficulté");
+        diffLabel.setFont(MenuView.DESCRIPTION_FONT);
         difficulteCombo = new ComboBox<>();
         difficulteCombo.getItems().addAll("Facile", "Moyen", "Difficile");
         difficulteCombo.setValue("Facile");
+        difficulteCombo.setPadding(MenuView.DEFAULT_PADDING);
+        difficulteCombo.setMinWidth(300);
+        ModeLibreView.setButtonStyle(difficulteCombo);
         diffBox.getChildren().addAll(diffLabel, difficulteCombo);
 
         // Bouton créer labyrinthe
         Button creerButton = new Button("Créer Labyrinthe");
+        ModeLibreView.setButtonStyle(creerButton);
+        creerButton.setPadding(MenuView.BIGGER_PADDING);
         creerButton.setOnAction(e -> {
             if (controleur == null) return;
 
@@ -69,20 +75,15 @@ public class ModeLimiteTimeView extends Stage{
             this.close();
             MenuView.INSTANCE.close();
         });
-
-        // GridPane labyrinthe
-        dessin = new GridPane();
-        dessin.setAlignment(Pos.CENTER);
-
-        content.getChildren().addAll(title, diffBox, creerButton, dessin);
+        content.setAlignment(Pos.CENTER);
+        content.getChildren().addAll(title, diffBox, creerButton);
         conteneurPrincipal.setCenter(content);
 
-        this.setScene(new Scene(conteneurPrincipal, 800, 600));
+        this.setScene(new Scene(conteneurPrincipal, 800, 400));
         this.setResizable(false);
         this.setTitle("Mode Limite de Temps");
         this.show();
     }
-
     public void setControleur(ModeLimiteTimeControleur c) {
         this.controleur =  c;
     }

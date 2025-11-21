@@ -3,6 +3,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyView;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.LabyrintheObserver;
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.WinOrLooseView;
 
 import java.util.ArrayList;
 
@@ -23,7 +24,6 @@ public class ModeLimiteTime implements GameMode {
 
     // Temps
     private int tempsLimite;
-    private int tempsRestant;
     private boolean tempsEcoule = false;
 
     public ModeLimiteTime() {
@@ -33,7 +33,6 @@ public class ModeLimiteTime implements GameMode {
     public void setDifficulty(DifficultyStrategy difficulty) {
         this.difficulty = difficulty;
         this.tempsLimite = difficulty.getTempsLimite();
-        this.tempsRestant = tempsLimite;
     }
 
     public void creerLabyrinthe() {
@@ -43,7 +42,6 @@ public class ModeLimiteTime implements GameMode {
     public void creerLabyrinthe(int h, int w, LabyGen generator) {
         this.h = h;
         this.w = h;
-        this.tempsRestant = tempsLimite;
 
         this.labyrinthe = generator.generate(
                 this.p,
@@ -63,14 +61,8 @@ public class ModeLimiteTime implements GameMode {
 
     @Override
     public void finExec(int score, int etape, int challenge) {
-
-        if (score == 0) {
-            tempsEcoule = true;
-            System.out.println("Le temps est écoulé !");
-        } else {
-            tempsEcoule = false;
-            System.out.println("Labyrinthe terminé avant la fin du temps !");
-        }
+        tempsEcoule = score == 0;
+        WinOrLooseView wol = new WinOrLooseView(tempsEcoule, score);
         LabyParfait lp = new LabyParfait();
 
         this.labyrinthe = lp.generate(
@@ -86,8 +78,6 @@ public class ModeLimiteTime implements GameMode {
 
         labyControleur.setModele(this.labyrinthe);
         labyControleur.paintLaby();
-
-        this.tempsRestant = tempsLimite;
     }
 
     @Override
@@ -106,8 +96,6 @@ public class ModeLimiteTime implements GameMode {
             finExec(0, 0, 0);
         }
     }
-
-    public int getTempsRestant()   { return tempsRestant; }
     public int getTempsLimite()    { return tempsLimite; }
     public boolean isTempsEcoule() { return tempsEcoule; }
 
