@@ -58,21 +58,19 @@ public class ModeLimiteTime implements GameMode {
 
         labyView = new LabyView();
         labyrinthe.add(labyView);
-
         labyControleur = new LabyrintheControleur(labyrinthe, labyView);
     }
 
     @Override
     public void finExec(int score, int etape, int challenge) {
 
-        if (tempsRestant <= 0) {
+        if (score == 0) {
             tempsEcoule = true;
             System.out.println("Le temps est écoulé !");
         } else {
             tempsEcoule = false;
             System.out.println("Labyrinthe terminé avant la fin du temps !");
         }
-
         RandomGen rg = new RandomGen();
 
         this.labyrinthe = rg.generate(
@@ -102,13 +100,15 @@ public class ModeLimiteTime implements GameMode {
         return "Limited Time";
     }
 
-    public void tick() {
-        if (tempsRestant > 0) {
-            tempsRestant--;
-        }
-        if (tempsRestant == 0) {
+    @Override
+    public void tick(int time) {
+        if (time == 0) {
             finExec(0, 0, 0);
         }
+    }
+
+    public void tick() {
+
     }
     public int getTempsRestant()   { return tempsRestant; }
     public int getTempsLimite()    { return tempsLimite; }

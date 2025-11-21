@@ -32,6 +32,8 @@ public class ModeProgress implements GameMode {
 
     private LabyrintheControleur labyControleur;
 
+    private int time;
+
 
     /**
      * Constructeur du mode progression.
@@ -44,6 +46,7 @@ public class ModeProgress implements GameMode {
         if (!dossier.exists()) {
             boolean ok = dossier.mkdirs();
         }
+        this.time = 0;
     }
 
     public ModeProgress(Utilisateur u){
@@ -227,6 +230,11 @@ public class ModeProgress implements GameMode {
     @Override
     public String getName() {
         return "Mode Progress";
+    }
+
+    @Override
+    public void tick(int time) {
+        this.time = time;
     }
 
     /** Le contrôleur associé au labyrinthe. */

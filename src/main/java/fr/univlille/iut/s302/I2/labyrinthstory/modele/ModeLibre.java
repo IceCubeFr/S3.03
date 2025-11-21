@@ -20,6 +20,7 @@ public class ModeLibre implements GameMode {
     private int h;
     private int w;
     private double p;
+    private int time;
 
     public void creerLabyrinthe() {
         creerLabyrinthe(15, 10, 0.5, new RandomGen());
@@ -29,6 +30,7 @@ public class ModeLibre implements GameMode {
         this.h = h;
         this.w = w;
         this.p = p;
+        this.time = 0;
         this.generator = generator;
         this.labyrinthe = generator.generate(this.p, this.h, this.w, true, this, -1, 0, new ArrayList<LabyrintheObserver>());
     }
@@ -92,6 +94,11 @@ public class ModeLibre implements GameMode {
     @Override
     public String getName() {
         return "Mode Libre";
+    }
+
+    @Override
+    public void tick(int time) {
+        this.time = time;
     }
 
 

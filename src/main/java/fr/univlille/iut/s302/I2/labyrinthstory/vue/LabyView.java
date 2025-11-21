@@ -47,11 +47,14 @@ public class LabyView extends Stage implements  LabyrintheObserver {
     private Label desc = new Label();
 
     public LabyView() {
+        this(false, 0);
+    }
+
+    public LabyView(boolean isTimeLimited, int startTime) {
         conteneurPrincipal = new BorderPane();
         Scene sc = new Scene(conteneurPrincipal,0,0);
         this.setScene(sc);
         setBinds();
-        timer = 0;
         AudioPlayer transition = new AudioPlayer("src/main/resources/sound/Effects/bubble-transition.mp3");
         transition.play();
 
@@ -66,9 +69,14 @@ public class LabyView extends Stage implements  LabyrintheObserver {
         HBox level = new HBox();
         desc.setPadding(new Insets(30));
         timeText = new Label("Temps: 0s");
+        timer = startTime;
         timeline = new Timeline(
                 new KeyFrame(Duration.seconds(1), event -> {
-                    timer++;
+                    if(isTimeLimited) {
+                        timer--;
+                    } else {
+                        timer++;
+                    }
                     timeText.setText("Temps: " + timer + "s");
                 })
         );

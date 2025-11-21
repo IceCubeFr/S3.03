@@ -21,4 +21,6 @@ public interface GameMode {
      * @return Nom du mode de jeu
      */
     public String getName();
+
+    public void tick(int time);
 }
