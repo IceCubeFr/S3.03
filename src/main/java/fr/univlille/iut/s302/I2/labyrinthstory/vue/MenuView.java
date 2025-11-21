@@ -118,8 +118,10 @@ public class MenuView extends Stage {
             }
             if(!INSTANCE.isShowing()) {
                 stg.close();
+                INSTANCE.showMenu();
+            } else {
+                INSTANCE.conteneurPrincipal.setCenter(mainBox);
             }
-            INSTANCE.conteneurPrincipal.setCenter(mainBox);
         });
         homeBox.setAlignment(Pos.CENTER);
         homeBox.setPadding(new Insets(10));

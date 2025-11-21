@@ -77,6 +77,10 @@ public class LabyView extends Stage implements  LabyrintheObserver {
                     } else {
                         timer++;
                     }
+                    if(timer < 0) {
+                        timer = startTime;
+                    }
+                    controleur.tick(timer);
                     timeText.setText("Temps: " + timer + "s");
                 })
         );
@@ -195,7 +199,6 @@ public class LabyView extends Stage implements  LabyrintheObserver {
 
     @Override
     public void updateDeplacement(Labyrinthe l) {
-        System.out.println("Je suis là");
         int xVariation = l.getPosX() - posX;
         int yVariation = l.getPosY() - posY;
         posX = l.getPosX();

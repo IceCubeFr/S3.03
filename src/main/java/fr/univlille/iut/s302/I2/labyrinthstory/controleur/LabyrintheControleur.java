@@ -52,4 +52,6 @@ public class LabyrintheControleur {
         modele.setPosX(entree.getX());
         modele.setPosY(entree.getY());
     }
+
+    public void tick(int time) {modele.tick(time);}
 }

@@ -210,4 +210,8 @@ public class Labyrinthe implements SettingsObserver {
             d.updateBinds();
         }
     }
+
+    public void tick(int time) {
+        gm.tick(time);
+    }
 }

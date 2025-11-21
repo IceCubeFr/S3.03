@@ -22,7 +22,7 @@ public class ModeLimiteTimeControleur {
         modele.setDifficulty(strategy);
     }
 
-    public void tick() {
-        modele.tick();
+    public void creerLabyrinthe() {
+        this.modele.creerLabyrinthe();
     }
 }

@@ -12,11 +12,11 @@ public class ModeLimiteTime implements GameMode {
     private LabyView labyView;
     private LabyrintheControleur labyControleur;
 
-    private int h = 15;
-    private int w = 10;
+    private int h = 20;
+    private int w = 20;
 
     // Labyrinthe parfait → p ignorée mais conservée pour compatibilité
-    private final double p = 0.0;
+    private final double p = 0.5;
 
     // Difficulté (STRATEGY)
     public DifficultyStrategy difficulty;
@@ -37,12 +37,12 @@ public class ModeLimiteTime implements GameMode {
     }
 
     public void creerLabyrinthe() {
-        creerLabyrinthe(h, w, new RandomGen());
+        creerLabyrinthe(h, w, new LabyParfait());
     }
 
     public void creerLabyrinthe(int h, int w, LabyGen generator) {
         this.h = h;
-        this.w = w;
+        this.w = h;
         this.tempsRestant = tempsLimite;
 
         this.labyrinthe = generator.generate(
@@ -56,7 +56,7 @@ public class ModeLimiteTime implements GameMode {
                 new ArrayList<LabyrintheObserver>()
         );
 
-        labyView = new LabyView();
+        labyView = new LabyView(true, this.getTempsLimite());
         labyrinthe.add(labyView);
         labyControleur = new LabyrintheControleur(labyrinthe, labyView);
     }
@@ -71,9 +71,9 @@ public class ModeLimiteTime implements GameMode {
             tempsEcoule = false;
             System.out.println("Labyrinthe terminé avant la fin du temps !");
         }
-        RandomGen rg = new RandomGen();
+        LabyParfait lp = new LabyParfait();
 
-        this.labyrinthe = rg.generate(
+        this.labyrinthe = lp.generate(
                 this.p,
                 this.h,
                 this.w,
@@ -102,14 +102,11 @@ public class ModeLimiteTime implements GameMode {
 
     @Override
     public void tick(int time) {
-        if (time == 0) {
+        if (time <= 0) {
             finExec(0, 0, 0);
         }
     }
 
-    public void tick() {
-
-    }
     public int getTempsRestant()   { return tempsRestant; }
     public int getTempsLimite()    { return tempsLimite; }
     public boolean isTempsEcoule() { return tempsEcoule; }

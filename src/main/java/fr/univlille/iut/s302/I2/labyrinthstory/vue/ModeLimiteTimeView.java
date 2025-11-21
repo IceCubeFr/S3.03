@@ -69,6 +69,9 @@ public class ModeLimiteTimeView extends Stage{
                 case "Moyen" -> controleur.appliquerDifficulte(DifficultyStrategies.MOYEN());
                 case "Difficile" -> controleur.appliquerDifficulte(DifficultyStrategies.DIFFICILE());
             }
+            controleur.creerLabyrinthe();
+            this.close();
+            MenuView.INSTANCE.close();
         });
 
         // GridPane labyrinthe
