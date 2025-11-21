@@ -1,9 +1,18 @@
 package fr.univlille.iut.s302.I2.labyrinthstory;
 
 
-import fr.univlille.iut.s302.I2.labyrinthstory.controleur.*;
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.gamemodes.modeLibre.ModeLibreControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.gamemodes.modeLimiteTime.ModeLimiteTimeControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.menuprincipal.MenuControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.utilisateurManager.ChoisirUtilisateurControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.*;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.gamemodes.modeLibre.ModeLibre;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.gamemodes.modeLimiteTime.ModeLimiteTime;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.gamemodes.modeProgress.ModeProgress;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.*;
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.gamemodes.modeLibre.ModeLibreView;
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.gamemodes.modeLimiteTime.ModeLimiteTimeView;
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.utilisateurManager.ChoisirUtilisateurView;
 import javafx.stage.Stage;
 import javafx.application.Application;
 

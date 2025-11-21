@@ -1,14 +1,10 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
-import com.sun.javafx.sg.prism.MediaFrameTracker;
-import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ChoisirUtilisateurControleur;
-import fr.univlille.iut.s302.I2.labyrinthstory.controleur.MenuControleur;
-import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLibreControleur;
-import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeProgressControleur;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.AudioPlayer;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.GameMode;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeLibre;
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.ModeProgress;
+import fr.univlille.iut.s302.I2.labyrinthstory.controleur.menuprincipal.MenuControleur;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.musics.AudioPlayer;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.gamemodes.GameMode;
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.gamemodes.modeLibre.ModeLibreView;
+import fr.univlille.iut.s302.I2.labyrinthstory.vue.settings.SettingsView;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -19,23 +15,17 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.PixelReader;
 import javafx.scene.layout.*;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
-import javafx.scene.media.MediaView;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 public class MenuView extends Stage {
     private MenuControleur controleur;
     public static final String HOME_PATH = "file:src/main/resources/img/home.png";
     public static final String SETTING_PATH = "file:src/main/resources/img/settings.png";
-    protected BorderPane conteneurPrincipal;
+    public BorderPane conteneurPrincipal;
     protected static VBox mainBox;
     private final static int BUTTON_SIZE = 350;
     private final static int QUIT_BUTTON_WIDTH = 40;

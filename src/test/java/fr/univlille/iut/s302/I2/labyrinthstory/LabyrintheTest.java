@@ -1,12 +1,14 @@
 package fr.univlille.iut.s302.I2.labyrinthstory;
 
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.*;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.gamemodes.modeLibre.ModeLibre;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.labyrintheDisplay.Cellule;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.labyrintheDisplay.Labyrinthe;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.utilisateurManager.Utilisateur;
 import org.junit.jupiter.api.*;
 
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Test.*;
 
 /**
  * Tests unitaires pour la classe Labyrinthe.

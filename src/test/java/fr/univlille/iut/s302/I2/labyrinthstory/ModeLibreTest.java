@@ -2,13 +2,9 @@ package fr.univlille.iut.s302.I2.labyrinthstory;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.concurrent.CountDownLatch;
-
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.gamemodes.modeLibre.ModeLibre;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.labyrintheDisplay.Labyrinthe;
 import org.junit.jupiter.api.*;
-
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.*;
-import javafx.application.Platform;
-import javafx.embed.swing.JFXPanel;
 
 /**
  * Tests unitaires de la classe ModeLibre.

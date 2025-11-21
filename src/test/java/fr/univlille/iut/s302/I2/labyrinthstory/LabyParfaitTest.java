@@ -1,7 +1,8 @@
 package fr.univlille.iut.s302.I2.labyrinthstory;
 
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.*;
-
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.labyrintheDisplay.Cellule;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.labyrintheDisplay.Labyrinthe;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.labyrintheGeneration.LabyParfait;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;

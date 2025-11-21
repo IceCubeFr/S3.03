@@ -6,7 +6,7 @@ import java.util.NoSuchElementException;
 
 import org.junit.jupiter.api.*;
 
-import fr.univlille.iut.s302.I2.labyrinthstory.modele.UneFile;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.labyrintheGeneration.UneFile;
 
 /**
  * Classe de test unitaire pour la classe UneFile.

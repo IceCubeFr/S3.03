@@ -1,5 +1,7 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.modele;
 
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.gamemodes.GameMode;
+
 import java.util.*;
 
 public class Menu {
