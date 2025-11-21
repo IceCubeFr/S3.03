@@ -126,8 +126,13 @@ public class ModeProgress implements GameMode {
      * @param e mode d'affichage (3 = restreint, autre = normal)
      */
     public void creerLabyrinthe(int h, int w, double p, int e, int challenge, boolean restreintView){
-        RandomGen rg = new RandomGen();
-        setLabyrinthe(rg.generate(p, h, w, true, this, e, challenge, new ArrayList<LabyrintheObserver>()));
+        LabyGen lg;
+        if(e >= 3){
+            lg = new LabyParfait();
+        }else{
+            lg = new RandomGen();
+        }
+        setLabyrinthe(lg.generate(p, h, w, true, this, e, challenge, new ArrayList<LabyrintheObserver>()));
         if(e == 5){
             setLabyView(new LabyRestreintLimiteView(3-challenge));
         }else if(e == 4){
