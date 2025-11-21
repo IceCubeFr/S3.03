@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
@@ -27,6 +28,7 @@ public class ModeProgressView extends BorderPane implements ModeProgressObserver
     private Label difficileLabel;
 
     private int etapeSelected = 1;
+    private Font font;
 
     public static void setSelectedButtonStyle(Button b) {
         b.setStyle("-fx-border-width: 0;" +
@@ -43,7 +45,7 @@ public class ModeProgressView extends BorderPane implements ModeProgressObserver
 
     private void setDifficultyStyle(HBox diff) {
         diff.setPadding(new Insets(10, 20, 10, 20));
-        diff.setSpacing(10);
+        diff.setSpacing(30.0);
         diff.setAlignment(Pos.CENTER_LEFT);
     }
 
@@ -52,7 +54,7 @@ public class ModeProgressView extends BorderPane implements ModeProgressObserver
             AudioPlayer player =  new AudioPlayer("src/main/resources/sound/Menu");
             player.playLoop();
         }
-
+        font = new Font(20);
         this.etapeSelected = 0;
         pseudoLabel = new Label("Bienvenue N/A !");
         pseudoLabel.setPadding(new Insets(10));
@@ -63,7 +65,10 @@ public class ModeProgressView extends BorderPane implements ModeProgressObserver
         VBox content = new VBox();
         content.setAlignment(Pos.TOP_CENTER);
         HBox facileHbox = new HBox();
+        Label facileLabelMS = new Label("Meilleur score : ");
+        facileLabelMS.setFont(font);
         facileLabel = new Label("--");
+        facileLabel.setFont(font);
         Button buttonFacile = new Button("Facile");
         buttonFacile.setOnAction(e ->{
             controleur.creerLabyrinth(Math.min(10*etapeSelected, Labyrinthe.MAX_WIDTH),Math.min(10*etapeSelected, Labyrinthe.MAX_HEIGHT), Difficulty.EASY.pourcentage,etapeSelected-1,0, this.etapeSelected == 3 || this.etapeSelected == 6);
@@ -71,28 +76,41 @@ public class ModeProgressView extends BorderPane implements ModeProgressObserver
         });
         ModeLibreView.setButtonStyle(buttonFacile);
         buttonFacile.setPadding(new Insets(20));
-        buttonFacile.setMinWidth(100);
-        facileHbox.getChildren().addAll(buttonFacile,new Label("Meilleur score : "),facileLabel);
+        buttonFacile.setPrefWidth(200);
+        buttonFacile.setFont(font);
+        Region facileRegion = new Region();
+        facileRegion.setPrefWidth(300);
+        facileHbox.getChildren().addAll(facileRegion,buttonFacile,facileLabelMS,facileLabel);
         setDifficultyStyle(facileHbox);
 
         HBox moyenHbox = new HBox();
         moyenLabel = new Label("--");
+        moyenLabel.setFont(font);
+        Label moyenLabelMS = new Label("Meilleur score : ");
+        moyenLabelMS.setFont(font);
         Button buttonMoyen = new Button("Moyen");
         buttonMoyen.setPadding(new Insets(20));
-        buttonMoyen.setMinWidth(100);
+        buttonMoyen.setPrefWidth(200);
+        buttonMoyen.setFont(font);
         buttonMoyen.setOnAction(e ->{
             controleur.creerLabyrinth(Math.min(10*etapeSelected, Labyrinthe.MAX_WIDTH),Math.min(10*etapeSelected, Labyrinthe.MAX_HEIGHT), Difficulty.MEDIUM.pourcentage,etapeSelected-1, 1, this.etapeSelected == 3 || this.etapeSelected == 6);
             launchLevel();
         });
         ModeLibreView.setButtonStyle(buttonMoyen);
-        moyenHbox.getChildren().addAll(buttonMoyen,new Label("Meilleur score : "),moyenLabel);
+        Region moyenRegion = new Region();
+        moyenRegion.setPrefWidth(300);
+        moyenHbox.getChildren().addAll(moyenRegion,buttonMoyen,moyenLabelMS,moyenLabel);
         setDifficultyStyle(moyenHbox);
 
         HBox difficileHbox = new HBox();
         difficileLabel = new Label("--");
+        difficileLabel.setFont(font);
+        Label dificilLabelMS = new Label("Meilleur score : ");
+        dificilLabelMS.setFont(font);
         Button buttonDifficile = new Button("Difficile");
         buttonDifficile.setPadding(new Insets(20));
-        buttonDifficile.setMinWidth(100);
+        buttonDifficile.setPrefWidth(200);
+        buttonDifficile.setFont(font);
         ModeLibreView.setButtonStyle(buttonDifficile);
         buttonDifficile.setOnAction(e ->{
             controleur.creerLabyrinth(Math.min(10*etapeSelected, Labyrinthe.MAX_WIDTH),Math.min(10*etapeSelected, Labyrinthe.MAX_HEIGHT), Difficulty.HARD.pourcentage,etapeSelected-1, 2, this.etapeSelected == 3 || this.etapeSelected == 6);
@@ -103,10 +121,14 @@ public class ModeProgressView extends BorderPane implements ModeProgressObserver
         etapesHbox.setSpacing(20);
         etapesHbox.setAlignment(Pos.TOP_CENTER);
         etapesHbox.setPadding(new Insets(10));
+        Region difficilRegion = new Region();
+        difficilRegion.setPrefWidth(300);
+        difficileHbox.getChildren().addAll(difficilRegion,buttonDifficile,dificilLabelMS,difficileLabel);
 
-        difficileHbox.getChildren().addAll(buttonDifficile,new Label("Meilleur score : "),difficileLabel);
-
-        challengeVbox.getChildren().addAll(facileHbox,moyenHbox,difficileHbox);
+        Region challengeRegion = new Region();
+        challengeRegion.setPrefHeight(100);
+        challengeVbox.getChildren().addAll(challengeRegion,facileHbox,moyenHbox,difficileHbox);
+        challengeVbox.setSpacing(40.0);
 
         content.getChildren().addAll(pseudoLabel, etapesHbox,challengeVbox);
         this.setCenter(content);
@@ -131,6 +153,8 @@ public class ModeProgressView extends BorderPane implements ModeProgressObserver
             }
             this.buttons.add(b);
             b.setPadding(new Insets(10, 20, 10, 20));
+            b.setPrefWidth(200);
+            b.setFont(font);
             b.setOnAction(e ->{
                 configureLabels(numEtape,mp);
             });
