@@ -284,7 +284,7 @@ M --> "0..*" GM : - gm
 ML ..> GM
 ML --> LG : - generator
 MLT -->"1" L : - labyrinthe
-MLT -->"1" DS : difficulty
+MLT -->"1" DS : - difficulty
 MP ..> GM
 
 @enduml
