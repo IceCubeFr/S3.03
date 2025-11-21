@@ -1,21 +1,17 @@
 package fr.univlille.iut.s302.I2.labyrinthstory.vue;
 
-import fr.univlille.iut.s302.I2.labyrinthstory.controleur.LabyrintheControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.ModeLimiteTimeControleur;
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.*;
 
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
-import javafx.util.Duration;
+
 
 public class ModeLimiteTimeView extends Stage{
 
@@ -24,7 +20,7 @@ public class ModeLimiteTimeView extends Stage{
     private GridPane dessin;
     private Rectangle[][] labyrinth;
 
-    private final static int TAILLE_PIXEL = 20;
+
     private int posX;
     private int posY;
 
