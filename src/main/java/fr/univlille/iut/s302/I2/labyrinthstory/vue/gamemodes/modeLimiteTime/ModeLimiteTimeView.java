@@ -3,6 +3,7 @@ package fr.univlille.iut.s302.I2.labyrinthstory.vue.gamemodes.modeLimiteTime;
 import fr.univlille.iut.s302.I2.labyrinthstory.controleur.gamemodes.modeLimiteTime.ModeLimiteTimeControleur;
 
 import fr.univlille.iut.s302.I2.labyrinthstory.modele.gamemodes.modeLimiteTime.Difficulty;
+import fr.univlille.iut.s302.I2.labyrinthstory.modele.musics.AudioPlayer;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.MenuView;
 import fr.univlille.iut.s302.I2.labyrinthstory.vue.gamemodes.modeLibre.ModeLibreView;
 import javafx.geometry.Pos;
@@ -72,6 +73,7 @@ public class ModeLimiteTimeView extends Stage{
                 case "Difficile" -> controleur.appliquerDifficulte(Difficulty.DIFFICILE);
             }
             controleur.creerLabyrinthe();
+            launchLevel();
             this.close();
             MenuView.INSTANCE.close();
         });
@@ -88,4 +90,11 @@ public class ModeLimiteTimeView extends Stage{
         this.controleur =  c;
     }
 
+
+    private void launchLevel() {
+        MenuView.INSTANCE.close();
+        AudioPlayer.stopAllSounds();
+        AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Progress");
+        menu.playLoop();
+    }
 }
