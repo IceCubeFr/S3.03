@@ -11,13 +11,10 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
-public class ChoisirUtilisateurView extends Stage {
+public class ChoisirUtilisateurView extends BorderPane {
     private ChoisirUtilisateurControleur controleur;
-    private BorderPane conteneurPrincipal = new BorderPane();
 
     public ChoisirUtilisateurView(){
-        HBox header = MenuView.getHeader(this);
-        conteneurPrincipal.setTop(header);
         HBox content = new HBox();
         content.setAlignment(Pos.CENTER);
         content.setSpacing(30);
@@ -27,7 +24,6 @@ public class ChoisirUtilisateurView extends Stage {
         buttonNouvelUtilisateur.setOnAction(e -> {
             CreerUtilisateurView cuv = new CreerUtilisateurView();
             CreerUtilisateurControleur cuc = new CreerUtilisateurControleur(controleur.getModele(), cuv);
-            this.close();
         });
 
         Button buttonChargerUtilisateur = new Button("Charger utilisateur");
@@ -36,15 +32,11 @@ public class ChoisirUtilisateurView extends Stage {
         buttonChargerUtilisateur.setOnAction(e -> {
             ChargerUtilisateurView cuv = new ChargerUtilisateurView();
             ChargerUtilisateurControleur cuc = new ChargerUtilisateurControleur(controleur.getModele(), cuv);
-            this.close();
         });
 
         content.getChildren().addAll(buttonNouvelUtilisateur,buttonChargerUtilisateur);
-        conteneurPrincipal.setCenter(content);
-        this.setScene(new Scene(conteneurPrincipal,500,200));
-        this.setResizable(false);
-        this.setTitle("Utilisateur");
-        this.show();
+        this.setCenter(content);
+        MenuView.INSTANCE.conteneurPrincipal.setCenter(this);
     }
 
     public void setControleur(ChoisirUtilisateurControleur controleur){this.controleur=controleur;}

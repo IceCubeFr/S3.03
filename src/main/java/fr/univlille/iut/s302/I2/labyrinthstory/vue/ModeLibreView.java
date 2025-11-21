@@ -18,21 +18,17 @@ import javafx.stage.Stage;
 
 import java.beans.EventHandler;
 
-public class ModeLibreView extends Stage {
+public class ModeLibreView extends BorderPane{
     protected ModeLibreControleur controleur;
-    protected BorderPane conteneurPrincipal;
     private boolean isGenRadom;
 
     public ModeLibreView() {
         this.isGenRadom = true;
         showMenu();
+        MenuView.INSTANCE.conteneurPrincipal.setCenter(this);
     }
 
     public void showMenu() {
-        conteneurPrincipal = new BorderPane();
-        HBox header = MenuView.getHeader(this);
-        conteneurPrincipal.setTop(header);
-
         VBox content = new VBox();
         content.setAlignment(Pos.TOP_CENTER);
         content.setPadding(new Insets(10));
@@ -109,11 +105,8 @@ public class ModeLibreView extends Stage {
 
         form.setAlignment(Pos.CENTER);
         form.setPadding(new Insets(100));
-        conteneurPrincipal.setCenter(content);
-        this.setScene(new Scene(conteneurPrincipal,600,600));
-        this.setResizable(false);
-        this.setTitle("Mode Libre");
-        this.show();
+        this.setCenter(content);
+
     }
 
     private void updateGenButtons(Button rand, Button perf) {
@@ -173,7 +166,6 @@ public class ModeLibreView extends Stage {
     }
 
     private void launchLevel() {
-        this.close();
         AudioPlayer.stopAllSounds();
         AudioPlayer menu = new AudioPlayer("src/main/resources/sound/Free");
         menu.playLoop();
